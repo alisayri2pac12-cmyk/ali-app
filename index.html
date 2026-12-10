@@ -810,6 +810,17 @@ details.duda>div{padding:0 12px 12px;line-height:1.55;font-size:14.5px}
 .view .card{content-visibility:auto;contain-intrinsic-size:auto 320px}
 .chip{backdrop-filter:none}
 .zbtn,.legend{background:color-mix(in srgb,var(--bg2) 92%,transparent)}
+/* v22 · sesión guiada y prueba de dominio */
+.sess-card{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),linear-gradient(180deg,var(--card-hi),var(--bg2) 70%)}
+.sess-h{display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.sess-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sess-l li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg3)}
+.sess-l li span:last-child{display:flex;flex-direction:column;min-width:0}.sess-l small{color:var(--tx3);font-size:11.5px}
+.sess-i{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--bg2);font-size:15px}
+.sess-l li.done{opacity:.6}.sess-l li.done .sess-i{background:color-mix(in srgb,#22c55e 30%,var(--bg2));color:#86efac;font-weight:700}
+.sess-l li.cur{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+.mst-go{width:100%;margin-top:8px}.mst-go small{color:var(--tx3);font-weight:400}
+.mst-res.good{border-color:color-mix(in srgb,#22c55e 55%,var(--line))}
 /* === v17 FIN === */
 </style>
 </head>
@@ -7679,6 +7690,78 @@ function lrnCardHtml(){ const n=fcCount(); return `<div class="card lrn-card"><d
 function lrnBind(root){ root.querySelectorAll('[data-lrn]').forEach(b=>b.onclick=()=>({cards:startCards,which:startWhich,recall:()=>startRecall(),sci:openScience})[b.dataset.lrn]()); }
 { const oH=renderHome; renderHome=function(){ const r=oH.apply(this,arguments); queueMicrotask(()=>{ try{ const w=document.getElementById('homeWrap'); const mc=w&&w.querySelector('.mix-card'); if(mc&&!w.querySelector('.lrn-card')){ mc.insertAdjacentHTML('afterend',lrnCardHtml()); lrnBind(w.querySelector('.lrn-card')); } }catch(e){ console.error(e); } }); return r; }; }
 { const oS=renderStudy; renderStudy=function(){ const r=oS.apply(this,arguments); try{ const w=document.getElementById('vStudy'); const pc=w&&w.querySelector('#practiceCard'); if(pc&&!w.querySelector('.lrn-card')){ pc.insertAdjacentHTML('beforebegin',lrnCardHtml()); lrnBind(w.querySelector('.lrn-card')); } }catch(e){ console.error(e); } return r; }; }
+
+/* ===================== v22 · Prueba de dominio (8/10 = dominado) y Sesión guiada de hoy ===================== */
+/* --- Prueba de dominio: 10 ejercicios sin pistas que la app corrige sola --- */
+const MAST_N=10, MAST_OK=8;
+function mastItems(tp){ const out=[], seen=new Set(); const add=it=>{ if(it&&it.q&&!seen.has(it.q)&&!it.mito&&!/¿Tiene razón\?/.test(it.q)){ seen.add(it.q); it.tp=tp; out.push(it); return true; } return false; };
+  // primero un ejercicio por subtema (para que la prueba cubra todo el tema)
+  const subs=(SUBT[tp]||[]).map((_,s)=>s).filter(s=>typeof subHas!=='function'||subHas(tp,s)).sort(()=>Math.random()-.5).slice(0,5);
+  subs.forEach(s=>{ for(let k=0;k<4;k++){ let it=null; try{ it=genSub(tp,s); }catch(e){} if(add(it)) break; } });
+  const L=[1,2,2,2,3,3,3,2,3,2]; let g=0;
+  while(out.length<MAST_N&&g++<80){ let it=null; try{ it=genOne(tp,L[out.length%L.length]); }catch(e){} add(it); }
+  // orden: de más fácil a más difícil
+  return out.slice(0,MAST_N).sort((a,b)=>(a.l||2)-(b.l||2)); }
+function mastHist(tp){ const p=P(tp); return p.mast=p.mast||[]; }
+function mastBest(tp){ const h=mastHist(tp); return h.length?Math.max(...h.map(x=>x.ok)):null; }
+function startMastery(tp){ tp=tp||practice.topic||defaultTopic(); if(!GEN[tp]){ toast('Este tema no tiene ejercicios automáticos'); return; }
+  const items=mastItems(tp); if(items.length<MAST_N){ toast('No pude armar 10 ejercicios distintos para este tema'); return; }
+  const n=byId()[tp];
+  runStart({kind:'mastery', title:'🏅 Prueba de dominio · '+tp, topic:tp, items, noHelp:true, oneTry:true,
+    onDone:r=>{ const its=r.items, ok=its.filter(x=>x.ok&&!x.tries&&!(x.h>0)&&!x.seen).length, done=its.filter(x=>x.ok||x.bad||x.tries||x.done).length, min=Math.max(1,Math.round(r.act/60));
+      const p=P(tp); const prevDom=isDom(tp);
+      if(done===MAST_N&&!r._saved){ r._saved=1; mastHist(tp).push({d:iso(today()),ok,n:MAST_N,min}); if(mastHist(tp).length>12) mastHist(tp).shift();
+        p.test=Math.max(+p.test||0,ok);
+        if(ok>=MAST_OK){ p.status='dominado'; if(!p.date) p.date=iso(today()); } else if(!p.status||p.status==='pendiente') p.status='progreso';
+        save(); try{ renderTree(); renderHeader(); }catch(e){} }
+      if(done<MAST_N) return `<div class="card mst-res"><h2>⏸️ Prueba incompleta</h2><p class="muted" style="margin-top:0">Respondiste ${done} de ${MAST_N}. Para que cuente hay que terminar los 10.</p></div>`;
+      const failSubs=[...new Set(its.filter(x=>!(x.ok&&!x.tries&&!(x.h>0)&&!x.seen)).map(x=>{ const s=x.sub!==undefined?x.sub:(typeof subOf==='function'?subOf(tp,x.q):-1); return s>=0&&SUBT[tp]?SUBT[tp][s]:null; }).filter(Boolean))];
+      if(ok>=MAST_OK) return `<div class="card mst-res good"><h2>🏅 ¡${esc(tp)} dominado!</h2><p style="margin-top:0">${ok} de ${MAST_N} sin ayuda en ${min} min. ${prevDom?'Lo confirmaste otra vez.':'Quedó marcado como dominado con la fecha de hoy.'}</p><p class="muted">Para que no se olvide, vuelve a hacerla en unas 3 semanas (el repaso espaciado te avisará).</p></div>`;
+      const next=iso(addDays(today(),2)); p.mastNext=next; save();
+      return `<div class="card mst-res"><h2>📚 ${ok} de ${MAST_N}: aún no</h2><p style="margin-top:0">${MAST_OK-ok===1?'Te falta 1 acierto':'Te faltan '+(MAST_OK-ok)+' aciertos'} para el 8/10. Los que fallaste ya están en tu cuaderno de errores.</p>${failSubs.length?`<p><b>Refuerza:</b> ${failSubs.map(esc).join(' · ')}</p>`:''}<p class="muted">Practica esos puntos y vuelve a intentarlo desde el ${esc(fmt(addDays(today(),2),{weekday:'long',day:'numeric',month:'short'}))}: saldrán ejercicios nuevos.</p>${typeof startSub==='function'&&failSubs.length?`<button class="btn" id="mstSub" style="width:100%">🧮 Practicar el primer punto ahora</button>`:''}</div>`; },
+    onSummary:el=>{ const b=el.querySelector('#mstSub'); if(b) b.onclick=()=>{ const it=RUN.items.find(x=>!(x.ok&&!x.tries&&!(x.h>0)&&!x.seen)); const s=it&&(it.sub!==undefined?it.sub:subOf(tp,it.q)); runClose(true); if(s>=0) startSub(tp,s); else startFocus(tp); }; } });
+  if(RUN){ RUN.intro=true; toast(`🏅 ${MAST_N} ejercicios sin apuntes ni pistas. Con ${MAST_OK} o más, ${tp} queda dominado.`); } }
+function mastBtnHtml(tp){ const b=mastBest(tp), nx=P(tp).mastNext, early=nx&&nx>iso(today());
+  return `<button class="btn mst-go" data-mst="${esc(tp)}">🏅 Prueba de dominio${b!==null?` · mejor ${b}/10`:' · 8/10 = dominado'}${early?' <small>(mejor desde el '+esc(nx.slice(8))+')</small>':''}</button>`; }
+
+/* botones: panel del tema y Estudio */
+{ const oO=openPanel; openPanel=function(id){ const r=oO.apply(this,arguments); try{ if(GEN[id]&&/^[TX]/.test(id)&&!document.querySelector('[data-mst]')){ const h=document.querySelector('[data-hardgo]'), st=document.getElementById('pSt'); const ref=h||(st&&st.parentNode); if(ref){ ref.insertAdjacentHTML('afterend',mastBtnHtml(id)); const b=document.querySelector('[data-mst]'); b.onclick=()=>startMastery(b.dataset.mst); } } }catch(e){ console.error(e); } return r; }; }
+{ const oS=renderStudy; renderStudy=function(){ const r=oS.apply(this,arguments); try{ const ref=document.getElementById('pHard')||document.getElementById('pOne'); if(ref&&!document.getElementById('pMast')&&GEN[practice.topic]){ ref.insertAdjacentHTML('afterend',`<button class="btn" id="pMast">🏅 Prueba de dominio</button>`); document.getElementById('pMast').onclick=()=>startMastery(practice.topic); } }catch(e){ console.error(e); } return r; }; }
+
+/* --- Sesión guiada de hoy: la app decide el orden por ti --- */
+let SESS_STEP=null;
+function sessTopic(){ const mn=missionNode(); return mn&&GEN[mn.id]?mn.id:null; }
+function sessPlan(){ const t=iso(today()), m=meta(); if(m.sess&&m.sess.d===t) return m.sess;
+  const tp=sessTopic(), steps=[];
+  if(fcCount()>0) steps.push({k:'cards'});
+  if(mixWeights().length) steps.push({k:'mix'});
+  if(tp) steps.push({k:'prac',tp});
+  if(tp&&SUMMARY[tp]) steps.push({k:'recall',tp});
+  if(tp&&!isDom(tp)&&(+P(tp).count||0)>=20&&!(P(tp).mastNext&&P(tp).mastNext>t)) steps.push({k:'mast',tp});
+  m.sess={d:t,steps}; save(); return m.sess; }
+function sessLabel(s){ const n=s.tp&&byId()[s.tp];
+  return {cards:['🃏','Tarjetas de fórmulas','Recordar sin mirar · ~4 min'], mix:['🔀','Repaso mixto','6 ejercicios de temas anteriores · ~8 min'],
+    prac:['🎯','Practicar '+(s.tp||''),(n?n.title+' · ':'')+'5 ejercicios · ~10 min'], recall:['🧠','Lo que recuerdo de '+(s.tp||''),'Escribe todo sin mirar · ~3 min'],
+    mast:['🏅','Prueba de dominio de '+(s.tp||''),'10 sin pistas · 8/10 = dominado · ~15 min']}[s.k]||['•',s.k,'']; }
+function sessNext(){ const S=sessPlan(); return S.steps.find(s=>!s.done); }
+function sessCardHtml(){ const S=sessPlan(); if(!S.steps.length) return ''; const nx=sessNext(), dn=S.steps.filter(s=>s.done).length;
+  return `<div class="card sess-card"><div class="sess-h"><b>▶️ Sesión de hoy</b><span class="muted">${dn}/${S.steps.length}</span></div>
+    <p class="muted" style="margin:2px 0 8px">${nx?'La app ya eligió el orden: primero recordar, luego mezclar y al final practicar lo nuevo.':'¡Sesión completa! Lo que sigas haciendo hoy es extra. 🔥'}</p>
+    <ol class="sess-l">${S.steps.map(s=>{ const [i,t,d]=sessLabel(s); return `<li class="${s.done?'done':s===nx?'cur':''}"><span class="sess-i">${s.done?'✓':i}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></li>`; }).join('')}</ol>
+    ${nx?`<button class="btn pri" id="sessGo" style="width:100%;margin-top:8px">${dn?'Seguir':'Empezar'}: ${esc(sessLabel(nx)[1])}</button>`:''}</div>`; }
+function sessGo(){ const s=sessNext(); if(!s) return; SESS_STEP=null;
+  if(s.k==='cards') startCards(); else if(s.k==='mix') startMix();
+  else if(s.k==='prac'){ const tp=s.tp; const L=[1,2,2,2,3]; const items=L.map(l=>{ try{ const it=genOne(tp,l); it.tp=tp; return it; }catch(e){ return null; } }).filter(Boolean);
+    runStart({kind:'sess', title:'🎯 Sesión · practicar '+tp, topic:tp, items}); }
+  else if(s.k==='recall') startRecall(s.tp); else if(s.k==='mast') startMastery(s.tp);
+  const opened=!!RUN||(document.getElementById('lrn')||{classList:{contains:()=>false}}).classList.contains('show');
+  if(opened) SESS_STEP=s; else { s.done=true; save(); sessRefresh(); } }
+function sessStepDone(){ const s=SESS_STEP; SESS_STEP=null; if(!s) return; s.done=true; save(); const nx=sessNext();
+  toast(nx?`✓ Paso listo. Sigue: ${sessLabel(nx)[1]}`:'🎉 ¡Sesión de hoy completa!'); setTimeout(()=>{ try{ if(curView!=='vHome') goView('vHome'); else renderHome(); const c=document.querySelector('.sess-card'); if(c) c.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} },120); }
+function sessRefresh(){ try{ if(curView==='vHome') renderHome(); }catch(e){} }
+{ const oR=runClose; runClose=function(){ const had=!!RUN, eng=had&&RUN.items.some(x=>x.ok||x.bad||x.tries||x.done); const r=oR.apply(this,arguments); if(had&&SESS_STEP){ if(eng) sessStepDone(); else { SESS_STEP=null; sessRefresh(); } } return r; }; }
+{ const oL=lrnClose; lrnClose=function(){ const e=document.getElementById('lrn'), had=e&&e.classList.contains('show'); const r=oL.apply(this,arguments); if(had&&SESS_STEP) sessStepDone(); return r; }; }
+{ const oH=renderHome; renderHome=function(){ const r=oH.apply(this,arguments); try{ const w=document.getElementById('homeWrap'); if(w&&!w.querySelector('.sess-card')){ const h=sessCardHtml(); if(h){ const ref=w.querySelector('.hero')||w.firstElementChild; if(ref) ref.insertAdjacentHTML('beforebegin',h); const b=w.querySelector('#sessGo'); if(b) b.onclick=sessGo; } } }catch(e){ console.error(e); } return r; }; }
 
 /* ===================== v17 · Integración ===================== */
 function v17HomeBlocks(){
