@@ -755,6 +755,20 @@ body.mkb-on #nb .nb-ans{padding-bottom:6px}
 .qopt .btn{flex:1 1 0;min-width:72px;min-height:46px;font-size:16px;font-weight:600}
 .btn.sim{border-color:var(--acc)}
 #nb.nb-simple .conf,#nb.nb-simple .nb-seg{display:none}
+/* v20 */
+.pi .kb{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;overflow:visible}
+.pi .kb button{min-width:0;height:40px;padding:0;font-size:16px}
+.we-bar{display:flex;align-items:center;gap:8px;padding:8px 2px}
+.we-bar>div{flex:1;min-width:0;display:flex;flex-direction:column}.we-bar small{color:var(--tx2,#9aa);font-size:12.5px}
+.lnk{background:none;border:0;color:var(--acc);font:inherit;font-size:13.5px;padding:6px 0;text-decoration:underline;cursor:pointer;text-align:left}
+.fade-box{margin:6px 0;border:1px dashed var(--line);border-radius:11px;padding:6px 10px;background:var(--bg3)}
+.fade-box summary{font-weight:600;font-size:14px;cursor:pointer}.fade-box .stp{margin:6px 0 2px}
+details.duda{border:1px solid var(--line);border-radius:11px;margin:6px 0;background:var(--bg3)}
+details.duda summary{padding:10px 12px;font-weight:600;cursor:pointer;font-size:14.5px}
+details.duda>div{padding:0 12px 12px;line-height:1.55;font-size:14.5px}
+.duda-box{margin:8px 0;padding:8px;border-radius:12px;background:var(--bg2,transparent);border:1px solid var(--line)}
+.btn.hard-go{display:block;width:100%;margin-top:10px;border-color:var(--acc)}
+.fb .lnk{display:block}
 /* === v17 FIN === */
 </style>
 </head>
@@ -5929,8 +5943,8 @@ Object.assign(GEN, {
       {q:`lím x→${num(a)} (${poly([1,-(a+s),a*s])}) / (${lin(-a)})`, a:num(a-s), st:[`Reemplazar da 0/0: factoriza el numerador`, `${poly([1,-(a+s),a*s])} = (${lin(-a)})(${lin(-s)})`, `Cancela (${lin(-a)}): queda ${lin(-s)}`, `Evalúa: ${num(a)} ${sgnT(-s)} = ${num(a-s)}`]},
       {q:`lím x→∞ (${poly([s*s,a,1])}) / (${poly([1,0,3])})`, a:num(s*s), st:[`Mismo grado arriba y abajo (2): divide todo entre x²`, `(${s*s} ${a<0?'−':'+'} ${Math.abs(a)}/x + 1/x²) / (1 + 3/x²)`, `Cuando x → ∞, los términos con x abajo tienden a 0`, `Límite = ${s*s}/1 = ${s*s}`]}]); },
   T18:()=>{ const c=[nz(-5,5),rnd(-6,6),rnd(-9,9),rnd(-9,9)]; return pick([
-      {q:`Deriva: f(x) = ${poly(c)}`, a:`f′(x) = ${poly([3*c[0],2*c[1],c[2]])}`, st:[`Regla de la potencia: (xⁿ)′ = n·xⁿ⁻¹; la constante se deriva a 0`, `f′(x) = 3·${par(c[0])}x² + 2·${par(c[1])}x + ${par(c[2])}`, `f′(x) = ${poly([3*c[0],2*c[1],c[2]])}`]},
-      (()=>{ const a=nz(-4,4),n=rnd(2,5); return {q:`Deriva f(x) = ${terms([[a,'x'+sup(n)]])} y evalúa f′(1)`, a:`f′(x) = ${terms([[a*n,'x'+(n-1>1?sup(n-1):'')]])}; f′(1) = ${num(a*n)}`, st:[`(xⁿ)′ = n·xⁿ⁻¹: f′(x) = ${n}·${par(a)}x${n-1>1?sup(n-1):''}`, `f′(x) = ${terms([[a*n,'x'+(n-1>1?sup(n-1):'')]])}`, `f′(1) = ${num(a*n)}·1 = ${num(a*n)}`]}; })()]); },
+      {q:`Deriva: f(x) = ${poly(c)}`, a:`f′(x) = ${poly([3*c[0],2*c[1],c[2]])}`, st:[`Regla de la potencia: (xⁿ)′ = n·xⁿ⁻¹; la constante se deriva a 0`, `f′(x) = ${[[c[0],'3·','x²'],[c[1],'2·','x'],[c[2],'','']].filter(t=>t[0]).map(t=>t[1]+par(t[0])+t[2]).join(' + ')}`, `f′(x) = ${poly([3*c[0],2*c[1],c[2]])}`]},
+      (()=>{ const a=nz(-4,4),n=rnd(2,5); return {q:`Deriva f(x) = ${terms([[a,'x'+sup(n)]])} y evalúa f′(1)`, a:`f′(x) = ${terms([[a*n,'x'+(n-1>1?sup(n-1):'')]])}; f′(1) = ${num(a*n)}`, st:[`(xⁿ)′ = n·xⁿ⁻¹: f′(x) = ${n}·(${terms([[a,'x'+(n-1>1?sup(n-1):'')]])})`, `f′(x) = ${terms([[a*n,'x'+(n-1>1?sup(n-1):'')]])}`, `f′(1) = ${num(a*n)}·1 = ${num(a*n)}`]}; })()]); },
   X2:()=>{ const T={30:['1/2','√3/2','√3/3'],45:['√2/2','√2/2','1'],60:['√3/2','1/2','√3'],90:['1','0','no existe'],120:['√3/2','−1/2','−√3'],135:['√2/2','−√2/2','−1'],150:['1/2','−√3/2','−√3/3'],180:['0','−1','0']};
     const g=+pick(Object.keys(T)), f=rnd(0,2), fn=['sen','cos','tan'][f], ref=g<=90?g:180-g, Q=g<90?'I':g<180&&g>90?'II':'';
     const st=g<=90?[`${g}° es un ángulo notable del primer cuadrante`, `${fn}(${g}°) = ${T[g][f]}`]:g===180?[`180° está sobre el eje x negativo: punto (−1, 0) del círculo unitario`, `sen = y = 0, cos = x = −1, tan = y/x = 0`, `${fn}(180°) = ${T[180][f]}`]
@@ -6050,7 +6064,7 @@ const XNEW={
   T13:[
     {s:0,l:1,f:()=>{ const es=Math.random()<.5, xs=[1,2,3,4]; const ys=xs.map(()=>rnd(-5,9)); const P=xs.map((x,i)=>pt(x,ys[i])); if(!es) P.splice(2,0,pt(xs[1],ys[1]+rnd(1,3)));
       return {q:`¿La relación {${P.join(', ')}} es una función? (sí/no)`, a:es?'Sí':'No', st:[`Una función asigna a cada x un solo valor de y`, es?'Ningún valor de x se repite con dos y distintas':`x = ${xs[1]} tiene dos valores de y distintos`, es?'Sí es función':'No es función']}; }},
-    {s:5,l:2,f:()=>{ const t=pick([[`x³ − ${rnd(2,6)}x`,'Impar','f(−x) = −x³ + …x = −f(x)'],[`x⁴ + ${rnd(1,6)}x²`,'Par','f(−x) = (−x)⁴ + …(−x)² = f(x)'],[`${rnd(2,5)}x² − ${rnd(1,9)}`,'Par','(−x)² = x², así que f(−x) = f(x)'],[`${rnd(2,5)}x`,'Impar','f(−x) = −(…x) = −f(x)'],[`x² + ${rnd(1,5)}x`,'Ninguna','f(−x) = x² − …x: no es f(x) ni −f(x)']]);
+    {s:5,l:2,f:()=>{ const t=pick([[`x³ − ${rnd(2,6)}x`,'Impar','f(−x) = −x³ + …x = −f(x)'],[`x⁴ + ${rnd(2,6)}x²`,'Par','f(−x) = (−x)⁴ + …(−x)² = f(x)'],[`${rnd(2,5)}x² − ${rnd(1,9)}`,'Par','(−x)² = x², así que f(−x) = f(x)'],[`${rnd(2,5)}x`,'Impar','f(−x) = −(…x) = −f(x)'],[`x² + ${rnd(2,5)}x`,'Ninguna','f(−x) = x² − …x: no es f(x) ni −f(x)']]);
       return {q:`¿f(x) = ${t[0]} es par, impar o ninguna?`, a:t[1], st:[`Calcula f(−x) y compáralo con f(x) y con −f(x)`, t[2], t[1]]}; }},
     {s:6,l:2,f:()=>{ const h=nz(-5,5), k=rnd(-6,6), a=pick([1,-1]); const f=terms([[a,'x²'],[-2*a*h,'x'],[a*h*h+k,'']]);
       return {q:`¿En qué intervalo es creciente f(x) = ${f}?`, a:a>0?`x ∈ [${num(h)}, +∞)`:`x ∈ (−∞, ${num(h)}]`, st:[`Vértice: x = −b/(2a) = ${num(2*a*h)}/${num(2*a)} = ${num(h)}`, a>0?'a > 0: la parábola abre hacia arriba, baja y luego sube':'a < 0: abre hacia abajo, sube y luego baja', a>0?`Crece a la derecha del vértice: [${num(h)}, +∞)`:`Crece a la izquierda del vértice: (−∞, ${num(h)}]`]}; }},
@@ -6083,7 +6097,7 @@ const XNEW={
     {s:6,l:3,f:()=>{ const c=rnd(1,3), m=nz(-2,4), a=m*c; const k=(c*c+a)/c; return {q:`¿Qué valor de k hace continua a f(x) = x² ${a<0?'− '+(-a):'+ '+a} si x < ${c}; f(x) = kx si x ≥ ${c}?`, a:`k = ${num(k)}`, st:[`Continua en x = ${c}: los dos trozos deben dar lo mismo ahí`, `Izquierda: ${c}² ${sgnT(a)} = ${c*c+a}; derecha: k·${c}`, `${c}k = ${c*c+a} → k = ${num(k)}`]}; }}],
   T18:[
     {s:0,l:1,f:()=>{ const b=rnd(-4,6), t1=rnd(0,3), t2=t1+rnd(1,4); const s=t=>t*t+b*t; return {q:`Un auto está en s(t) = t² ${b<0?'− '+(-b):'+ '+b}t metros. ¿Cuál es su velocidad media entre t = ${t1} y t = ${t2} s?`, a:String((s(t2)-s(t1))/(t2-t1)), st:[`Velocidad media = (s(${t2}) − s(${t1}))/(${t2} − ${t1})`, `s(${t2}) = ${s(t2)}; s(${t1}) = ${s(t1)}`, `= ${s(t2)-s(t1)}/${t2-t1} = ${num((s(t2)-s(t1))/(t2-t1))}`]}; }},
-    {s:1,l:3,f:()=>{ const a=rnd(-3,4), b=rnd(-5,5); return {q:`Usa la definición por límite para hallar f′(${num(a)}) si f(x) = x² ${b<0?'− '+(-b):'+ '+b}x`, a:num(2*a+b), st:[`f′(a) = lím h→0 [f(a + h) − f(a)]/h`, `f(${num(a)} + h) − f(${num(a)}) = (${num(a)} + h)² ${sgnT(b)}(${num(a)} + h) − (${a*a} ${sgnT(b*a)}) = ${num(2*a+b)}h + h²`, `Divide entre h: ${num(2*a+b)} + h`, `Cuando h → 0: ${num(2*a+b)}`]}; }},
+    {s:1,l:3,f:()=>{ const a=rnd(-3,4), b=pick([-5,-4,-3,-2,2,3,4,5]); return {q:`Usa la definición por límite para hallar f′(${num(a)}) si f(x) = x² ${b<0?'− '+(-b):'+ '+b}x`, a:num(2*a+b), st:[`f′(a) = lím h→0 [f(a + h) − f(a)]/h`, `f(${num(a)} + h) − f(${num(a)}) = (${num(a)} + h)² ${sgnT(b)}(${num(a)} + h) − (${a*a} ${sgnT(b*a)}) = ${num(2*a+b)}h + h²`, `Divide entre h: ${num(2*a+b)} + h`, `Cuando h → 0: ${num(2*a+b)}`]}; }},
     {s:4,l:2,f:()=>{ const a=rnd(2,5), b=nz(-5,5), n=rnd(2,5); return {q:`Deriva con la regla de la cadena: f(x) = (${terms([[a,'x'],[b,'']])})${sup(n)}`, a:`f′(x) = ${n*a}(${terms([[a,'x'],[b,'']])})${n-1>1?sup(n-1):''}`, st:[`Por fuera se deriva la potencia (baja el ${n} y el exponente queda ${n-1}); por dentro se multiplica por la derivada de ${terms([[a,'x'],[b,'']])}, que es ${a}`, `f′(x) = ${n}(${terms([[a,'x'],[b,'']])})${n-1>1?sup(n-1):''}·${a}`, `= ${n*a}(${terms([[a,'x'],[b,'']])})${n-1>1?sup(n-1):''}`]}; }},
     {s:5,l:2,f:()=>{ const a=nz(-5,5), b=nz(-5,5); if(Math.random()<.5) return {q:`Deriva f(x) = ${terms([[a,'sen x'],[b,'cos x']])} y evalúa f′(0)`, a:num(a), st:[`La derivada de sen x es cos x y la de cos x es −sen x`, `La derivada queda ${terms([[a,'cos x'],[-b,'sen x']])}`, `f′(0) = ${num(a)}·1 ${sgnT(-b)}·0 = ${num(a)}`]};
       const k=pick([1,2,4,5]); return {q:`Deriva f(x) = ${terms([[a*k,'ln x']])} y evalúa f′(${k})`, a:num(a), st:[`La derivada de ln x es 1/x`, `La derivada queda ${num(a*k)}/x`, `f′(${k}) = ${num(a*k)}/${k} = ${num(a)}`]}; }}],
@@ -6328,7 +6342,7 @@ const simOK=it=>it&&(it.tries||it.seen||it.bad);
 /* 3) Escritura automática: x^2 → x², sqrt → √, pi → π, >= → ≥ … */
 const SUPD={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
 function autoFmt(s, fin){ s=String(s);
-  s=s.replace(fin?/\^\(?(-?\d+)\)?(?![\d\/.,])/g:/\^\(?(-?\d+)\)?(?=[^\d\/.,)])/g,(m,d)=>[...d].map(c=>SUPD[c]).join(''));
+  s=s.replace(fin?/\^\(?(-?\d+)\)?(?![\d.,])/g:/\^\(?(-?\d+)\)?(?=[^\d.,)])/g,(m,d)=>[...d].map(c=>SUPD[c]).join(''));
   s=s.replace(/sqrt\s*/gi,'√').replace(/(\d|\b)pi\b/gi,'$1π').replace(/\binf\b/gi,'∞').replace(/>=/g,'≥').replace(/<=/g,'≤').replace(/!=/g,'≠').replace(/\+-/g,'±');
   return s; }
 function autoFmtInput(inp, fin){ if(localStorage.getItem('arbolAli.autofmt')==='0') return false; const v=inp.value, a=inp.selectionStart??v.length;
@@ -6351,6 +6365,415 @@ startQuick=function(){ const W=mixWeights(); const mn=missionNode(); const tps=W
 /* Corrección: en respuestas de palabras, "Ninguna" ya no cuenta como "Una" ni "Impar" como "Par" */
 { const oC=checkAnswer; checkAnswer=function(u,a,q){ const r=oC.apply(this,arguments); try{ const e=String(a||'').trim();
     if(r===true && /^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/.test(e)){ const w=(noAcc(e).match(/[a-zñ]+/)||[''])[0], U=noAcc(u); if(w&&U.includes(w)&&!new RegExp('(^|[^a-zñ])'+w+'([^a-zñ]|$)').test(U)) return false; } }catch(_){} return r; }; }
+
+/* ===================== v20 · Ejercicios tipo examen (nivel Avanzado, h:1) ===================== */
+const HF=(n,d=1)=>fs(Fr(n,d));
+const HQ=f=>f.d===1&&f.n>=0?fs(f):'('+fs(f)+')';
+const cf=n=>n===1?'':n===-1?'−':num(n);
+const xm=(v,x='x')=>v===0?x:`(${x} − ${par(v)})`;
+const pv=(P,r)=>{ const g=P.length-1; return P.map((c,i)=>[c,g-i]).filter(t=>t[0]).map(([c,e],i)=>{ const b=e===0?String(Math.abs(c)):(Math.abs(c)===1?'':Math.abs(c)+'·')+par(r)+(e>1?sup(e):''); return (i===0?(c<0?'−':''):(c<0?' − ':' + '))+(e===0?String(Math.abs(c)):b); }).join(''); };
+const sq=n=>n*n;
+const fact=n=>n<=1?1:n*fact(n-1), Cn=(n,k)=>k<0||k>n?0:fact(n)/(fact(k)*fact(n-k));
+const ors=L=>L.map(v=>'x = '+v).join(' o ');
+const HARD={
+ T1:[
+  ()=>{ let A,B,C,D,N,Dn; do{ A=Fr(rnd(1,7),pick([2,3,4,5,6])); B=Fr(rnd(1,7),pick([2,3,4,5,6])); C=Fr(rnd(1,9),pick([2,3,4,5])); D=Fr(rnd(1,5),pick([3,4,6,8])); N=fadd(A,B); Dn=fsub(C,D); }while(!Dn.n||A.d===1||B.d===1||C.d===1||D.d===1);
+    const R=fdiv(N,Dn); return {q:`Calcula: (${fs(A)} + ${fs(B)}) ÷ (${fs(C)} − ${fs(D)})`, a:fs(R), st:[`Primero cada paréntesis por separado`, `Numerador: ${fs(A)} + ${fs(B)} = ${fs(N)}`, `Denominador: ${fs(C)} − ${fs(D)} = ${fs(Dn)}`, `Dividir es multiplicar por el inverso: ${HQ(N)} ÷ ${HQ(Dn)} = ${fs(R)}`]}; },
+  ()=>{ const [p,q]=pick([[1,4],[2,5],[1,3],[3,8],[1,5]]), [r,s]=pick([[1,3],[1,4],[2,5],[1,2]]); const L=fmul(Fr(q-p,q),Fr(s-r,s)); const T=L.d*rnd(2,9)*(q*s/L.d>1?1:1); const X=T*L.n/L.d;
+    return {q:`Gastas ${p}/${q} de tu dinero en un libro y luego ${r}/${s} de lo que te quedó en pasajes. Al final te quedan S/ ${X}. ¿Cuánto tenías al inicio?`, a:String(T), st:[`Tras el libro queda 1 − ${p}/${q} = ${HF(q-p,q)} del total`, `Tras los pasajes queda (1 − ${r}/${s}) de eso: ${HF(q-p,q)} · ${HF(s-r,s)} = ${fs(L)} del total`, `Entonces ${fs(L)} del total son S/ ${X}`, `Total: ${X} ÷ ${HQ(L)} = ${T}`]}; } ],
+ T2:[
+  ()=>{ let a,b,c,E; do{ a=rnd(1,6); b=rnd(1,4); c=rnd(1,3); E=a+2*b-3*c; }while(E<1||E>9);
+    return {q:`Simplifica y calcula: (2${sup(a)} · 4${sup(b)}) ÷ 8${sup(c)}`, a:String(2**E), st:[`Escribe todo en base 2: 4${sup(b)} = 2${sup(2*b)} y 8${sup(c)} = 2${sup(3*c)}`, `Producto de igual base: se suman exponentes; cociente: se restan`, `Exponente: ${a} + ${2*b} − ${3*c} = ${E}`, `2${sup(E)} = ${2**E}`]}; },
+  ()=>{ const P=pick([200,400,500,800,1000,1200]), up=pick([10,20,25,50]), dn=pick([10,20,25,40]); const P1=P*(100+up)/100, P2=P1*(100-dn)/100;
+    if(P2%1||P1%1) return HARD.T2[1](); const ch=Fr((P2-P)*100,P);
+    return {q:`Un celular cuesta S/ ${P}. Sube ${up} % y luego baja ${dn} %. ¿Cuál es el precio final en soles? ¿Es igual al precio inicial?`, a:String(P2), st:[`Subir ${up} % es multiplicar por ${100+up}/100: ${P} · ${100+up}/100 = ${P1}`, `Bajar ${dn} % es multiplicar por ${100-dn}/100: ${P1} · ${100-dn}/100 = ${P2}`, `Cambio total: ${P2} − ${P} = ${num(P2-P)} soles (${fs(ch)} %)`, `Los porcentajes no se suman ni se cancelan: se aplican uno tras otro`]}; } ],
+ T3:[
+  ()=>{ const k=pick([2,3,5,6,7]); const L=pick([[2,3,1],[3,2,1],[4,1,2],[5,2,3],[3,1,2],[4,3,2],[1,3,2],[2,1,4]]); const [a,b,c]=L.map(v=>v*v*k); const R=L[0]+L[1]-L[2];
+    return {q:`Simplifica: √${a} + √${b} − √${c}`, a:(R===1?'':R===-1?'−':num(R))+'√'+k, st:[`Saca el mayor cuadrado perfecto de cada raíz`, `√${a} = ${cf(L[0])}√${k}`, `√${b} = ${cf(L[1])}√${k}`, `√${c} = ${cf(L[2])}√${k}`, `Son semejantes: ${L[0]} + ${L[1]} − ${L[2]} = ${R}`]}; },
+  ()=>{ let m,n,a; do{ m=pick([2,3,5,6,7,10,11]); n=pick([2,3,5,6,7]); a=rnd(1,4)*(m-n); }while(m<=n||!a);
+    const k=a/(m-n); return {q:`Racionaliza: ${a}/(√${m} − √${n})`, a:`${k===1?'':k}(√${m} + √${n})`, st:[`Multiplica arriba y abajo por el conjugado (√${m} + √${n})`, `Abajo: (√${m} − √${n})(√${m} + √${n}) = ${m} − ${n} = ${m-n}`, `Queda ${cf(a)}(√${m} + √${n})${m-n===1?'':'/'+(m-n)}`, `Simplifica ${a}/${m-n} = ${k}: ${k===1?'':k}(√${m} + √${n})`]}; } ],
+ T4:[
+  ()=>{ const a=nz(-5,5), b=nz(-5,5), c=nz(-4,4); const q2=[1,a+b,a*b], r=[1,a+b+c,a*b+(a+b)*c,a*b*c];
+    return {q:`Desarrolla: (${lin(a)})(${lin(b)})(${lin(c)})`, a:poly(r), st:[`Multiplica primero dos factores`, `(${lin(a)})(${lin(b)}) = ${poly(q2)}`, `Ahora (${poly(q2)})(${lin(c)}): cada término por x y por ${num(c)}`, `(${poly(q2)})(${lin(c)}) = ${poly(r)}`]}; },
+  ()=>{ const r=nz(-3,3), b=rnd(-6,6), c=rnd(-9,9), k=nz(-5,5); const R=r**3+k*r*r+b*r+c; const known=r**3+b*r+c;
+    return {q:`Halla k para que P(x) = x³ + kx²${(t=>t?(t.startsWith('−')?' − '+t.slice(1):' + '+t):'')(terms([[b,'x'],[c,'']]))} deje residuo ${num(R)} al dividirlo entre (${lin(-r)})`, a:`k = ${num(k)}`, st:[`Teorema del resto: el residuo es P(${num(r)})`, `Reemplaza x = ${num(r)}: sin el término con k queda ${pv([1,0,b,c],r)} = ${num(known)}`, `El término con k vale ${cf(r*r)}k, así que ${cf(r*r)}k = ${num(R)} − ${par(known)} = ${num(R-known)}`, `k = ${num(R-known)} ÷ ${r*r} = ${num(k)}`]}; } ],
+ T5:[
+  ()=>{ const k=pick([1,2,3,-1,-2]), p=nz(-5,5); let q; do q=nz(-5,5); while(q===p||q===-p);
+    const c=[k,-k*(p+q),k*p*q,0]; const f=(k===1?'':k===-1?'−':k)+'x'+`(${lin(-p)})(${lin(-q)})`;
+    return {q:`Factoriza completamente: ${poly(c)}`, a:f, st:[`Factor común: ${k===1?'':k===-1?'−':k}x`, `${poly(c)} = ${k===1?'':k===-1?'−':k}x(${poly([1,-(p+q),p*q])})`, `Trinomio: dos números que multiplicados den ${num(p*q)} y sumados den ${num(-(p+q))}: ${num(-p)} y ${num(-q)}`, `Resultado: ${f}`]}; },
+  ()=>{ const p=rnd(1,4); let q; do q=rnd(1,5); while(q===p); const A=p*p+q*q, B=p*p*q*q;
+    return {q:`Factoriza completamente: x⁴ − ${A}x² + ${B}`, a:`(x − ${p})(x + ${p})(x − ${q})(x + ${q})`, st:[`Es un trinomio en x²: busca dos números que multiplicados den ${B} y sumados den ${A}: ${p*p} y ${q*q}`, `x⁴ − ${A}x² + ${B} = (x² − ${p*p})(x² − ${q*q})`, `Cada paréntesis es diferencia de cuadrados`, `(x² − ${p*p})(x² − ${q*q}) = (x − ${p})(x + ${p})(x − ${q})(x + ${q})`]}; } ],
+ X1:[
+  ()=>{ let r; const R=[]; while(R.length<3){ r=nz(-4,4); if(!R.includes(r)) R.push(r); } const [a,b,c]=R; const P=[1,-(a+b+c),a*b+b*c+a*c,-a*b*c];
+    const Q=[1,P[1]+a,P[2]+a*(P[1]+a)];
+    return {q:`Halla todas las raíces de P(x) = ${poly(P)}`, a:ors(R.map(num)), st:[`Posibles raíces enteras: divisores de ${Math.abs(P[3])}`, `Prueba x = ${num(a)}: P(${num(a)}) = ${pv(P,a)} = 0`, `Ruffini con ${num(a)}: el cociente es ${poly(Q)}`, `Factoriza el cociente: ${poly(Q)} = (${lin(-b)})(${lin(-c)})`, `Raíces: ${R.map(num).join(', ')}`]}; },
+  ()=>{ const r=nz(-3,3); const c=[rnd(1,3),rnd(-5,5),rnd(-5,5),rnd(-5,5),rnd(-6,6)]; const q=[c[0]]; for(let i=1;i<5;i++) q.push(c[i]+r*q[i-1]); const R=q.pop();
+    return {q:`Divide por Ruffini: (${poly(c)}) ÷ (${lin(-r)})`, a:`Cociente: ${poly(q)} · Residuo: ${num(R)}`, st:[`Coeficientes (pon 0 si falta un grado): ${c.map(num).join(', ')}; se usa x = ${num(r)}`, `Baja el primero: ${c[0]}. Luego multiplica por ${num(r)} y suma, columna por columna`, `Fila de resultados: ${[...q,R].map(num).join(', ')}`, `El último es el residuo: ${num(R)}; los demás son el cociente de grado 3`]}; } ],
+ T7:[
+  ()=>{ const b=pick([2,3,4,5,6]); let d; do d=pick([2,3,4,6,8]); while(d===b); const x=rnd(-6,10); const a=b*rnd(-2,3)-x, c=x-d*rnd(-2,3); const E=Fr((x+a)*d-(x-c)*b,b*d); if(E.d!==1) return HARD.T7[0](); const L=lcm(b,d);
+    return {q:`Resuelve: (${lin(a)})/${b} − (${lin(-c)})/${d} = ${num(E.n)}`, a:`x = ${num(x)}`, st:[`Multiplica todo por el MCM(${b}, ${d}) = ${L}`, `${cf(L/b)}(${lin(a)}) − ${cf(L/d)}(${lin(-c)}) = ${num(L*E.n)}`, `Quita paréntesis (ojo con el signo menos delante del segundo): ${terms([[L/b-L/d,'x'],[L/b*a+L/d*c,'']])} = ${num(L*E.n)}`, `x = ${num(x)}`]}; },
+  ()=>{ const [a,b,c]=pick([[10,40,20],[10,30,15],[20,50,30],[5,25,15],[10,60,20]]); const L=(c-a)*rnd(1,4); const x=L*(b-c)/(c-a);
+    return {q:`¿Cuántos litros de una solución al ${a} % hay que mezclar con ${L} litros al ${b} % para obtener una mezcla al ${c} %?`, a:String(x), st:[`Sea x los litros al ${a} %. Sal pura: ${a/100}·x + ${b/100}·${L} debe ser el ${c} % de (x + ${L})`.replace(/0\.(\d+)/g,'0,$1'), `Multiplica por 100: ${a}x + ${b*L} = ${c}(x + ${L})`, `${a}x + ${b*L} = ${c}x + ${c*L} → ${b*L-c*L} = ${c-a}x`, `x = ${x}`]}; } ],
+ T8:[
+  ()=>{ const a=rnd(1,6); let b; do b=nz(-6,6); while(b===a||b===-a);
+    return {q:`Simplifica: (x² − ${a*a})/(${poly([1,a+b,a*b])})`, a:`(${lin(-a)})/(${lin(b)})`, st:[`Numerador (diferencia de cuadrados): x² − ${a*a} = (x + ${a})(x − ${a})`, `Denominador: ${poly([1,a+b,a*b])} = (x + ${a})(${lin(b)})`, `Cancela el factor común (x + ${a}), con x ≠ −${a}`, `Resultado: (${lin(-a)})/(${lin(b)})`]}; },
+  ()=>{ const p=rnd(1,5); const bad=Math.random()<.35; let c; if(bad) c=2*p*pick([1,-1]); else { do c=2*nz(-6,6); while(c===2*p||c===-2*p); }
+    const x=c/2; return {q:`Resuelve: 1/(${lin(-p)}) + 1/(x + ${p}) = ${num(c)}/(x² − ${p*p})`, a:bad?'Sin solución':`x = ${num(x)}`, st:[`Restricciones: x ≠ ${p} y x ≠ −${p}`, `Multiplica por x² − ${p*p} = (x − ${p})(x + ${p})`, `(x + ${p}) + (x − ${p}) = ${num(c)} → 2x = ${num(c)}`, `x = ${num(x)}`, bad?`Pero x = ${num(x)} anula un denominador: se descarta. No hay solución`:`x = ${num(x)} cumple las restricciones`]}; } ],
+ T9:[
+  ()=>{ const m=rnd(2,7), c=m*m/4; if(c%1) return HARD.T9[0]();
+    return {q:`¿Para qué valores de k la ecuación x² + kx + ${c} = 0 tiene una raíz doble?`, a:`k = ${m} o k = −${m}`, st:[`Raíz doble ⇔ discriminante igual a 0`, `Δ = k² − 4·1·${c} = k² − ${4*c}`, `k² = ${4*c}`, `k = ±${m}`]}; },
+  ()=>{ const a=pick([1,2,3]), b=nz(-7,7), c=nz(-6,6); const S=Fr(-b,a), P=Fr(c,a), R=fsub(fmul(S,S),fmul(Fr(2),P));
+    return {q:`Si r y s son las raíces de ${poly([a,b,c])} = 0, calcula r² + s² sin resolver la ecuación`, a:fs(R), st:[`Vieta: r + s = −b/a = ${fs(S)} y r·s = c/a = ${fs(P)}`, `Identidad: r² + s² = (r + s)² − 2rs`, `${HQ(S)}² − 2·${HQ(P)} = ${fs(R)}`]}; } ],
+ T10:[
+  ()=>{ const [p,m,s]=pick([[1,4,2],[2,8,4],[1,9,3],[2,2,2],[3,3,3],[4,1,2],[2,18,6]]); let q; do q=nz(-6,6); while((q*s)%p); const n=q*s/p;
+    return {q:`¿Para qué valor de k el sistema kx + ${p===1?'':p}y = ${num(q)} ; ${m===1?'':m}x + ky = ${num(n)} NO tiene solución?`, a:`k = −${s}`, st:[`Sin solución (o infinitas) cuando el determinante es 0: k·k − ${p}·${m} = 0`, `k² = ${p*m} → k = ${s} o k = −${s}`, `Con k = ${s} las ecuaciones son proporcionales con los términos independientes: infinitas soluciones`, `Con k = −${s} los coeficientes son proporcionales pero los independientes no: sin solución`]}; },
+  ()=>{ let v,c,t1,t2,D; do{ v=rnd(8,25); c=rnd(1,6); t1=rnd(1,4); t2=(v+c)*t1/(v-c); }while(t2%1||t2===t1||t2>10); D=(v+c)*t1;
+    return {q:`Una lancha recorre ${D} km río abajo en ${t1} h y regresa en ${t2} h. Halla la velocidad de la lancha (en aguas tranquilas) y la de la corriente, en km/h`, a:`Lancha: ${v} km/h, corriente: ${c} km/h`, st:[`Río abajo se suman: lancha + corriente = ${D} ÷ ${t1} = ${v+c}`, `Río arriba se restan: lancha − corriente = ${D} ÷ ${t2} = ${v-c}`, `Suma las dos ecuaciones: 2·lancha = ${2*v} → lancha = ${v}`, `Corriente: ${v+c} − ${v} = ${c}`]}; } ],
+ T11:[
+  ()=>{ const P=[]; while(P.length<3){ const v=rnd(-6,7); if(!P.includes(v)) P.push(v); } P.sort((x,y)=>x-y); const di=rnd(0,2), den=P[di], nu=P.filter((_,i)=>i!==di); const ge=Math.random()<.5;
+    const neg=[[-Infinity,P[0]],[P[1],P[2]]], pos=[[P[0],P[1]],[P[2],Infinity]], S=ge?pos:neg;
+    const br=(v,L)=>v===Infinity?'+∞)':v===-Infinity?'(−∞':(v===den?(L?'(':')'):(L?'[':']'))+'', iv=([a,b])=>(a===-Infinity?'(−∞':br(a,true)+num(a))+', '+(b===Infinity?'+∞)':num(b)+br(b,false));
+    return {q:`Resuelve: (${lin(-nu[0])})(${lin(-nu[1])})/(${lin(-den)}) ${ge?'≥':'≤'} 0`, a:S.map(iv).join(' ∪ '), st:[`Puntos críticos: ${P.map(num).join(', ')} (${num(den)} anula el denominador: siempre abierto)`, `Tabla de signos: a la derecha de ${num(P[2])} todo es positivo y el signo cambia en cada punto crítico`, `Signos por tramos: −, +, −, +`, `${ge?'Tramos positivos o cero':'Tramos negativos o cero'}: ${S.map(iv).join(' ∪ ')}`]}; },
+  ()=>{ const a=rnd(-5,5), c=rnd(3,6);
+    return {q:`Resuelve: 1 ≤ |x ${pm(-a).replace('+ 0','').replace('− 0','')}| < ${c}`.replace('|x |','|x|'), a:`(${num(a-c)}, ${num(a-1)}] ∪ [${num(a+1)}, ${num(a+c)})`, st:[`Son dos condiciones a la vez: la distancia de x a ${num(a)} debe ser al menos 1 y menor que ${c}`, `|…| < ${c}: ${num(a-c)} < x < ${num(a+c)}`, `|…| ≥ 1: x ≤ ${num(a-1)} o x ≥ ${num(a+1)}`, `Intersección: (${num(a-c)}, ${num(a-1)}] ∪ [${num(a+1)}, ${num(a+c)})`]}; } ],
+ T12:[
+  ()=>{ const A=nz(-4,4), B=nz(-4,4), x0=rnd(-5,5), y0=rnd(-5,5); const C=-(B*x0-A*y0); const g=Math.abs(gcd(gcd(B,A),C))||1; let [p,q,r]=[B/g,-A/g,C/g]; if(p<0){p=-p;q=-q;r=-r;}
+    const eq=`${terms([[p,'x'],[q,'y'],[r,'']])} = 0`;
+    return {q:`Halla la recta perpendicular a ${terms([[A,'x'],[B,'y']])} ${pm(rnd(1,9))} = 0 que pasa por (${num(x0)}, ${num(y0)}). Escríbela en forma general`, a:eq, st:[`Pendiente de la recta dada: m = −A/B = ${HF(-A,B)}`, `La perpendicular tiene pendiente opuesta e inversa: m⊥ = ${HF(B,A)}`, `Punto-pendiente: ${y0?'y − '+par(y0):'y'} = ${Fr(B,A).d===1?cf(B/A):HQ(Fr(B,A))}${xm(x0)}`, `Forma general: ${eq}`]}; },
+  ()=>{ const a=nz(-8,8), b=nz(-8,8); const g=Math.abs(gcd(a,b)); const L=Math.abs(a*b/g); const A=L/a, B=L/b, C=-L;
+    return {q:`¿Qué área tiene el triángulo que forma la recta ${terms([[A,'x'],[B,'y']])} ${pm(C)} = 0 con los ejes coordenados?`, a:HF(Math.abs(a*b),2), st:[`Corte con el eje x (y = 0): x = ${num(a)}`, `Corte con el eje y (x = 0): y = ${num(b)}`, `Es un triángulo rectángulo de catetos ${Math.abs(a)} y ${Math.abs(b)}`, `Área = ${Math.abs(a)} · ${Math.abs(b)} / 2 = ${HF(Math.abs(a*b),2)}`]}; } ],
+ T13:[
+  ()=>{ const a=rnd(-4,3); const b=rnd(Math.max(a+1,Math.abs(a)+1,1),7);
+    return {q:`Halla el dominio de f(x) = √(x ${pm(-a).replace(/[+−] 0$/,'')})/(x² − ${b*b})`.replace('√(x )','√x'), a:`[${num(a)}, ${b}) ∪ (${b}, +∞)`, st:[`La raíz exige x ${pm(-a)} ≥ 0 → x ≥ ${num(a)}`.replace(/x [+−] 0 ≥/,'x ≥'), `El denominador no puede ser 0: x² ≠ ${b*b} → x ≠ ±${b}`, `−${b} ya queda fuera porque −${b} < ${num(a)}; ${b} sí está dentro y hay que quitarlo`, `Dominio: [${num(a)}, ${b}) ∪ (${b}, +∞)`]}; },
+  ()=>{ const a=pick([1,2,-1,-2,3]), h=rnd(-4,4), k=rnd(-6,6); const c=[a,-2*a*h,a*h*h+k];
+    return {q:`Halla el rango de f(x) = ${poly(c)}`, a:a>0?`[${num(k)}, +∞)`:`(−∞, ${num(k)}]`, st:[`Vértice: x = −b/(2a) = ${num(2*a*h)}/${2*a} = ${num(h)}`.replace('= −b','= −b'), `f(${num(h)}) = ${num(k)}`, `a = ${num(a)} ${a>0?'> 0: abre hacia arriba, el vértice es el mínimo':'< 0: abre hacia abajo, el vértice es el máximo'}`, `Rango: ${a>0?`[${num(k)}, +∞)`:`(−∞, ${num(k)}]`}`]}; } ],
+ X10:[
+  ()=>{ const h=nz(-4,4), k=nz(-5,5), a=pick([2,3,-1,-2]);
+    const ans=`y = ${a===-1?'−':a}(${lin(-h)})² ${pm(k)}`;
+    return {q:`La gráfica de y = x² se ${a<0?'refleja sobre el eje x, se ':''}${Math.abs(a)>1?'estira verticalmente por '+Math.abs(a)+', ':''}desplaza ${Math.abs(h)} a la ${h>0?'derecha':'izquierda'} y ${Math.abs(k)} hacia ${k>0?'arriba':'abajo'}. Escribe su ecuación`, a:ans, st:[`Desplazar ${Math.abs(h)} a la ${h>0?'derecha':'izquierda'}: cambia x por (${lin(-h)})`, `${a<0?'Reflejar sobre el eje x multiplica por −1; ':''}${Math.abs(a)>1?'estirar por '+Math.abs(a)+' multiplica por '+Math.abs(a):''}`.replace(/; $/,'') || 'Sin estiramiento', `Subir o bajar ${Math.abs(k)}: se suma ${num(k)} al final`, ans]}; },
+  ()=>{ const p=rnd(-1,2), m=nz(-3,3), b=rnd(-4,4), x0=rnd(-4,5);
+    const f=x=>x<p?x*x+1:m*x+b, y1=f(x0), y2=f(y1);
+    return {q:`f(x) = x² + 1 si x < ${num(p)} ; ${terms([[m,'x'],[b,'']])} si x ≥ ${num(p)}. Calcula f(f(${num(x0)}))`, a:num(y2), st:[`Primero f(${num(x0)}): como ${num(x0)} ${x0<p?'<':'≥'} ${num(p)}, se usa ${x0<p?'x² + 1':terms([[m,'x'],[b,'']])}`, `f(${num(x0)}) = ${num(y1)}`, `Ahora f(${num(y1)}): como ${num(y1)} ${y1<p?'<':'≥'} ${num(p)}, se usa ${y1<p?'x² + 1':terms([[m,'x'],[b,'']])}`, `f(${num(y1)}) = ${num(y2)}`]}; } ],
+ T14:[
+  ()=>{ const [u,v,r]=pick([[3,4,5],[4,3,5],[-3,4,5],[3,-4,5],[0,5,5],[5,0,5],[6,8,10],[-8,6,10],[5,12,13],[-12,5,13]]); const h=rnd(-3,3), k=rnd(-3,3); const P=[h+u,k+v];
+    const C=-(u*P[0]+v*P[1]); const g=Math.abs(gcd(gcd(u,v),C))||1; let [A,B,D]=[u/g,v/g,C/g]; if(A<0||(A===0&&B<0)){A=-A;B=-B;D=-D;}
+    const eq=`${terms([[A,'x'],[B,'y'],[D,'']])} = 0`;
+    return {q:`Halla la recta tangente a la circunferencia (x ${pm(-h)})² + (y ${pm(-k)})² = ${r*r} en el punto (${num(P[0])}, ${num(P[1])})`.replace(/\(x [+−] 0\)/,'x').replace(/\(y [+−] 0\)/,'y'), a:eq, st:[`Centro (${num(h)}, ${num(k)}); el radio va del centro al punto: (${num(u)}, ${num(v)})`, `La tangente es perpendicular al radio, así que (${num(u)}, ${num(v)}) es su vector normal`, `${[[u,xm(P[0])],[v,xm(P[1],'y')]].filter(t=>t[0]).map((t,i)=>(i&&t[0]>0?' + ':i?' − ':t[0]<0?'−':'')+(Math.abs(t[0])===1?'':Math.abs(t[0]))+t[1]).join('')} = 0`, `Forma general: ${eq}`]}; },
+  ()=>{ const h=rnd(-4,4), k=rnd(-4,4), p=nz(-3,3);
+    const eq=`(x ${pm(-h)})² = ${4*p}(y ${pm(-k)})`.replace(/\(x [+−] 0\)/,'x').replace(/\(y [+−] 0\)/,'y');
+    return {q:`Halla la ecuación de la parábola con foco (${num(h)}, ${num(k+p)}) y directriz y = ${num(k-p)}`, a:eq, st:[`El vértice está a mitad de camino entre foco y directriz: (${num(h)}, ${num(k)})`, `p = distancia con signo del vértice al foco = ${num(p)} (${p>0?'abre hacia arriba':'abre hacia abajo'})`, `Forma: (x − h)² = 4p(y − k)`, eq]}; } ],
+ T15:[
+  ()=>{ const A=[[nz(-3,3),rnd(-3,3)],[rnd(-3,3),nz(-3,3)]]; const M=(X,Y)=>[[X[0][0]*Y[0][0]+X[0][1]*Y[1][0],X[0][0]*Y[0][1]+X[0][1]*Y[1][1]],[X[1][0]*Y[0][0]+X[1][1]*Y[1][0],X[1][0]*Y[0][1]+X[1][1]*Y[1][1]]];
+    const A2=M(A,A), R=[[A2[0][0]-2*A[0][0]+1,A2[0][1]-2*A[0][1]],[A2[1][0]-2*A[1][0],A2[1][1]-2*A[1][1]+1]]; const W=m=>`[${m[0].map(num).join(' ')}; ${m[1].map(num).join(' ')}]`;
+    return {q:`Si A = ${W(A)}, calcula A² − 2A + I`, a:W(R), st:[`A² = A·A = ${W(A2)}`, `2A = ${W(A.map(r=>r.map(v=>2*v)))}`, `I = [1 0; 0 1]`, `Posición por posición: ${W(R)}`]}; },
+  ()=>{ const A=pick([[[2,1],[1,1]],[[3,2],[1,1]],[[1,2],[1,3]],[[2,3],[1,2]],[[3,1],[2,1]],[[1,1],[1,2]],[[4,3],[1,1]]]); const X=[[rnd(-3,3),rnd(-3,3)],[rnd(-3,3),rnd(-3,3)]];
+    const B=[[A[0][0]*X[0][0]+A[0][1]*X[1][0],A[0][0]*X[0][1]+A[0][1]*X[1][1]],[A[1][0]*X[0][0]+A[1][1]*X[1][0],A[1][0]*X[0][1]+A[1][1]*X[1][1]]]; const W=m=>`[${m[0].map(num).join(' ')}; ${m[1].map(num).join(' ')}]`;
+    const Ai=[[A[1][1],-A[0][1]],[-A[1][0],A[0][0]]];
+    return {q:`Resuelve la ecuación matricial A·X = B con A = ${W(A)} y B = ${W(B)}`, a:W(X), st:[`det A = ${A[0][0]}·${A[1][1]} − ${A[0][1]}·${A[1][0]} = 1`, `A⁻¹ = ${W(Ai)} (intercambia la diagonal y cambia el signo de la otra)`, `X = A⁻¹·B (A⁻¹ va a la izquierda, el producto no es conmutativo)`, `X = ${W(X)}`]}; } ],
+ X9:[
+  ()=>{ for(let t=0;t<200;t++){ const a=rnd(-3,3), b=rnd(-3,3), c=rnd(-3,3), d=rnd(-3,3), e=rnd(-3,3), f=rnd(-3,3), u=rnd(-3,3), v=rnd(-3,3);
+      // matriz [[1, u, k],[a,b,c],[d,e,f]]; det = 1(bf−ce) − u(af−cd) + k(ae−bd)
+      const M=a*e-b*d, R=(b*f-c*e)-u*(a*f-c*d); if(!M||R%M) continue; const k=-R/M; if(Math.abs(k)>9) continue;
+      return {q:`¿Para qué valor de k es 0 el determinante de [1 ${num(u)} k; ${num(a)} ${num(b)} ${num(c)}; ${num(d)} ${num(e)} ${num(f)}]?`, a:`k = ${num(k)}`, st:[`Desarrolla por la primera fila (cofactores)`, `1·(${par(b)}·${par(f)} − ${par(c)}·${par(e)}) − ${par(u)}·(${par(a)}·${par(f)} − ${par(c)}·${par(d)}) = ${num(R)}`, `El término de k: k·(${par(a)}·${par(e)} − ${par(b)}·${par(d)}) = ${cf(M)}k`, `${cf(M)}k ${pm(R)} = 0 → k = ${num(k)}`.replace(/k [+−] 0 =/,'k =')]}; } return HARD.X9[1](); },
+  ()=>{ for(let t=0;t<300;t++){ const x=rnd(-4,4), y=rnd(-4,4), z=rnd(-4,4); const A=[[1,rnd(-2,2),rnd(-2,2)],[rnd(-2,2),1,rnd(-2,2)],[rnd(-2,2),rnd(-2,2),1]];
+      const D=A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])-A[0][1]*(A[1][0]*A[2][2]-A[1][2]*A[2][0])+A[0][2]*(A[1][0]*A[2][1]-A[1][1]*A[2][0]); if(!D) continue;
+      const B=A.map(r=>r[0]*x+r[1]*y+r[2]*z); const Ax=A.map((r,i)=>[B[i],r[1],r[2]]); const Dx=Ax[0][0]*(Ax[1][1]*Ax[2][2]-Ax[1][2]*Ax[2][1])-Ax[0][1]*(Ax[1][0]*Ax[2][2]-Ax[1][2]*Ax[2][0])+Ax[0][2]*(Ax[1][0]*Ax[2][1]-Ax[1][1]*Ax[2][0]);
+      const eqs=A.map((r,i)=>`${terms([[r[0],'x'],[r[1],'y'],[r[2],'z']])} = ${num(B[i])}`).join(' ; ');
+      return {q:`Usa Cramer para hallar solo x: ${eqs}`, a:`x = ${num(x)}`, st:[`D = det de los coeficientes = ${num(D)}`, `Dₓ: cambia la columna de x por los resultados (${B.map(num).join(', ')}): Dₓ = ${num(Dx)}`, `x = Dₓ/D = ${num(Dx)}/${par(D)}`, `x = ${num(x)}`]}; } return HARD.X9[0](); } ],
+ T16:[
+  ()=>{ for(let t=0;t<400;t++){ const a=rnd(-3,6), b=rnd(-3,6), c=rnd(1,5); const s=b-a, P=-a*b-2**c; const D=s*s-4*P; const r=Math.round(Math.sqrt(D)); if(D<0||r*r!==D||(s+r)%2) continue;
+      const R=[(s+r)/2,(s-r)/2], ok=R.filter(x=>x+a>0&&x-b>0); if(ok.length!==1||R[0]===R[1]) continue; const bad=R.find(x=>!ok.includes(x));
+      return {q:`Resuelve: log₂(x ${pm(a)}) + log₂(x ${pm(-b)}) = ${c}`.replace(/x [+−] 0\)/g,'x)'), a:`x = ${num(ok[0])}`, st:[`Suma de logaritmos de igual base: log₂[(x ${pm(a)})(x ${pm(-b)})] = ${c}`.replace(/x [+−] 0\)/g,'x)'), `Forma exponencial: (x ${pm(a)})(x ${pm(-b)}) = 2${sup(c)} = ${2**c}`.replace(/\(x [+−] 0\)/g,'x'), `${poly([1,a-b,-a*b-2**c])} = 0 → x = ${num(R[0])} o x = ${num(R[1])}`, `Comprueba: con x = ${num(bad)} algún argumento es ≤ 0 y se descarta`, `Solución: x = ${num(ok[0])}`]}; } return HARD.T16[1](); },
+  ()=>{ const m=rnd(0,3); let n; do n=rnd(0,4); while(n===m); const A=2**m+2**n, B=2**(m+n);
+    return {q:`Resuelve: 4ˣ − ${A}·2ˣ + ${B} = 0`, a:ors([Math.min(m,n),Math.max(m,n)].map(String)), st:[`4ˣ = (2ˣ)²: haz el cambio u = 2ˣ`, `u² − ${A}u + ${B} = 0 → u = ${2**m} o u = ${2**n}`, `2ˣ = ${2**m} → x = ${m}; 2ˣ = ${2**n} → x = ${n}`]}; } ],
+ T17:[
+  ()=>{ const a=nz(-4,4); const R=Fr(3*a,2);
+    return {q:`Calcula: lím x→${num(a)} (x³ ${pm(-(a**3))})/(x² − ${a*a})`, a:fs(R), st:[`Reemplazar da 0/0: hay que factorizar`, `x³ ${pm(-(a**3))} = (${lin(-a)})(${poly([1,a,a*a])})`, `x² − ${a*a} = (${lin(-a)})(${lin(a)})`, `Cancela (${lin(-a)}) y reemplaza x = ${num(a)}: ${3*a*a}/${par(2*a)} = ${fs(R)}`]}; },
+  ()=>{ const c=rnd(1,4), a=rnd(-3,5), b=c*c-a; if(!b) return HARD.T17[1](); const R=Fr(1,2*c);
+    return {q:`Calcula: lím x→${num(a)} (√(x ${pm(b)}) − ${c})/(${lin(-a)})`.replace('(x − 0)','x').replace('(x + 0)','x'), a:fs(R), st:[`Reemplazar da 0/0: multiplica por el conjugado √(x ${pm(b)}) + ${c}`, `Arriba queda (x ${pm(b)}) − ${c*c} = ${lin(-a)}`, `Se cancela (${lin(-a)}): queda 1/(√(x ${pm(b)}) + ${c})`, `Con x = ${num(a)}: 1/(${c} + ${c}) = ${fs(R)}`]}; },
+  ()=>{ const b=nz(-8,8); const R=Fr(b,2);
+    return {q:`Calcula: lím x→∞ (√(x² ${pm(b)}x) − x)`, a:fs(R), st:[`∞ − ∞ es indeterminado: multiplica y divide por el conjugado √(x² ${pm(b)}x) + x`, `Arriba: (x² ${pm(b)}x) − x² = ${terms([[b,'x']])}`, `Divide arriba y abajo entre x: ${num(b)}/(√(1 ${pm(b)}/x) + 1)`, `Cuando x → ∞: ${num(b)}/(1 + 1) = ${fs(R)}`]}; } ],
+ T18:[
+  ()=>{ const a=nz(-2,2), b=rnd(-4,4), x0=rnd(-2,2); const y0=a*x0**3+b*x0, m=3*a*x0*x0+b, n=y0-m*x0;
+    return {q:`Halla la recta tangente a f(x) = ${poly([a,0,b,0])} en x = ${num(x0)}`, a:`y = ${terms([[m,'x'],[n,'']])||'0'}`, st:[`Punto: f(${num(x0)}) = ${num(y0)}`, `Derivada: f′(x) = ${poly([3*a,0,b])}`, `Pendiente: m = f′(${num(x0)}) = ${num(m)}`, `${y0?'y − '+par(y0):'y'} = ${m?cf(m)+xm(x0):'0'} → y = ${terms([[m,'x'],[n,'']])||'0'}`]}; },
+  ()=>{ const L=4*rnd(10,60);
+    return {q:`Con ${L} m de cerca quieres cercar un terreno rectangular junto a un río (el lado del río no lleva cerca). ¿Cuál es el área máxima en m²?`, a:String(L*L/8), st:[`Sea x el lado perpendicular al río: el lado paralelo mide ${L} − 2x`, `Área = x(${L} − 2x) = ${L}x − 2x²`, `Derivada del área: ${L} − 4x; se iguala a 0 → x = ${L/4}`, `Área máxima: ${L/4} · ${L/2} = ${L*L/8}`]}; },
+  ()=>{ const a=rnd(1,4), c=rnd(-5,5); const yM=2*a**3+c;
+    return {q:`f(x) = x³ − ${3*a*a}x ${pm(c)}. Halla el máximo local (punto)`.replace(' + 0.','.').replace(' − 0.','.'), a:`(${num(-a)}, ${num(yM)})`, st:[`f′(x) = 3x² − ${3*a*a} = 0 → x = ±${a}`, `f″(x) = 6x: en x = −${a} es negativa → máximo; en x = ${a}, mínimo`, `f(−${a}) = ${num(-(a**3))} + ${3*a**3}${c?' '+pm(c):''} = ${num(yM)}`, `Máximo local: (${num(-a)}, ${num(yM)})`]}; } ],
+ X2:[
+  ()=>pick([
+    {q:'Resuelve en [0°, 360°): 2sen²x − sen x − 1 = 0', a:'x = 90° o x = 210° o x = 330°', st:['Cambio u = sen x: 2u² − u − 1 = 0','(2u + 1)(u − 1) = 0 → u = 1 o u = −1/2','sen x = 1 → 90°','sen x = −1/2 → 210° y 330° (III y IV cuadrante)']},
+    {q:'Resuelve en [0°, 360°): 2cos²x + cos x − 1 = 0', a:'x = 60° o x = 180° o x = 300°', st:['Cambio u = cos x: 2u² + u − 1 = 0','(2u − 1)(u + 1) = 0 → u = 1/2 o u = −1','cos x = 1/2 → 60° y 300°','cos x = −1 → 180°']},
+    {q:'Resuelve en [0°, 360°): tan²x = 3', a:'x = 60° o x = 120° o x = 240° o x = 300°', st:['tan x = √3 o tan x = −√3','tan x = √3 → 60° y 240° (I y III)','tan x = −√3 → 120° y 300° (II y IV)']},
+    {q:'Resuelve en [0°, 360°): 2sen x cos x = cos x', a:'x = 30° o x = 90° o x = 150° o x = 270°', st:['No dividas entre cos x (perderías soluciones): pasa todo a un lado','cos x(2sen x − 1) = 0','cos x = 0 → 90° y 270°','sen x = 1/2 → 30° y 150°']},
+    {q:'Resuelve en [0°, 360°): 2sen²x = 1 − cos x', a:'x = 0° o x = 120° o x = 240°', st:['Usa sen²x = 1 − cos²x: 2 − 2cos²x = 1 − cos x','2cos²x − cos x − 1 = 0 → (2cos x + 1)(cos x − 1) = 0','cos x = 1 → 0°','cos x = −1/2 → 120° y 240°']} ]),
+  ()=>{ const [a,b,c,C]=pick([[3,8,7,60],[5,8,7,60],[8,15,13,60],[7,15,13,60],[5,21,19,60],[3,5,7,120],[7,8,13,120],[5,16,19,120]]); const k=rnd(1,3);
+    return {q:`En un triángulo, a = ${a*k}, b = ${b*k} y el ángulo entre ellos es C = ${C}°. Halla c`, a:String(c*k), st:[`Ley de cosenos: c² = a² + b² − 2ab·cos C`, `cos ${C}° = ${C===60?'1/2':'−1/2'}`, `c² = ${sq(a*k)} + ${sq(b*k)} ${C===60?'−':'+'} ${a*b*k*k} = ${sq(c*k)}`, `c = ${c*k}`]}; } ],
+ X3:[
+  ()=>{ const [a,b]=pick([[3,2],[4,3],[5,3],[5,4],[4,2],[6,4],[3,1]]), h=nz(-4,4), k=nz(-4,4); const A=b*b, B=a*a; const D=-2*A*h, E=-2*B*k, F=A*h*h+B*k*k-A*B;
+    return {q:`Halla el centro y los semiejes de ${terms([[A,'x²'],[B,'y²'],[D,'x'],[E,'y'],[F,'']])} = 0`, a:`Centro (${num(h)}, ${num(k)}), a = ${a}, b = ${b}`, st:[`Agrupa y saca factor: ${cf(A)}(x² ${pm(-2*h)}x) + ${cf(B)}(y² ${pm(-2*k)}y) = ${num(-F)}`, `Completa cuadrados: ${cf(A)}(x ${pm(-h)})² + ${cf(B)}(y ${pm(-k)})² = ${num(-F)} + ${A*h*h} + ${B*k*k} = ${A*B}`, `Divide entre ${A*B}: (x ${pm(-h)})²/${a*a} + (y ${pm(-k)})²/${b*b} = 1`, `Centro (${num(h)}, ${num(k)}), a = ${a}, b = ${b}`]}; },
+  ()=>{ const [a,b,c]=pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[6,8,10],[8,6,10],[1,1,0]].filter(t=>t[2]));
+    return {q:`Halla la ecuación de la hipérbola con vértices (±${a}, 0) y focos (±${c}, 0)`, a:`x²/${a*a} − y²/${b*b} = 1`, st:[`Vértices en el eje x: forma x²/a² − y²/b² = 1 con a = ${a}`, `Focos: c = ${c}`, `En la hipérbola: b² = c² − a² = ${c*c} − ${a*a} = ${b*b}`, `x²/${a*a} − y²/${b*b} = 1`]}; } ],
+ X4:[
+  ()=>{ const [u,v,ang]=pick([[[1,1],[1,0],45],[[1,2],[-2,1],90],[[1,1],[-1,0],135],[[2,2],[0,3],45],[[1,-1],[-1,1],180],[[3,0],[-1,1],135],[[1,0],[1,-1],45],[[2,1],[-1,2],90],[[1,3],[-3,1],90]]); const k1=rnd(1,3), k2=rnd(1,3); const U=u.map(x=>x*k1), V=v.map(x=>x*k2);
+    const dot=U[0]*V[0]+U[1]*V[1]; return {q:`Halla el ángulo entre u = (${U.map(num).join(', ')}) y v = (${V.map(num).join(', ')})`, a:ang+'°', st:[`u·v = ${par(U[0])}·${par(V[0])} + ${par(U[1])}·${par(V[1])} = ${num(dot)}`, `|u| = √${U[0]**2+U[1]**2} y |v| = √${V[0]**2+V[1]**2}`, `cos θ = u·v/(|u||v|) = ${ang===45?'√2/2':ang===90?'0':ang===135?'−√2/2':'−1'}`, `θ = ${ang}°`]}; },
+  ()=>{ const s=rnd(1,5), p=pick([1,2,4,-1,-2]); const q=-s*s/p; if(q%1) return HARD.X4[1]();
+    return {q:`¿Para qué valores de k son perpendiculares u = (k, ${num(p)}) y v = (k, ${num(q)})?`, a:`k = ${s} o k = −${s}`, st:[`Perpendiculares ⇔ producto escalar 0`, `u·v = k·k + ${par(p)}·${par(q)} = k² ${pm(p*q)}`, `k² = ${s*s}`, `k = ±${s}`]}; } ],
+ X5:[
+  ()=>{ for(let t=0;t<200;t++){ const abc=rnd(1,4), ab=abc+rnd(0,5), ac=abc+rnd(0,5), bc=abc+rnd(0,5); const A=ab+ac-abc+rnd(0,8), B=ab+bc-abc+rnd(0,8), C=ac+bc-abc+rnd(0,8); const U=A+B+C-ab-ac-bc+abc; const none=rnd(0,10), T=U+none;
+      return {q:`De ${T} estudiantes: ${A} llevan Álgebra, ${B} Python y ${C} Estadística; ${ab} llevan Álgebra y Python, ${ac} Álgebra y Estadística, ${bc} Python y Estadística, y ${abc} los tres. ¿Cuántos no llevan ninguno?`, a:String(none), st:[`Inclusión–exclusión: |A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|`, `${A} + ${B} + ${C} − ${ab} − ${ac} − ${bc} + ${abc} = ${U}`, `Ninguno: ${T} − ${U} = ${none}`]}; } },
+  ()=>{ const F=[['(p → q) ↔ (¬q → ¬p)',(p,q)=>(!p||q)===(q||!p)],['(p ∧ q) → p',(p,q)=>!(p&&q)||p],['p → (p ∨ q)',(p,q)=>!p||p||q],['(p → q) → (q → p)',(p,q)=>!(!p||q)||(!q||p)],['¬(p ∧ q) ↔ (¬p ∨ ¬q)',(p,q)=>(!(p&&q))===(!p||!q)],['(p ∨ q) → p',(p,q)=>!(p||q)||p],['(p ∧ ¬p) → q',(p,q)=>true],['p ∨ (q → p)',(p,q)=>p||!q||p],['[(p → q) ∧ p] → q',(p,q)=>!((!p||q)&&p)||q],['(p ↔ q) ∨ p',(p,q)=>(p===q)||p]]; const [f,fn]=pick(F);
+    const rows=[[true,true],[true,false],[false,true],[false,false]], vals=rows.map(([p,q])=>fn(p,q)), taut=vals.every(Boolean); const fail=rows[vals.indexOf(false)];
+    return {q:`¿Es ${f} una tautología? (sí/no)`, a:taut?'Sí':'No', st:[`Haz la tabla de verdad con las 4 combinaciones de p y q`, `Resultados (VV, VF, FV, FF): ${vals.map(v=>v?'V':'F').join(', ')}`, taut?`Siempre es V: es tautología`:`Con p = ${fail[0]?'V':'F'} y q = ${fail[1]?'V':'F'} es F: no es tautología`]}; } ],
+ X6:[
+  ()=>{ let a,b,c,d; do{ a=nz(-4,4); b=rnd(-5,5); c=nz(-3,3); d=rnd(-5,5); }while(a*d-b*c===0);
+    const N=terms([[d,'x'],[-b,'']]), D=terms([[-c,'x'],[a,'']]);
+    return {q:`Halla la inversa de f(x) = (${terms([[a,'x'],[b,'']])})/(${terms([[c,'x'],[d,'']])})`, a:`f⁻¹(x) = (${N})/(${D})`, st:[`Escribe y = (${terms([[a,'x'],[b,'']])})/(${terms([[c,'x'],[d,'']])}) e intercambia x con y`, `x(${terms([[c,'y'],[d,'']])}) = ${terms([[a,'y'],[b,'']])}`, `Agrupa los términos con y: y(${terms([[c,'x'],[-a,'']])}) = ${terms([[-d,'x'],[b,'']])}`, `y = (${N})/(${D})`]}; },
+  ()=>{ for(let t=0;t<200;t++){ const a=rnd(-5,5), b=pick([1,1,2,-1]), c=rnd(-6,6), s=rnd(1,5); const V=s*s+a; const R=[(s-c)/b,(-s-c)/b]; if(R.some(x=>x%1)) continue;
+      return {q:`f(x) = x² ${pm(a)} y g(x) = ${terms([[b,'x'],[c,'']])}. Resuelve (f ∘ g)(x) = ${num(V)}`.replace(' + 0 y',' y').replace(' − 0 y',' y'), a:ors(R.map(num)), st:[`(f ∘ g)(x) = f(g(x)) = (${terms([[b,'x'],[c,'']])})² ${pm(a)}`.replace(/ [+−] 0$/,''), `(${terms([[b,'x'],[c,'']])})² = ${num(V)} ${pm(-a)} = ${s*s}`.replace(/ [+−] 0 =/,' ='), `${terms([[b,'x'],[c,'']])} = ${s} o ${terms([[b,'x'],[c,'']])} = −${s}`, `x = ${num(R[0])} o x = ${num(R[1])}`]}; } } ],
+ X7:[
+  ()=>{ const a1=rnd(-10,10), d=nz(-4,5), i=rnd(2,5), j=i+rnd(3,7), n=pick([15,20,25,30]); const S=n*(2*a1+(n-1)*d)/2;
+    return {q:`En una progresión aritmética, a${sub(i)} = ${num(a1+(i-1)*d)} y a${sub(j)} = ${num(a1+(j-1)*d)}. Calcula la suma de los ${n} primeros términos`, a:num(S), st:[`a${sub(j)} − a${sub(i)} = (${j} − ${i})d → ${num((j-i)*d)} = ${j-i}d → d = ${num(d)}`, `a₁ = a${sub(i)} − ${i-1}d = ${num(a1)}`, `Sₙ = n(2a₁ + (n − 1)d)/2 = ${n}(2·${par(a1)} + ${n-1}·${par(d)})/2`, `S = ${num(S)}`]}; },
+  ()=>{ const t=rnd(1,98); if(t%11===0) return HARD.X7[1](); const R=Fr(t,99); const tt=String(t).padStart(2,'0');
+    return {q:`Escribe 0,${tt}${tt}${tt}… (el ${tt} se repite) como fracción usando una serie geométrica`, a:fs(R), st:[`0,${tt}${tt}… = ${t}/100 + ${t}/10000 + …: geométrica con a₁ = ${t}/100 y r = 1/100`, `|r| < 1: S = a₁/(1 − r)`, `S = (${t}/100)/(1 − 1/100) = ${t}/99`, `Simplificada: ${fs(R)}`]}; } ],
+ X8:[
+  ()=>{ const w=rnd(3,6), m=rnd(3,7), k=rnd(2,4); const tot=Cn(w+m,k), none=Cn(m,k);
+    return {q:`Hay ${w} mujeres y ${m} varones. ¿Cuántos comités de ${k} personas tienen al menos una mujer?`, a:String(tot-none), st:[`"Al menos una" = total − ninguna mujer`, `Total: C(${w+m}, ${k}) = ${tot}`, `Sin mujeres (solo varones): C(${m}, ${k}) = ${none}`, `${tot} − ${none} = ${tot-none}`]}; },
+  ()=>{ const r=rnd(2,6), b=rnd(2,6); const R=Fr(Cn(r,2)+Cn(b,2),Cn(r+b,2));
+    return {q:`Una urna tiene ${r} bolas rojas y ${b} azules. Sacas 2 sin devolver. ¿Probabilidad de que sean del mismo color?`, a:fs(R), st:[`Casos posibles: C(${r+b}, 2) = ${Cn(r+b,2)}`, `Ambas rojas: C(${r}, 2) = ${Cn(r,2)}; ambas azules: C(${b}, 2) = ${Cn(b,2)}`, `Favorables: ${Cn(r,2)} + ${Cn(b,2)} = ${Cn(r,2)+Cn(b,2)}`, `P = ${Cn(r,2)+Cn(b,2)}/${Cn(r+b,2)} = ${fs(R)}`]}; },
+  ()=>{ const n=rnd(4,6), k=rnd(1,n-1); const R=Fr(Cn(n,k),2**n);
+    return {q:`Lanzas una moneda ${n} veces. ¿Probabilidad de obtener exactamente ${k} caras?`, a:fs(R), st:[`Cada secuencia tiene probabilidad (1/2)${sup(n)} = 1/${2**n}`, `Formas de elegir dónde caen las ${k} caras: C(${n}, ${k}) = ${Cn(n,k)}`, `P = ${Cn(n,k)}/${2**n} = ${fs(R)}`]}; } ],
+ X11:[
+  ()=>{ const [o,a,h]=pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17],[15,8,17]]); const Q=pick(['II','III','IV','I']); const sS=Q==='I'||Q==='II'?1:-1, sC=Q==='I'||Q==='IV'?1:-1; const which=pick(['sen 2θ','cos 2θ']);
+    const sn=Fr(sS*o,h), cs=Fr(sC*a,h); const R=which==='sen 2θ'?fmul(Fr(2),fmul(sn,cs)):fsub(fmul(cs,cs),fmul(sn,sn));
+    return {q:`Si sen θ = ${fs(sn)} y θ está en el cuadrante ${Q}, calcula ${which}`, a:fs(R), st:[`cos²θ = 1 − sen²θ = 1 − ${o*o}/${h*h} = ${a*a}/${h*h}`, `En el cuadrante ${Q} el coseno es ${sC>0?'positivo':'negativo'}: cos θ = ${fs(cs)}`, which==='sen 2θ'?`sen 2θ = 2 sen θ cos θ = 2·${HQ(sn)}·${HQ(cs)}`:`cos 2θ = cos²θ − sen²θ = ${a*a}/${h*h} − ${o*o}/${h*h}`, `${which} = ${fs(R)}`]}; },
+  ()=>pick([
+    {q:'Resuelve en [0°, 360°): cos 2x = cos x', a:'x = 0° o x = 120° o x = 240°', st:['cos 2x = 2cos²x − 1: 2cos²x − cos x − 1 = 0','(2cos x + 1)(cos x − 1) = 0','cos x = 1 → 0°','cos x = −1/2 → 120° y 240°']},
+    {q:'Resuelve en [0°, 360°): sen 2x = sen x', a:'x = 0° o x = 60° o x = 180° o x = 300°', st:['sen 2x = 2 sen x cos x: 2 sen x cos x − sen x = 0','sen x(2cos x − 1) = 0','sen x = 0 → 0° y 180°','cos x = 1/2 → 60° y 300°']},
+    {q:'Resuelve en [0°, 360°): cos 2x + 3sen x = 2', a:'x = 30° o x = 90° o x = 150°', st:['cos 2x = 1 − 2sen²x: 1 − 2sen²x + 3sen x − 2 = 0','2sen²x − 3sen x + 1 = 0 → (2sen x − 1)(sen x − 1) = 0','sen x = 1/2 → 30° y 150°','sen x = 1 → 90°']} ]) ]
+};
+Object.entries(HARD).forEach(([id,L])=>{ if(!XGEN[id]) XGEN[id]=[]; L.forEach(f=>XGEN[id].push({l:3,h:1,f})); });
+function genHard(id){ const L=HARD[id]; if(!L) return null; const o=tidyItem(pick(L)()); o.l=3; o.hx=1; o.tp=id; return o; }
+
+/* ===================== v20 · "❓ Tengo una duda": explicaciones por tipo de duda ===================== */
+// DUDAS[id] = [[pregunta, explicación detallada, regex de cuándo es más útil (opcional)]]
+const DUDA_GEN=[
+ ['No sé por dónde empezar','Haz estas 4 preguntas en orden: 1) ¿Qué me piden exactamente (un número, una expresión, un intervalo)? 2) ¿Qué tipo de ejercicio es? Si no lo ves claro, toca 🧭 Regla. 3) ¿Cuál es el primer paso típico de ese tipo (simplificar, factorizar, pasar términos, reemplazar)? 4) Escribe ese paso aunque no veas el final: muchas veces el siguiente aparece solo. Si después de 2 minutos sigues sin avanzar, pide UNA pista, no la solución completa.'],
+ ['Entiendo la solución pero no podría hacerlo sin ayuda','Es normal: leer una solución da sensación de dominio, pero no es lo mismo que recuperarla de memoria. Haz esto: cierra la solución, toca 🔁 Otro parecido y resuélvelo sin mirar. Si te trabas, mira solo el paso donde te trabaste. Repetirlo mañana (sin mirar) es lo que fija el método.'],
+ ['Mi respuesta es correcta pero la marca mal','Prueba otra forma de escribirla: fracciones con / (3/4), potencias con ^ o ² (x^2), raíces con √ o sqrt, intervalos con corchetes [ ] y paréntesis ( ), varias soluciones separadas por "o" (x = 2 o x = −3). Si confirmas que es equivalente, usa "✓ Lo hice bien" para marcarla a mano.'],
+ ['Me sale un decimal y la respuesta es una fracción','Deja las fracciones como fracciones hasta el final: los decimales redondeados (0,333…) hacen que el resultado salga distinto. Si tu decimal es exacto (0,5 = 1/2), el corrector lo acepta. Para convertir: 0,75 = 75/100 = 3/4.'],
+ ['Me equivoco por los signos','Tres reglas que evitan la mayoría de errores: 1) Un signo menos delante de un paréntesis cambia el signo de TODO lo de adentro. 2) (−a)² es positivo, pero −a² es negativo. 3) Al pasar un término al otro lado cambia de signo; un factor que multiplica pasa dividiendo (y no cambia de signo). Escribe los negativos entre paréntesis cuando reemplaces: 3·(−2), no 3·−2.']
+];
+const DUDAS={
+ T1:[['¿Por qué no puedo sumar numeradores y denominadores?','Porque a/b + c/d habla de partes de tamaños distintos. 1/2 + 1/3 no es 2/5: medio pastel más un tercio es más de medio pastel, y 2/5 es menos. Primero se convierten a partes iguales (denominador común): 1/2 = 3/6 y 1/3 = 2/6, entonces la suma es 5/6. Atajo: a/b + c/d = (ad + bc)/(bd), y luego simplificas.',/\+|−/],
+  ['¿En qué orden hago las operaciones?','Paréntesis → potencias y raíces → multiplicaciones y divisiones (de izquierda a derecha) → sumas y restas (de izquierda a derecha). Ejemplo: 2 + 3 × 4 = 2 + 12 = 14, no 20. Y 12 ÷ 3 × 2 = 4 × 2 = 8 (de izquierda a derecha), no 12 ÷ 6.',/×|·|÷/],
+  ['¿Cómo divido fracciones?','Dividir entre una fracción es multiplicar por su inversa: (a/b) ÷ (c/d) = (a/b)·(d/c). Ejemplo: (3/4) ÷ (1/2) = (3/4)·(2/1) = 6/4 = 3/2. Tiene sentido: ¿cuántas mitades caben en 3/4? Una y media.',/÷/],
+  ['¿Cuándo simplifico?','Siempre al final, y si quieres también antes de multiplicar (cruzado) para trabajar con números más pequeños. Divide numerador y denominador entre su MCD: 18/24 → MCD 6 → 3/4. Una fracción está simplificada cuando arriba y abajo no comparten ningún divisor.'],
+  ['¿Cómo planteo un problema de "gasto una fracción de lo que queda"?','Ojo con "de lo que queda": la segunda fracción NO es del total. Si gastas 1/4 y luego 1/3 de lo que quedó, queda (3/4)·(2/3) = 1/2 del total. Trabaja siempre con "qué fracción queda" y multiplica.',/queda|resto|Gastas/]],
+ T2:[['¿Por qué a⁰ = 1?','Por la regla de la división: aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰, pero también todo número entre sí mismo es 1. Así que a⁰ = 1 (con a ≠ 0).'],
+  ['¿Qué significa un exponente negativo?','a⁻ⁿ = 1/aⁿ: das la vuelta a la base. 2⁻³ = 1/8. (2/3)⁻² = (3/2)² = 9/4. Un exponente negativo NO hace negativo el número.',/−\d|\^\(−|⁻/],
+  ['¿Cuándo se suman y cuándo se multiplican los exponentes?','Misma base multiplicándose: se SUMAN (x²·x³ = x⁵). Potencia de potencia: se MULTIPLICAN ((x²)³ = x⁶). Base distinta: no se juntan (2³·3² se calcula por separado). Si dudas, desarrolla: x²·x³ = (x·x)(x·x·x) = cinco x.'],
+  ['¿Por qué subir 20 % y bajar 20 % no deja el mismo precio?','Porque el segundo porcentaje se calcula sobre un número distinto. 100 → +20 % → 120 → −20 % de 120 = 24 → 96. En general se multiplica: 100 · 1,2 · 0,8 = 96. Los porcentajes sucesivos se multiplican, no se suman.',/%/],
+  ['¿Cómo calculo un porcentaje rápido?','p % de N = p·N/100. El 15 % de 80: 10 % es 8, 5 % es 4, total 12. Para aumentar p %: multiplica por (1 + p/100); para disminuir: por (1 − p/100).',/%/]],
+ T3:[['¿Por qué √(a + b) no es √a + √b?','Prueba con números: √(9 + 16) = √25 = 5, pero √9 + √16 = 3 + 4 = 7. La raíz sí se reparte en productos (√(ab) = √a·√b) pero NO en sumas.'],
+  ['¿Cómo simplifico una raíz?','Busca el mayor cuadrado perfecto que divida al número: √72 = √(36·2) = 6√2. Cuadrados útiles: 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144. Si no encuentras el mayor, hazlo en pasos: √72 = √(4·18) = 2√18 = 2·3√2 = 6√2.',/√/],
+  ['¿Cuándo puedo sumar raíces?','Solo si son semejantes (mismo índice y mismo número dentro): 2√3 + 5√3 = 7√3, como 2 manzanas + 5 manzanas. √2 + √3 no se puede juntar. Por eso primero se simplifica: √8 + √2 = 2√2 + √2 = 3√2.',/\+|−/],
+  ['¿Qué es racionalizar y para qué sirve?','Es quitar la raíz del denominador multiplicando arriba y abajo por algo que no cambie el valor (vale 1). Si abajo hay √a, multiplica por √a/√a. Si abajo hay √a ± √b, multiplica por el conjugado (√a ∓ √b), porque (√a − √b)(√a + √b) = a − b no tiene raíces.',/Racionaliza|\/\(?√/],
+  ['¿Qué significa x^(m/n)?','El denominador es el índice de la raíz y el numerador la potencia: x^(3/4) = ∜(x³). Ejemplo: 8^(2/3) = (∛8)² = 2² = 4. Conviene sacar la raíz primero para trabajar con números pequeños.']],
+ T4:[['Olvido el doble producto en (a + b)²','(a + b)² NO es a² + b². Es (a + b)(a + b) = a² + ab + ba + b² = a² + 2ab + b². Compruébalo con números: (3 + 2)² = 25, y 9 + 4 = 13 no da. El término 2ab es el "rectángulo" que falta en el dibujo del cuadrado.',/\)²/],
+  ['¿Cómo multiplico dos polinomios sin perderme?','Cada término del primero por cada término del segundo, en orden. Con (x + 2)(x² − 3x + 1): primero x·(todo) = x³ − 3x² + x, luego 2·(todo) = 2x² − 6x + 2, y al final juntas semejantes: x³ − x² − 5x + 2. Cuenta: 2 términos × 3 términos = 6 productos antes de juntar.'],
+  ['¿Qué son términos semejantes?','Los que tienen exactamente la misma parte literal (misma letra con el mismo exponente): 3x² y −5x² sí; 3x² y 3x no. Solo los semejantes se suman: 3x² − 5x² = −2x².'],
+  ['Al restar polinomios me equivoco','El signo menos afecta a TODO el segundo paréntesis: (3x² − x) − (x² − 5x) = 3x² − x − x² + 5x. Cambia el signo de cada término del segundo y luego suma normalmente.',/\) − \(/],
+  ['¿Cómo uso el teorema del resto en problemas con k?','El residuo de dividir P(x) entre (x − r) es P(r). Si te dan el residuo, reemplaza x por r, iguala al residuo y despeja k. Cuidado con (x + 2): ahí r = −2.',/residuo|k /]],
+ T5:[['¿Qué método de factorización uso primero?','Siempre en este orden: 1) Factor común. 2) Cuenta los términos: 2 términos → diferencia de cuadrados (o suma/diferencia de cubos); 3 términos → trinomio (cuadrado perfecto, x² + bx + c o aspa); 4 términos → agrupación. 3) Revisa si algún factor se puede seguir factorizando ("completamente").'],
+  ['¿Cómo encuentro los dos números en x² + bx + c?','Buscas dos números que MULTIPLICADOS den c y SUMADOS den b. Empieza por los pares de divisores de c. Si c es positivo, ambos tienen el signo de b; si c es negativo, tienen signos distintos y el mayor (en valor absoluto) lleva el signo de b. Ej.: x² − 2x − 15 → −5 y 3.',/x² [+−]/],
+  ['¿Cómo funciona el aspa (ax² + bx + c con a ≠ 1)?','Descompón ax² en dos factores (p·q = a) y c en dos factores (r·s = c), cruza: p·s + q·r debe dar b. Ejemplo: 2x² + 7x + 3 → 2x y x; 1 y 3 → cruzado: 2x·3 + x·1 = 7x ✓ → (2x + 1)(x + 3). Si no sale, prueba otra combinación o intercambia r y s.',/\d+x²/],
+  ['¿Es x² + 9 factorizable?','No en los reales: la suma de cuadrados no se factoriza (x² + 9 nunca vale 0). Solo la DIFERENCIA: x² − 9 = (x − 3)(x + 3). Por eso x⁴ − 16 = (x² − 4)(x² + 4) = (x − 2)(x + 2)(x² + 4).'],
+  ['¿Cómo compruebo mi factorización?','Multiplica tus factores y debes volver al original. También sirve reemplazar x por un número (por ejemplo x = 2) en el original y en tu resultado: deben dar lo mismo.']],
+ X1:[['¿Qué pongo cuando falta un grado en Ruffini?','Un 0 en su lugar. x³ − 5x + 2 tiene coeficientes 1, 0, −5, 2. Si te olvidas del 0, todas las columnas se corren y el resultado sale mal.',/Ruffini|÷/],
+  ['¿Qué número pongo a la izquierda en Ruffini?','La raíz del divisor: para (x − 3) pones 3; para (x + 3) pones −3. Piensa: ¿qué x hace cero al divisor?',/\(x [+−]/],
+  ['¿Cómo busco raíces de un polinomio?','Teorema de las raíces racionales: las posibles raíces enteras son los divisores del término independiente (con ±). Prueba primero ±1, ±2… reemplazando: si P(r) = 0, r es raíz. Luego divide por Ruffini y el cociente ya es de un grado menor.',/raíces|raíz/],
+  ['¿Qué relación hay entre residuo y factor?','Si el residuo de P(x) ÷ (x − r) es 0, entonces (x − r) es factor de P(x) y r es raíz. El residuo siempre es P(r) (teorema del resto), así que puedes calcularlo sin dividir.']],
+ T7:[['¿Por qué al pasar un número al otro lado cambia de signo?','Porque en realidad sumas o restas lo mismo a ambos lados. x + 5 = 12 → restas 5 a ambos lados → x = 7. "Pasar" es un atajo. Lo que multiplica pasa dividiendo: 3x = 12 → divides ambos lados entre 3.'],
+  ['¿Cómo quito los denominadores?','Multiplica TODOS los términos (de ambos lados) por el MCM de los denominadores. Error frecuente: multiplicar solo las fracciones y olvidar los enteros. Y si el numerador tiene varios términos, ponlo entre paréntesis: −(x − 3)/4 → −(x − 3), que da −x + 3.',/\/\d/],
+  ['¿Cómo planteo un problema con palabras?','1) Elige qué es x (escríbelo: "x = edad de Luis"). 2) Traduce cada frase a una expresión con x. 3) Busca la frase que dice "es igual a" para formar la ecuación. 4) Resuelve y responde con unidades. 5) Comprueba en el enunciado original.',/[a-z]{4,} [a-z]{4,} [a-z]{4,}/],
+  ['¿Qué pasa si la x desaparece?','Si queda algo verdadero (como 3 = 3), hay infinitas soluciones. Si queda algo falso (como 3 = 5), no hay solución.']],
+ T8:[['¿Puedo cancelar términos que se suman?','No. Solo se cancelan FACTORES (cosas que multiplican). En (x + 3)/(x + 5) no se puede tachar x. Primero factoriza arriba y abajo, y luego cancela paréntesis completos iguales: (x − 2)(x + 1)/((x − 2)(x + 4)) = (x + 1)/(x + 4).',/Simplifica/],
+  ['¿Por qué hay que revisar las soluciones al final?','Al multiplicar por un denominador con x, puedes introducir valores que lo anulan. Esos valores no son válidos (dividir entre 0). Antes de empezar, anota las restricciones (x ≠ …) y descarta cualquier solución que las viole. Si todas se descartan: sin solución.',/Resuelve/],
+  ['¿Cómo saco el MCM de expresiones?','Factoriza cada denominador y toma cada factor distinto con su mayor exponente. (x − 1) y (x² − 1) = (x − 1)(x + 1) → MCM = (x − 1)(x + 1).'],
+  ['¿Cómo simplifico fracciones dentro de fracciones?','Multiplica arriba y abajo por el MCM de los denominadores pequeños. (1 + 1/x)/(1 − 1/x) → multiplica por x → (x + 1)/(x − 1).']],
+ T9:[['¿Cuándo uso la fórmula general y cuándo factorizo?','Si encuentras rápido los dos números, factoriza (más rápido). Si no, usa la fórmula x = (−b ± √Δ)/(2a) con Δ = b² − 4ac: siempre funciona. Si falta c (ax² + bx = 0), saca x factor común. Si falta b (ax² + c = 0), despeja x².'],
+  ['¿Qué me dice el discriminante?','Δ = b² − 4ac. Si Δ > 0: dos soluciones reales distintas. Si Δ = 0: una raíz doble. Si Δ < 0: no hay soluciones reales. Útil en problemas de "¿para qué k…?": igualas Δ a 0 (raíz doble), o pides Δ > 0 o Δ < 0.',/discriminante|raíz doble|Δ|k/],
+  ['No puedo dividir entre x','En x² = 3x, si divides entre x pierdes la solución x = 0. Mejor: x² − 3x = 0 → x(x − 3) = 0 → x = 0 o x = 3.'],
+  ['¿Qué son suma y producto de raíces (Vieta)?','En ax² + bx + c = 0: r + s = −b/a y r·s = c/a. Sirven para calcular expresiones con las raíces sin hallarlas: r² + s² = (r + s)² − 2rs; 1/r + 1/s = (r + s)/(rs).',/r y s|raíces/],
+  ['¿Cómo resuelvo x⁴ − 5x² + 4 = 0?','Es bicuadrada: cambia u = x². Queda u² − 5u + 4 = 0 → u = 1 o u = 4. Vuelve a x: x² = 1 → x = ±1; x² = 4 → x = ±2. Si algún u es negativo, ese no da soluciones reales.',/x⁴/]],
+ T10:[['¿Qué método conviene: sustitución, igualación o reducción?','Sustitución: si una variable ya está despejada o tiene coeficiente 1. Reducción (eliminación): si los coeficientes de una variable son iguales u opuestos, o fáciles de igualar. Igualación: si ambas ecuaciones tienen la misma variable despejada. Los tres dan el mismo resultado.'],
+  ['¿Cómo sé si el sistema no tiene solución o tiene infinitas?','Si al eliminar desaparecen las dos variables: 0 = 0 (verdadero) → infinitas (misma recta); 0 = 5 (falso) → sin solución (rectas paralelas). Con determinante: si es 0, nunca hay solución única.',/solución|soluciones|k/],
+  ['¿Cómo planteo un problema de dos incógnitas?','Necesitas dos ecuaciones: normalmente una cuenta "cantidades" (x + y = total de cosas) y otra cuenta "valores" (precio·x + precio·y = total de dinero). Define bien x e y al inicio.',/[a-z]{5,} [a-z]{5,}/],
+  ['¿Cómo hago un sistema 3×3?','Elimina la misma variable en dos pares de ecuaciones (por ejemplo z con la 1.ª y 2.ª, y z con la 1.ª y 3.ª). Te queda un 2×2. Resuélvelo y reemplaza para hallar la tercera. O usa Gauss/Cramer.',/z/]],
+ T11:[['¿Por qué se invierte la desigualdad al multiplicar por un negativo?','Porque multiplicar por −1 "refleja" la recta: 2 < 5, pero −2 > −5. Así que −3x ≤ 12 → x ≥ −4. Solo se invierte al multiplicar o dividir por un negativo; sumar o restar nunca la invierte.',/−\d+x|−x/],
+  ['¿Cuándo uso corchete y cuándo paréntesis?','Corchete [ ] incluye el extremo (≤, ≥). Paréntesis ( ) lo excluye (<, >). Con ∞ siempre paréntesis. Los ceros del denominador siempre van con paréntesis (no se puede dividir entre 0).'],
+  ['¿Cómo hago la tabla de signos?','1) Lleva todo a un lado (… > 0) y factoriza. 2) Marca los puntos críticos (ceros de arriba y de abajo) en la recta. 3) Prueba un número en cada tramo o usa que el signo cambia en cada raíz simple. 4) Elige los tramos con el signo pedido.',/\)\(|\/\(/],
+  ['¿Cómo resuelvo con valor absoluto?','|A| < c → −c < A < c (un intervalo). |A| > c → A < −c o A > c (dos intervalos). Piensa en distancia: |x − 3| < 2 son los x a menos de 2 unidades de 3, es decir (1, 5).',/\|/],
+  ['¿Puedo multiplicar por el denominador en (x + 2)/(x − 3) < 0?','No directamente: no sabes si (x − 3) es positivo o negativo, y eso cambia el sentido. Usa la tabla de signos con numerador y denominador.',/\/\(/]],
+ T12:[['¿Cómo calculo la pendiente?','m = (y₂ − y₁)/(x₂ − x₁): cuánto sube entre cuánto avanza. Respeta el orden en ambos (el mismo punto primero arriba y abajo). Si la recta está en forma general Ax + By + C = 0, m = −A/B.'],
+  ['¿Paralelas y perpendiculares?','Paralelas: misma pendiente. Perpendiculares: pendientes inversas y opuestas, m₁·m₂ = −1. Si m = 2/3, la perpendicular tiene m = −3/2.',/perpendicular|paralel/],
+  ['¿Cómo escribo la ecuación de una recta?','Con un punto (x₁, y₁) y la pendiente m: y − y₁ = m(x − x₁). Luego, si te la piden en forma general, pasa todo a un lado y quita denominadores: Ax + By + C = 0.'],
+  ['¿Cómo hallo dónde corta a los ejes?','Con el eje x: haz y = 0 y despeja x. Con el eje y: haz x = 0 y despeja y. Con esos dos puntos puedes graficar o calcular el área del triángulo con los ejes (base·altura/2).',/ejes|corta/]],
+ T13:[['¿Cómo hallo el dominio?','Empieza con todos los reales y quita: 1) valores que anulan un denominador; 2) valores que hacen negativo lo de dentro de una raíz par; 3) valores que hacen ≤ 0 el argumento de un logaritmo. Si hay varias condiciones, se cumplen todas a la vez (intersección).',/dominio/i],
+  ['¿Cómo hallo el rango de una parábola?','Halla el vértice: x = −b/(2a), y = f(x). Si a > 0 la parábola abre hacia arriba: rango [y_vértice, +∞). Si a < 0: (−∞, y_vértice].',/rango/i],
+  ['¿Par o impar?','Calcula f(−x). Si es igual a f(x): par (simétrica respecto al eje y). Si es igual a −f(x): impar (simétrica respecto al origen). Si no es ninguna de las dos: ni par ni impar. Atajo para polinomios: solo potencias pares → par; solo impares (sin constante) → impar.',/par/],
+  ['¿Qué significa f(3)?','Reemplazar x por 3 en la fórmula, con paréntesis: si f(x) = x² − 2x, f(3) = (3)² − 2(3) = 3. Con negativos los paréntesis son obligatorios: f(−2) = (−2)² − 2(−2) = 8.']],
+ X10:[['¿Por qué f(x − 3) mueve la gráfica a la DERECHA?','Porque para obtener el mismo valor que f tenía en x = 0, ahora necesitas x = 3. Todo ocurre 3 unidades más tarde → a la derecha. Lo de adentro (afecta a x) va "al revés"; lo de afuera (afecta a y) va "derecho": f(x) + 2 sube 2.'],
+  ['¿Cómo evalúo una función a trozos?','Mira primero en qué condición cae tu x y usa SOLO ese trozo. Si x está justo en la frontera, fíjate cuál de los dos trozos tiene el "≤" o "≥" (el que incluye el igual).',/si x/],
+  ['¿Cómo hago que una función a trozos sea continua?','En el punto de cambio, los dos trozos deben dar el mismo valor: calcula el límite por la izquierda con un trozo, por la derecha con el otro, e iguala. De ahí despejas el parámetro.',/continua|b la hace/],
+  ['¿Qué hace un número que multiplica?','a·f(x): estira verticalmente (si |a| > 1) o comprime (si |a| < 1); si a < 0, además refleja sobre el eje x. f(a·x): comprime horizontalmente por 1/a.']],
+ T14:[['¿Cómo saco centro y radio de x² + y² + Dx + Ey + F = 0?','Completa cuadrados: agrupa x y y, suma (D/2)² y (E/2)² a ambos lados. Queda (x − h)² + (y − k)² = r². El centro es (h, k) con los signos cambiados respecto a los paréntesis, y el radio es la raíz del lado derecho.',/x² \+ y²/],
+  ['¿Cómo sé hacia dónde abre una parábola?','(x − h)² = 4p(y − k) abre arriba (p > 0) o abajo (p < 0). (y − k)² = 4p(x − h) abre a la derecha (p > 0) o a la izquierda (p < 0). La variable al cuadrado indica el eje de simetría.',/parábola|²\s*=/],
+  ['¿Qué son foco y directriz?','Cada punto de la parábola está a la misma distancia del foco (un punto) y de la directriz (una recta). El vértice está justo en medio. p es la distancia del vértice al foco.',/foco|directriz/],
+  ['¿Cómo hallo la recta tangente a una circunferencia?','La tangente es perpendicular al radio en el punto de contacto. Usa el vector del centro al punto como vector normal: si es (u, v), la tangente es u(x − x₀) + v(y − y₀) = 0.',/tangente/]],
+ T15:[['¿Por qué A·B no es igual a B·A?','El producto de matrices combina filas de la primera con columnas de la segunda; al cambiar el orden combinas otras cosas. Por eso en A·X = B se despeja X = A⁻¹·B (A⁻¹ a la izquierda), no B·A⁻¹.'],
+  ['¿Cómo multiplico matrices?','El elemento (i, j) del resultado es la fila i de la primera "por" la columna j de la segunda: multiplicas elemento a elemento y sumas. Solo se puede si las columnas de la primera = filas de la segunda.',/·\[|\]·|A²|A·/],
+  ['¿Cómo hago Gauss sin perderme?','Objetivo: ceros debajo de la diagonal. Usa la fila del pivote para eliminar debajo: F2 ← F2 − (a₂₁/a₁₁)·F1. Haz una operación por paso y escribe cuál. Al final despejas de abajo hacia arriba.',/Gauss/]],
+ X9:[['¿Cómo calculo un determinante 3×3?','Regla de Sarrus: suma los productos de las 3 diagonales hacia abajo y resta los de las 3 hacia arriba. O por cofactores: desarrolla por una fila con ceros (menos trabajo), con signos + − + alternados.',/det|determinante/],
+  ['¿Cuándo existe la inversa?','Solo si el determinante no es 0. Para 2×2: A⁻¹ = (1/det)·[d −b; −c a]. Compruébala: A·A⁻¹ debe dar la identidad.',/inversa/],
+  ['¿Cómo uso Cramer?','x = Dₓ/D, donde D es el determinante de los coeficientes y Dₓ es el mismo pero cambiando la columna de x por los resultados. Igual para y, z. Solo funciona si D ≠ 0.',/Cramer/]],
+ T16:[['¿Qué significa log_b(x)?','Es el exponente: log_b(x) = y significa bʸ = x. log₂ 8 = 3 porque 2³ = 8. Pregúntate: "¿a qué exponente elevo la base para obtener x?"'],
+  ['¿Por qué hay que comprobar las soluciones con logaritmos?','El argumento de un logaritmo debe ser positivo. Al juntar logs (log A + log B = log AB) puedes generar soluciones que hacen negativo A o B. Reemplaza cada solución en la ecuación ORIGINAL y descarta las que den argumentos ≤ 0.',/log/],
+  ['¿Cómo resuelvo 3ˣ = 7?','Si no puedes poner ambos lados con la misma base, aplica logaritmo: x = log 7 / log 3 (o ln 7/ln 3). Si sí puedes (como 2ˣ = 32 = 2⁵), iguala exponentes: x = 5.',/ˣ/],
+  ['¿Qué hago con 4ˣ − 6·2ˣ + 8 = 0?','4ˣ = (2ˣ)². Cambia u = 2ˣ: u² − 6u + 8 = 0 → u = 2 o u = 4 → x = 1 o x = 2. Si u sale negativo, se descarta (2ˣ siempre es positivo).',/4ˣ|9ˣ/]],
+ T17:[['¿Qué hago si me sale 0/0?','No es el resultado: es una "indeterminación" que te dice que hay un factor común escondido. Factoriza arriba y abajo y cancela; si hay raíces, multiplica por el conjugado. Luego vuelve a reemplazar.',/→/],
+  ['¿Cómo hago límites al infinito de fracciones?','Divide arriba y abajo entre la mayor potencia del DENOMINADOR. Atajo: grado de arriba < grado de abajo → 0; iguales → cociente de coeficientes principales; arriba mayor → ±∞.',/∞/],
+  ['¿Y con √(…) − x cuando x → ∞?','Es ∞ − ∞ (indeterminado). Multiplica y divide por el conjugado √(…) + x, simplifica arriba y divide entre x. Ejemplo: lím (√(x² + 6x) − x) = 6/2 = 3.',/√.*∞/],
+  ['¿Cuándo no existe un límite?','Cuando los límites laterales (por izquierda y por derecha) son distintos, o cuando la función crece sin control de manera distinta a cada lado. En funciones a trozos, calcula cada lado con su trozo.',/si x|Existe/]],
+ T18:[['¿Cuándo uso la regla de la cadena?','Cuando hay una función dentro de otra: (algo)ⁿ, √(algo), sen(algo), e^(algo). Derivas la de afuera dejando "algo" igual, y multiplicas por la derivada de "algo". Ej.: [(3x + 1)⁵]′ = 5(3x + 1)⁴·3.',/\)[²³⁴⁵]|√\(|sen|cos|e\^/],
+  ['¿Producto o cociente?','(fg)′ = f′g + fg′. (f/g)′ = (f′g − fg′)/g² (el orden en el cociente importa: primero la derivada de arriba). Si puedes simplificar antes de derivar, hazlo: menos trabajo.',/·|\//],
+  ['¿Cómo saco la recta tangente?','Necesitas un punto y una pendiente: el punto es (a, f(a)); la pendiente es f′(a). Luego y − f(a) = f′(a)(x − a).',/tangente/],
+  ['¿Cómo resuelvo un problema de optimización?','1) Dibuja y nombra la variable. 2) Escribe lo que quieres maximizar/minimizar como función de UNA variable (usa la condición para eliminar la otra). 3) Deriva e iguala a 0. 4) Comprueba que es máximo o mínimo (segunda derivada o signos). 5) Responde lo que piden.',/máxim|mínim|área/],
+  ['¿Máximo o mínimo?','En un punto crítico (f′ = 0): si f″ < 0 es máximo (curva hacia abajo), si f″ > 0 es mínimo. También: si f′ pasa de + a −, máximo; de − a +, mínimo.',/máximo|mínimo/]],
+ X2:[['¿Cómo recuerdo los valores de 30°, 45° y 60°?','Seno de 0°, 30°, 45°, 60°, 90°: √0/2, √1/2, √2/2, √3/2, √4/2. El coseno es la misma lista al revés. tan = sen/cos. Así: sen 30° = 1/2, cos 30° = √3/2, tan 45° = 1.'],
+  ['¿Qué signo tiene en cada cuadrante?','I: todas positivas. II: solo seno. III: solo tangente. IV: solo coseno. El valor numérico lo da el ángulo de referencia (lo que falta hasta 180° o 360°).',/°/],
+  ['¿Cómo resuelvo una ecuación trigonométrica?','1) Usa identidades para que quede una sola función (solo sen o solo cos). 2) Trátala como ecuación algebraica (cambio u = sen x). 3) Para cada valor, busca TODOS los ángulos en [0°, 360°): normalmente dos por valor. 4) No dividas entre sen x o cos x: factoriza (perderías soluciones).',/Resuelve/],
+  ['¿Ley de senos o de cosenos?','Senos: si conoces un lado y su ángulo opuesto (a/sen A = b/sen B). Cosenos: si conoces dos lados y el ángulo ENTRE ellos, o los tres lados: c² = a² + b² − 2ab cos C.',/triángulo/]],
+ X3:[['¿Cómo distingo elipse e hipérbola?','En la ecuación con x² y y²: si ambos tienen el mismo signo, elipse (o circunferencia si los coeficientes son iguales). Si tienen signos opuestos, hipérbola.'],
+  ['¿c² = a² − b² o a² + b²?','Elipse: c² = a² − b² (los focos están DENTRO, c < a). Hipérbola: c² = a² + b² (los focos están FUERA de los vértices, c > a).',/focos|c =/],
+  ['¿Cómo llevo la ecuación general a la forma canónica?','Agrupa x con x y y con y, saca el coeficiente de x² y de y² como factor, completa cuadrados (lo que sumas dentro, multiplicado por el factor, se suma también al otro lado) y divide todo para que quede 1 a la derecha.',/= 0/]],
+ X4:[['¿Cómo hallo el ángulo entre vectores?','cos θ = (u·v)/(|u||v|). Si u·v = 0 son perpendiculares (90°). Si es positivo, el ángulo es agudo; negativo, obtuso.',/ángulo/],
+  ['¿Qué es el producto escalar?','u·v = u₁v₁ + u₂v₂: multiplicas componente a componente y sumas. Da un NÚMERO, no un vector. Mide qué tanto apuntan en la misma dirección.'],
+  ['¿Cómo sé si dos vectores son paralelos?','Si uno es múltiplo del otro: (2, 4) = 2·(1, 2). Equivalente: u₁v₂ − u₂v₁ = 0.',/paralel/]],
+ X5:[['¿Cuándo es falsa una implicación p → q?','Solo cuando p es V y q es F (prometer y no cumplir). Si p es F, la implicación es V sin importar q.',/→/],
+  ['¿Qué es una tautología?','Una fórmula que es V en TODAS las filas de su tabla de verdad. Para demostrar que NO lo es, basta una fila donde sea F.',/tautolog/],
+  ['¿Cómo cuento con diagramas de Venn?','Inclusión–exclusión: |A ∪ B| = |A| + |B| − |A ∩ B| (restas lo contado dos veces). Con tres conjuntos: suma los tres, resta las tres intersecciones de a dos, suma la de los tres. Llena el Venn desde el centro hacia afuera.',/llevan|estudian|ambos/],
+  ['¿Leyes de De Morgan?','¬(p ∧ q) = ¬p ∨ ¬q y ¬(p ∨ q) = ¬p ∧ ¬q: al negar, cada parte se niega y ∧ ↔ ∨ se intercambian. En conjuntos: (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ.',/¬/]],
+ X6:[['¿(f ∘ g)(x) es f(x)·g(x)?','No. Es f(g(x)): primero aplicas g y el resultado lo metes en f. Y el orden importa: f(g(x)) suele ser distinto de g(f(x)).',/∘/],
+  ['¿Cómo hallo la inversa?','1) Escribe y = f(x). 2) Intercambia x e y. 3) Despeja y. 4) Comprueba: f(f⁻¹(x)) = x. Solo existe si f es inyectiva (cada y viene de un solo x); a veces hay que restringir el dominio (x² con x ≥ 0).',/inversa/],
+  ['¿Cómo despejo y en x = (2y + 1)/(y − 3)?','Multiplica en cruz: x(y − 3) = 2y + 1 → xy − 3x = 2y + 1. Pasa los términos con y a un lado: xy − 2y = 3x + 1. Saca y factor común: y(x − 2) = 3x + 1 → y = (3x + 1)/(x − 2).',/\)\/\(/]],
+ X7:[['¿Aritmética o geométrica?','Aritmética: se SUMA siempre lo mismo (diferencia d). Geométrica: se MULTIPLICA siempre por lo mismo (razón r). Revisa restando dos consecutivos y dividiéndolos.'],
+  ['¿Qué fórmulas uso?','Aritmética: aₙ = a₁ + (n − 1)d; Sₙ = n(a₁ + aₙ)/2. Geométrica: aₙ = a₁·rⁿ⁻¹; Sₙ = a₁(rⁿ − 1)/(r − 1); infinita (|r| < 1): S = a₁/(1 − r).'],
+  ['Me dan dos términos que no son el primero','Resta: aⱼ − aᵢ = (j − i)·d → despejas d. Luego a₁ = aᵢ − (i − 1)d.',/a[₀-₉]/],
+  ['¿Cómo paso un decimal periódico a fracción?','0,ababab… = ab/99 (dos cifras que se repiten → 99; una cifra → 9; tres → 999). Viene de la serie geométrica ab/100 + ab/10000 + … con r = 1/100.',/periódico|repite/]],
+ X8:[['¿Permutación o combinación?','¿Importa el orden? Sí (podios, contraseñas, cargos distintos) → permutación P(n, k) = n!/(n − k)!. No (comités, grupos, manos de cartas) → combinación C(n, k) = n!/(k!(n − k)!).'],
+  ['¿Cómo calculo "al menos uno"?','Casi siempre es más fácil por el complemento: P(al menos uno) = 1 − P(ninguno). En conteo: total − (casos sin ninguno).',/al menos/],
+  ['¿Con o sin reposición?','Sin reposición, el total disminuye después de cada extracción: P(dos rojas) = (r/n)·((r − 1)/(n − 1)). Con reposición, se repite la misma probabilidad.',/sin devolver|reposición/],
+  ['¿Por qué se multiplican las probabilidades?','Para sucesos que pasan uno Y otro (independientes, o encadenados con la probabilidad condicionada). Se SUMAN cuando es uno U otro y no pueden pasar a la vez.']],
+ X11:[['¿Cómo demuestro una identidad?','Trabaja SOLO un lado (el más complicado) hasta llegar al otro. Herramientas: pasar todo a seno y coseno, sen²x + cos²x = 1, sacar común denominador, factorizar. No pases términos de un lado al otro como en una ecuación.',/identidad|Demuestra/],
+  ['¿Cuál fórmula de cos 2x uso?','Hay tres: cos²x − sen²x = 2cos²x − 1 = 1 − 2sen²x. Elige la que deje una sola función: si la ecuación tiene sen x, usa 1 − 2sen²x; si tiene cos x, usa 2cos²x − 1.',/cos 2x/],
+  ['¿Cómo calculo sen 2θ si conozco sen θ?','Halla cos θ con cos²θ = 1 − sen²θ, y elige el signo según el cuadrante. Luego sen 2θ = 2 sen θ cos θ y cos 2θ = cos²θ − sen²θ.',/2θ/]]
+};
+function dudasFor(tp,q){ const L=(DUDAS[tp]||[]).map(d=>({t:d[0],x:d[1],r:d[2]&&d[2].test(String(q||''))})); const rel=L.filter(d=>d.r), rest=L.filter(d=>!d.r); return {rel, rest, gen:DUDA_GEN.map(d=>({t:d[0],x:d[1]}))}; }
+function dudaHtml(tp,q){ const D=dudasFor(tp,q); const item=(d,open)=>`<details class="duda"${open?' open':''}><summary>${esc(d.t)}</summary><div>${mth(d.x)}</div></details>`;
+  return `${D.rel.length?`<p class="muted" style="margin:0 0 6px;font-size:12.5px">Más relacionadas con este ejercicio:</p>${D.rel.map((d,i)=>item(d,i===0)).join('')}`:''}${D.rest.length?`<p class="muted" style="margin:10px 0 6px;font-size:12.5px">Otras dudas de ${esc(tp)}:</p>${D.rest.map(d=>item(d,false)).join('')}`:''}<p class="muted" style="margin:10px 0 6px;font-size:12.5px">Dudas generales:</p>${D.gen.map(d=>item(d,false)).join('')}`; }
+
+/* ===================== v20 · Reto examen, dudas, ejemplo resuelto + desvanecido, comodidad ===================== */
+const FADE_LS='arbolAli.fade';
+const fadeOn=()=>localStorage.getItem(FADE_LS)!=='0';
+function hardDone(){ const m=meta(); return m.hardDone=m.hardDone||{}; }
+function startHard(id){ id=id||practice.topic||defaultTopic(); if(!HARD[id]){ toast('Este tema aún no tiene reto tipo examen'); return; }
+  const g=()=>{ try{ return genHard(id); }catch(e){ return null; } }; const first=g(); if(!first) return;
+  runStart({kind:'hard', title:'🎓 Reto tipo examen · '+id, topic:id, items:[first], gen:g}); }
+
+/* --- Ejemplo resuelto primero y luego uno con pasos a medias (efecto del ejemplo resuelto + desvanecimiento) --- */
+{ const oS=runStart; runStart=function(o){ try{
+    const tp=o&&(o.topic||((o.items||[])[0]||{}).tp);
+    const novice=o&&o.kind==='focus'?(+P(tp).count||0)<5:o&&o.kind==='hard'?!hardDone()[tp]:false;
+    if(o&&o.gen&&tp&&novice&&fadeOn()&&!o.noFade){ const we=o.gen(), fd=o.gen();
+      if(we&&(we.st||[]).length>=2){ we.we=1; we.tp=tp; const items=[we];
+        if(fd&&(fd.st||[]).length>=3){ fd.fade=Math.max(1,Math.floor(fd.st.length/2)); fd.tp=tp; items.push(fd); }
+        o={...o, items:items.concat(o.items||[])}; } }
+  }catch(e){} return oS.call(this,o); }; }
+
+function sheetShow(title, html){ const sh=document.getElementById('nbSheet'); if(!sh) return null;
+  sh.innerHTML=`<div class="sh-head"><b>${title}</b><button class="nb-x sm" id="shX" aria-label="Cerrar">✕</button></div><div class="sh-body">${html}</div>`;
+  sh.hidden=false; sh.querySelector('#shX').onclick=()=>{ sh.hidden=true; }; return sh; }
+function weHtml(it){ const hs=it.st||[]; return `<p class="muted" style="margin-top:0">Míralo con calma: cada paso tiene su porqué. Después harás uno parecido con menos ayuda.</p><ol class="stp">${hs.map(x=>`<li>${mth(x)}${stepWhy(x)}</li>`).join('')}</ol><div class="goal"><b>Respuesta:</b> ${mth(it.a)}</div>`; }
+function dudaOpen(it){ const sh=sheetShow('❓ Tengo una duda', dudaHtml(it.tp,it.q)); if(sh){ sh.querySelector('.sh-body').scrollTop=0; buzz(4); } }
+
+{ const oA=ansRender; ansRender=function(){ const it=runItem(), box=document.getElementById('nbAns');
+    if(it&&box&&it.we){ box.innerHTML=`<div class="we-bar"><div><b>📘 Ejemplo resuelto</b><small>Primero mira cómo se hace.</small></div><button class="btn" id="weSee">Ver pasos</button><button class="btn pri" id="weGo">Ahora yo ›</button></div><button class="lnk" id="weOff">No mostrar ejemplos resueltos</button>`;
+      box.querySelector('#weSee').onclick=()=>sheetShow('📘 Ejemplo resuelto', weHtml(it));
+      box.querySelector('#weGo').onclick=()=>{ const sh=document.getElementById('nbSheet'); if(sh) sh.hidden=true; RUN.items.splice(RUN.i,1); buzz(6); runRender(); };
+      box.querySelector('#weOff').onclick=()=>{ try{ localStorage.setItem(FADE_LS,'0'); }catch(e){} toast('Listo: ya no se mostrarán ejemplos resueltos (puedes activarlos en ⋯)'); box.querySelector('#weGo').click(); };
+      if(!it._weShown){ it._weShown=1; setTimeout(()=>{ if(runItem()===it) sheetShow('📘 Ejemplo resuelto', weHtml(it)); },60); }
+      return; }
+    const r=oA.apply(this,arguments); if(!it||!box) return r;
+    if(it.fade&&!(it.ok||it.bad)){ const row=box.querySelector('.ans-row'); if(row) row.insertAdjacentHTML('beforebegin',`<details class="fade-box" open><summary>🧩 Pasos ya hechos: complétalo tú</summary><ol class="stp">${it.st.slice(0,it.fade).map(x=>`<li>${mth(x)}</li>`).join('')}<li class="muted">…sigue tú desde aquí</li></ol></details>`); }
+    const hp=box.querySelector('.nb-help'); if(hp&&!(RUN&&RUN.noHelp&&!(it.ok||it.bad))){ hp.insertAdjacentHTML('beforeend',`<button class="btn sm" data-duda="1">❓ Duda</button>`); }
+    box.querySelectorAll('[data-duda]').forEach(b=>b.onclick=()=>dudaOpen(it));
+    return r; }; }
+
+/* --- Feedback al fallar: enlace a la duda más relacionada --- */
+function dudaHint(tp,q){ const D=dudasFor(tp,q); const d=D.rel[0]; return d?` <button class="lnk" data-duda="1">❓ ${esc(d.t)}</button>`:` <button class="lnk" data-duda="1">❓ ¿Tienes una duda? Mira las explicaciones</button>`; }
+{ const oC=runCheck; runCheck=function(){ const it=runItem(); const r=oC.apply(this,arguments);
+    if(it&&it.ok&&it.hx&&it.tp){ hardDone()[it.tp]=1; save(); }
+    if(it&&!it.ok&&it.tries&&RUN&&!RUN.noHelp&&!/data-duda/.test(it.fb||'')){ it.fb=(it.fb||'')+dudaHint(it.tp,it.q); const f=document.getElementById('nbFb'); if(f){ f.innerHTML=it.fb; f.querySelectorAll('[data-duda]').forEach(b=>b.onclick=()=>dudaOpen(it)); } }
+    return r; }; }
+
+/* --- Menú ⋯: activar/desactivar ejemplos resueltos --- */
+{ const oM=typeof runMenu==='function'?runMenu:null; if(oM) runMenu=function(){ const r=oM.apply(this,arguments); try{ const sh=document.getElementById('nbSheet'); const body=sh&&!sh.hidden&&sh.querySelector('.sh-body'); if(body&&!body.querySelector('#fadeT')){ body.insertAdjacentHTML('beforeend',`<label class="chk" style="margin-top:8px"><input type="checkbox" id="fadeT" ${fadeOn()?'checked':''}><span>📘 Mostrar un ejemplo resuelto antes de practicar un tema nuevo</span></label>`); body.querySelector('#fadeT').onchange=e=>{ try{ localStorage.setItem(FADE_LS,e.target.checked?'1':'0'); }catch(_){} }; } }catch(e){} return r; }; }
+
+/* --- Estudio: botón de reto, duda y avance automático --- */
+{ const oP=practiceItem; practiceItem=function(it,i){ let h=oP.apply(this,arguments);
+    h=h.replace('<div class="pi-tools">',`<div class="pi-tools"><button class="btn sm" data-sduda="${i}">❓ Duda</button>`);
+    return h; }; }
+{ const oB=bindSolve; bindSolve=function(w){ const r=oB.apply(this,arguments); const card=w&&w.querySelector('#practiceCard'); if(!card) return r;
+    const showDuda=i=>{ const it=practice.items[i], li=card.querySelector('#pi'+i); if(!li) return; let bx=li.querySelector('.duda-box'); if(bx){ bx.remove(); return; }
+      li.querySelector('.pi-tools').insertAdjacentHTML('afterend',`<div class="duda-box">${dudaHtml(practice.topic,it.q)}</div>`); buzz(4); };
+    card.querySelectorAll('[data-sduda]').forEach(b=>b.onclick=()=>showDuda(+b.dataset.sduda));
+    card.querySelectorAll('[data-chk]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{ const i=+b.dataset.chk, it=practice.items[i]; if(!it) return;
+      if(it.ok){ const nx=document.getElementById('pi'+(i+1)); if(nx){ nx.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'}); const inp=nx.querySelector('.ans-in'); if(inp&&!inp.disabled) setTimeout(()=>{ try{ inp.focus({preventScroll:true}); }catch(e){} },350); } return; }
+      if(it.tries){ const fb=card.querySelector('#fb'+i); if(fb&&!fb.querySelector('[data-duda]')){ fb.insertAdjacentHTML('beforeend',dudaHint(practice.topic,it.q)); fb.querySelector('[data-duda]').onclick=()=>{ const li=card.querySelector('#pi'+i); if(!li.querySelector('.duda-box')) showDuda(i); const d=li.querySelector('.duda-box'); if(d) d.scrollIntoView({behavior:'smooth',block:'nearest'}); }; } }
+    },30)));
+    return r; }; }
+{ const oR=renderStudy; renderStudy=function(){ const r=oR.apply(this,arguments); try{ const one=document.getElementById('pOne'); if(one&&!document.getElementById('pHard')&&HARD[practice.topic]){ one.insertAdjacentHTML('afterend',`<button class="btn" id="pHard">🎓 Reto tipo examen</button>`); document.getElementById('pHard').onclick=()=>startHard(practice.topic); } }catch(e){} return r; }; }
+
+/* --- Panel del tema: botón de reto tipo examen (arriba, siempre visible) --- */
+{ const oO=openPanel; openPanel=function(id){ const r=oO.apply(this,arguments); try{ const st=document.getElementById('pSt'); if(st&&HARD[id]&&GEN[id]&&!document.querySelector('[data-hardgo]')){ st.parentNode.insertAdjacentHTML('afterend',`<button class="btn hard-go" data-hardgo="${id}">🎓 Reto tipo examen (nivel universidad)</button>`); document.querySelector('[data-hardgo]').onclick=e=>{ e.preventDefault(); try{ closePanel(); }catch(_){} startHard(id); }; } }catch(e){} return r; }; }
+/* --- Corrector: acepta ±a cuando la respuesta tiene dos soluciones, y rectas escritas como y = … --- */
+{ const oC=checkAnswer; checkAnswer=function(u,a,q){ let r=oC.apply(this,arguments); if(r!==false) return r; try{ const U=String(u||'').trim(), A=String(a||'');
+    if(/±/.test(U)&&!/±/.test(A)&&/ o /.test(A)){ const m=U.match(/^(.*?=\s*)?±\s*(.+)$/); if(m){ const pre=m[1]||'', v=m[2].trim(); const r2=oC.call(this,`${pre}${v} o ${pre}−${v}`,a,q); if(r2) return true; } }
+    if(/=/.test(A)&&/[xy]/.test(A)&&/=/.test(U)&&!/ o |;/.test(A)){ const ea=eqSig(ansClean(A))||eqSig(A), eu=eqSig(U); if(ea&&eu&&propSig(ea,eu)) return true; }
+  }catch(e){} return r; }; }
+/* --- Corrector: respuestas que son ecuaciones completas (ax² + bx + c = 0, Ax + By + C = 0, cónicas) se comparan como ecuaciones --- */
+const isLabel=s=>/^\s*([a-zA-Zα-ωΔ](?:[₀-₉]|[′']{1,2})?(?:\(\s*[a-z]\s*\)|⁻¹\(\s*[a-z]\s*\))?|[a-zA-Z]{1,6})\s*$/.test(s);
+{ const oC=checkAnswer; checkAnswer=function(u,a,q){ try{ const A=String(a||''), U=String(u||'').trim(); const k=A.split('=');
+    if(U&&k.length===2&&/[xy]/.test(k[0])&&!isLabel(k[0])&&!/ o |;|,|∈/.test(A)){ const ea=eqSig(A); if(ea){ const uu=/=/.test(U)?U:U+' = 0'; const ku=uu.split('='); const eu=ku.length===2?eqSig(uu):null; if(eu) return propSig(ea,eu); } } }catch(e){} return oC.apply(this,arguments); }; }
+/* --- Corrector: si la respuesta tiene "algo = valor" (log₂(8) = 3, "34 m; sen θ = …"), también deben coincidir los números de la izquierda --- */
+const numsOf=s=>(String(s).replace(/[₀-₉]/g,c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).match(/\d+(?:\.\d+)?/g)||[]);
+{ const oC=checkAnswer; checkAnswer=function(u,a,q){ const r=oC.apply(this,arguments); try{ if(r!==true) return r; const A=String(a||''), k=A.split('=');
+    if(k.length===2&&!isLabel(k[0])&&!/[xy]/.test(k[0])&&numsOf(k[0]).length&&(/=|;/.test(String(u))||/log/.test(k[0]))){ const need=numsOf(k[0]), have=numsOf(u); const pool=have.slice(); for(const n of need){ const i=pool.findIndex(v=>+v===+n); if(i<0) return false; pool.splice(i,1); } } }catch(e){} return r; }; }
+/* --- Corrector: respuestas con ";" (números en orden), con ± y frases entre comillas --- */
+{ const oC=checkAnswer; checkAnswer=function(u,a,q){ const A=String(a||''), U=String(u||'').trim();
+    try{ if(U&&/^[“"].*[”"]$/.test(A.trim())){ const W=s=>noAcc(s).replace(/[“”"'.,;:¡!¿?]/g,' ').split(/\s+/).filter(w=>w&&!['que','el','la','los','las'].includes(w)).sort().join(' '); return W(U)===W(A); } }catch(e){}
+    const r=oC.apply(this,arguments); if(r!==true) return r;
+    try{ if(/;/.test(A)&&!/^\[/.test(A.trim())){ const nA=numsOf(A), nU=numsOf(U); if(nA.length&&nA.join('|')!==nU.join('|')) return false; }
+      if(/±/.test(A)&&/±/.test(U)){ const p=oC.call(this,U.replace(/±/g,'+'),A.replace(/±/g,'+'),q), m=oC.call(this,U.replace(/±/g,'−'),A.replace(/±/g,'−'),q); if(p===false||m===false) return false; } }catch(e){} return r; }; }
+/* --- Corrector: "2 y 12" son dos números, no 2·y·12 --- */
+{ const NY=/^\s*[−-]?\d+(?:[.,]\d+)?(?:\/\d+)?(?:\s+y\s+[−-]?\d+(?:[.,]\d+)?(?:\/\d+)?)+\s*$/;
+  const vals=s=>String(s).replace(/−/g,'-').split(/\s+y\s+|\s*,\s+|\s*;\s*|\s+o\s+/).map(t=>{ t=t.trim().replace(',','.'); const m=t.match(/^(-?\d+(?:\.\d+)?)(?:\/(\d+))?$/); return m?(+m[1])/(m[2]?+m[2]:1):NaN; });
+  const oC=checkAnswer; checkAnswer=function(u,a,q){ const A=String(a||''), U=String(u||'').trim();
+    try{ if(NY.test(A)){ const va=vals(A).sort((x,y)=>x-y), vu=vals(U.replace(/^[a-z]\s*=\s*/i,'')).sort((x,y)=>x-y); if(va.every(Number.isFinite)) return vu.length===va.length&&vu.every((v,i)=>Math.abs(v-va[i])<1e-9); }
+      if(NY.test(U)&&!NY.test(A)){ const r2=oC.call(this,U.replace(/\s+y\s+/g,', '),a,q); if(r2!==false) return r2; } }catch(e){}
+    return oC.apply(this,arguments); }; }
 
 /* ===================== v17 · Integración ===================== */
 function v17HomeBlocks(){
