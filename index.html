@@ -750,6 +750,11 @@ body.mkb-on #nb .nb-ans{padding-bottom:6px}
 @media (prefers-reduced-motion:reduce){#nb.show,#nbg.show,#lab.show,#mkb.show,.nb-sheet{animation:none}}
 .sub-row{display:flex;align-items:center;gap:6px}.sub-row>.chk{flex:1;min-width:0}
 .sub-go{flex:0 0 auto;width:32px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--bg3);font-size:14px}
+/* v19 */
+.qopt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.qopt .btn{flex:1 1 0;min-width:72px;min-height:46px;font-size:16px;font-weight:600}
+.btn.sim{border-color:var(--acc)}
+#nb.nb-simple .conf,#nb.nb-simple .nb-seg{display:none}
 /* === v17 FIN === */
 </style>
 </head>
@@ -6275,6 +6280,77 @@ const THEO2={
   X11:[['cos²x =',['1 − sen²x','sen²x − 1','1 + sen²x'],0,'De sen²x + cos²x = 1.'],['tan x =',['sen x / cos x','cos x / sen x','1/sen x'],0,'Definición.'],['sec x =',['1/cos x','1/sen x','cos x'],0,'Definición.'],['sen 75° = sen(45° + 30°) =',['(√6 + √2)/4','√3/2','(√6 − √2)/4'],0,'sen 45° cos 30° + cos 45° sen 30°.'],['cos 2x también es…',['1 − 2 sen²x','2 sen²x − 1','1 + sen²x'],0,'Usando cos²x = 1 − sen²x.'],VF('tan²x + 1 = sec²x',true,'Divide sen²x + cos²x = 1 entre cos²x.'),['sen(−x) =',['−sen x','sen x','cos x'],0,'El seno es impar.'],['cos(−x) =',['cos x','−cos x','−sen x'],0,'El coseno es par.'],['Para mostrar que algo NO es identidad basta…',['Un valor de x donde falle','Demostrarlo para x = 0','Derivar'],0,'Un contraejemplo.']],
 };
 Object.entries(THEO2).forEach(([id,L])=>{ if(THEORY[id]) L.forEach(t=>THEORY[id].push(t)); });
+
+/* ===================== v19 · Resolver más fácil ===================== */
+/* 1) Botones de respuesta rápida (sí/no y opciones cortas) */
+function quickOpts(it){ if(!it) return null; const a=String(it.a||'').trim(), q=String(it.q||'');
+  const m=q.match(/\(([^()]*)\)\s*[?.¿]*\s*$/);
+  if(m){ const s=m[1].replace(/^responde\s+/i,'').trim();
+    if(/^[A-Za-zÁÉÍÓÚáéíóúñÑ ,\/]+$/.test(s) && /\/|,| o /.test(s)){ const L=s.split(/\s*(?:\/|,| o )\s*/).filter(Boolean).map(x=>x.charAt(0).toUpperCase()+x.slice(1));
+      if(L.length>=2&&L.length<=6&&L.some(o=>{ try{ return checkAnswer(o,a,q)===true; }catch(e){ return false; } })) return L; } }
+  if(/^(sí|si|no)$/i.test(a)) return ['Sí','No'];
+  if(/^(V|F)$/.test(a)) return ['V','F'];
+  if(/^(Par|Impar|Ninguna)$/.test(a)&&/par/i.test(q)) return ['Par','Impar','Ninguna'];
+  return null; }
+function qoptHtml(it,key){ const L=quickOpts(it); if(!L) return ''; return `<div class="qopt" data-qo="${key}">${L.map(o=>`<button type="button" class="btn" data-qv="${esc(o)}">${esc(o)}</button>`).join('')}</div>`; }
+
+/* 2) "Otro parecido" */
+function similarItem(it, tp){ tp=tp||it.tp; if(!tp||!GEN[tp]) return null; let nx=null;
+  try{ const s=typeof subOf==='function'?subOf(tp,it.q):-1; if(s>=0&&typeof genSub==='function') nx=genSub(tp,s); }catch(e){}
+  if(!nx) try{ nx=genOne(tp, it.l||0); }catch(e){ try{ nx=tidyItem(GEN[tp]()); }catch(e2){} }
+  if(nx){ nx.tp=tp; nx.sim=1; } return nx; }
+const simOK=it=>it&&(it.tries||it.seen||it.bad);
+
+/* --- en el cuaderno (pantalla completa) --- */
+{ const oA=ansRender; ansRender=function(){ const r=oA.apply(this,arguments); const box=document.getElementById('nbAns'), it=runItem(); if(!box||!it||!RUN) return r;
+    if(!(it.ok||it.bad)){ const h=qoptHtml(it,'nb'), row=box.querySelector('.ans-row'); if(h&&row){ row.insertAdjacentHTML('beforebegin',h);
+      box.querySelectorAll('[data-qv]').forEach(b=>b.onclick=()=>{ const inp=document.getElementById('nbIn'); if(inp) inp.value=b.dataset.qv; it.u=b.dataset.qv; buzz(5); runCheck(); }); } }
+    if(simOK(it)&&!RUN.noHelp&&!RUN.oneTry&&GEN[it.tp]){ const hp=box.querySelector('.nb-help'); if(hp){ hp.insertAdjacentHTML('afterbegin',`<button class="btn sm sim" id="nbSim">🔁 Otro parecido</button>`);
+      hp.querySelector('#nbSim').onclick=()=>{ const nx=similarItem(it); if(!nx){ toast('No hay otro parecido para este'); return; } nx.nbk=nbKey(); nx.lines=[]; RUN.items.splice(RUN.i+1,0,nx); buzz(6); runNext(); }; } }
+    return r; }; }
+
+/* --- en la lista de práctica (Estudio) --- */
+{ const oP=practiceItem; practiceItem=function(it,i){ let h=oP.apply(this,arguments); const done=it.ok||it.bad;
+    if(!done){ const q=qoptHtml(it,i); if(q) h=h.replace(/(<div class="ans-row">[\s\S]*?<\/div>)/, '$1'+q); }
+    if(simOK(it)) h=h.replace('<div class="pi-tools">',`<div class="pi-tools"><button class="btn sm sim" data-sim="${i}">🔁 Otro parecido</button>`);
+    return h; }; }
+{ const oB=bindSolve; bindSolve=function(w){ const r=oB.apply(this,arguments); const card=w&&w.querySelector('#practiceCard'); if(!card) return r;
+    const vs=document.getElementById('vStudy');
+    const bindSim=b=>b.onclick=()=>{ const i=+b.dataset.sim, it=practice.items[i]; const nx=similarItem(it, practice.topic); if(!nx){ toast('No hay otro parecido para este'); return; }
+      practice.items.splice(i+1,0,nx); buzz(6); const y=vs.scrollTop; renderStudy(); vs.scrollTop=y; const el=document.getElementById('pi'+(i+1)); if(el){ el.classList.add('enter'); el.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'}); } };
+    card.querySelectorAll('[data-sim]').forEach(bindSim);
+    const addSim=i=>{ const it=practice.items[i], li=card.querySelector('#pi'+i); if(!li||!simOK(it)||li.querySelector('[data-sim]')) return; const t=li.querySelector('.pi-tools'); if(!t) return; t.insertAdjacentHTML('afterbegin',`<button class="btn sm sim" data-sim="${i}">🔁 Otro parecido</button>`); bindSim(t.querySelector('[data-sim]')); };
+    card.querySelectorAll('[data-chk]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>addSim(+b.dataset.chk),0)));
+    card.querySelectorAll('[data-ans]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>addSim(+b.dataset.ans),0)));
+    card.querySelectorAll('[data-qo]').forEach(g=>g.querySelectorAll('[data-qv]').forEach(b=>b.onclick=()=>{ const i=g.dataset.qo, inp=card.querySelector('#in'+i); if(inp) inp.value=b.dataset.qv; practice.items[+i].u=b.dataset.qv; buzz(5); const c=card.querySelector(`[data-chk="${i}"]`); if(c) c.click(); }));
+    return r; }; }
+
+/* 3) Escritura automática: x^2 → x², sqrt → √, pi → π, >= → ≥ … */
+const SUPD={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+function autoFmt(s, fin){ s=String(s);
+  s=s.replace(fin?/\^\(?(-?\d+)\)?(?![\d\/.,])/g:/\^\(?(-?\d+)\)?(?=[^\d\/.,)])/g,(m,d)=>[...d].map(c=>SUPD[c]).join(''));
+  s=s.replace(/sqrt\s*/gi,'√').replace(/(\d|\b)pi\b/gi,'$1π').replace(/\binf\b/gi,'∞').replace(/>=/g,'≥').replace(/<=/g,'≤').replace(/!=/g,'≠').replace(/\+-/g,'±');
+  return s; }
+function autoFmtInput(inp, fin){ if(localStorage.getItem('arbolAli.autofmt')==='0') return false; const v=inp.value, a=inp.selectionStart??v.length;
+  const b=autoFmt(v.slice(0,a),fin), c=autoFmt(v.slice(a),fin), nv=b+c; if(nv===v) return false;
+  inp.value=nv; try{ if(document.activeElement===inp) inp.setSelectionRange(b.length,b.length); }catch(e){} return true; }
+const AFSEL='.ans-in,.st-in,[data-in]';
+document.addEventListener('input',e=>{ const t=e.target; if(t&&t.matches&&t.matches(AFSEL)&&!e.isComposing) autoFmtInput(t,false); },true);
+document.addEventListener('change',e=>{ const t=e.target; if(t&&t.matches&&t.matches(AFSEL)&&autoFmtInput(t,true)) t.dispatchEvent(new Event('input',{bubbles:true})); },true);
+{ const oC=checkAnswer; checkAnswer=function(u,a,q){ if(typeof u==='string') u=autoFmt(u,true); return oC.call(this,u,a,q); }; }
+/* Al comprobar, aplica el formato final a la caja visible */
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('#nbChk,[data-chk]'); if(!b) return; const inp=b.id==='nbChk'?document.getElementById('nbIn'):document.getElementById('in'+b.dataset.chk); if(inp&&autoFmtInput(inp,true)) inp.dispatchEvent(new Event('input',{bubbles:true})); },true);
+
+/* 4) Modo 5 minutos más simple: 5 ejercicios cortos, sin pantallas extra */
+startQuick=function(){ const W=mixWeights(); const mn=missionNode(); const tps=W.length?W:(mn?[[mn.id,1]]:[]); if(!tps.length){ toast('No hay temas para practicar'); return; }
+  const one=()=>{ const tp=wpick(tps); try{ const it=genOne(tp,1); it.tp=tp; return it; }catch(e){ return null; } };
+  const items=[]; for(let k=0;k<40&&items.length<5;k++){ const it=one(); if(!it) continue; const short=String(it.a).length<=14&&String(it.q).length<=120; if(short||k>=30) items.push(it); }
+  if(!items.length){ toast('No hay ejercicios cortos para tus temas'); return; }
+  runStart({kind:'quick', title:'⚡ 5 minutos', items, countdown:300, simple:true, onDone:r=>{ const m=meta(); m.quickN=(m.quickN||0)+1; save(); return `<p class="muted" style="text-align:center">¡Bien! Cinco minutos también cuentan para tu racha. 🔥</p>`; } }); };
+{ const oR=runRender; runRender=function(){ const r=oR.apply(this,arguments); nbEl().classList.toggle('nb-simple',!!(RUN&&RUN.simple)); return r; }; }
+/* Corrección: en respuestas de palabras, "Ninguna" ya no cuenta como "Una" ni "Impar" como "Par" */
+{ const oC=checkAnswer; checkAnswer=function(u,a,q){ const r=oC.apply(this,arguments); try{ const e=String(a||'').trim();
+    if(r===true && /^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/.test(e)){ const w=(noAcc(e).match(/[a-zñ]+/)||[''])[0], U=noAcc(u); if(w&&U.includes(w)&&!new RegExp('(^|[^a-zñ])'+w+'([^a-zñ]|$)').test(U)) return false; } }catch(_){} return r; }; }
 
 /* ===================== v17 · Integración ===================== */
 function v17HomeBlocks(){
