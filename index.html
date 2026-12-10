@@ -769,6 +769,43 @@ details.duda>div{padding:0 12px 12px;line-height:1.55;font-size:14.5px}
 .duda-box{margin:8px 0;padding:8px;border-radius:12px;background:var(--bg2,transparent);border:1px solid var(--line)}
 .btn.hard-go{display:block;width:100%;margin-top:10px;border-color:var(--acc)}
 .fb .lnk{display:block}
+/* v21 */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.12;margin:0 2px}
+.fr>span{padding:0 3px;white-space:nowrap}.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.mprev{margin:6px 2px 0;padding:6px 10px;border-radius:10px;background:var(--bg3);font-size:17px;line-height:1.6;min-height:28px}
+.mprev small{color:var(--tx2,#9aa);font-size:11.5px;margin-right:6px}
+.btn.frb{flex:0 0 auto;padding:4px 10px;min-width:44px;font-size:14px}
+.fr-ed{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.fr-ed-in{background:var(--bg2,#16161d);border:1px solid var(--line);border-radius:16px;padding:16px;width:min(340px,100%)}
+.fr-stack{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}
+.fr-stack input{width:100%;text-align:center;font-size:20px;padding:10px;border-radius:11px;background:var(--bg3);border:1px solid var(--line);color:var(--tx)}
+.fr-stack i{display:block;width:100%;height:2px;background:var(--tx)}
+.fr-ed-b{display:flex;gap:8px;justify-content:flex-end}
+.dt-btn{display:inline-block;margin:4px 0 0;background:none;border:1px solid var(--line);border-radius:999px;color:var(--acc);font:inherit;font-size:12.5px;padding:3px 10px;cursor:pointer}
+.dt-box{margin:6px 0 2px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--bg3);border-radius:8px;font-size:14px}
+.dt-box ol{margin:0;padding-left:18px}.dt-box li{margin:3px 0}
+#lrn{position:fixed;inset:0;z-index:900;background:var(--bg,#0d0d12);display:none;flex-direction:column}
+#lrn.show{display:flex}
+.lrn-top{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.lrn-body{flex:1;overflow:auto;padding:14px 16px 40px;max-width:640px;width:100%;margin:0 auto}
+.lrn-body textarea{width:100%;font:inherit;font-size:15px;padding:10px;border-radius:11px;background:var(--bg3);border:1px solid var(--line);color:var(--tx)}
+.fc-meta{font-size:12.5px;color:var(--tx2,#9aa);margin-bottom:10px}
+.fc-card{border:1px solid var(--line);border-radius:18px;padding:22px 16px;background:var(--bg2,transparent);min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;font-size:17px}
+.fc-back{border-top:1px dashed var(--line);padding-top:14px}.fc-f{font-size:21px;font-weight:600}
+.fc-back p{font-size:14.5px;color:var(--tx2,#bbb);margin:8px 0 0}
+.fc-tip{font-size:12.5px;text-align:center}
+.fc-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}.fc-b .btn{flex:1 1 0;min-height:46px}
+.lrn-end{text-align:center;padding-top:30px}
+.dq-q{font-size:17px;line-height:1.55;padding:14px;border-radius:14px;background:var(--bg3);margin-bottom:12px}
+.dq-o{display:flex;flex-direction:column;gap:8px}.dq-o .btn{text-align:left;display:flex;flex-direction:column;align-items:flex-start;padding:10px 12px}
+.dq-o .btn small{color:var(--tx2,#9aa);font-size:12px}
+.btn.good{border-color:#3ecf8e;background:rgba(62,207,142,.15)}.btn.bad{border-color:#f2555a;background:rgba(242,85,90,.15)}
+.sci{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.sci-i{font-size:24px}.sci p{margin:4px 0;font-size:14px;line-height:1.5}.sci small{color:var(--acc)}
+.sci-src a{color:var(--acc)}
+.lrn-card .lrn-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.rc-i{align-items:flex-start;margin:6px 0}.rc-i small{color:var(--tx2,#9aa)}
+.fc-b[hidden],.fc-back[hidden],.mprev[hidden]{display:none!important}
+.btn.frb .fr{font-size:11px;line-height:1.05}
 /* === v17 FIN === */
 </style>
 </head>
@@ -6774,6 +6811,202 @@ const numsOf=s=>(String(s).replace(/[₀-₉]/g,c=>'₀₁₂₃₄₅₆₇₈�
     try{ if(NY.test(A)){ const va=vals(A).sort((x,y)=>x-y), vu=vals(U.replace(/^[a-z]\s*=\s*/i,'')).sort((x,y)=>x-y); if(va.every(Number.isFinite)) return vu.length===va.length&&vu.every((v,i)=>Math.abs(v-va[i])<1e-9); }
       if(NY.test(U)&&!NY.test(A)){ const r2=oC.call(this,U.replace(/\s+y\s+/g,', '),a,q); if(r2!==false) return r2; } }catch(e){}
     return oC.apply(this,arguments); }; }
+
+/* ===================== v21 · Más ejercicios (fracciones y temas con pocos tipos) ===================== */
+const F21=(n,d=1)=>Fr(n,d), fq21=f=>f.d===1&&f.n>=0?fs(f):'('+fs(f)+')';
+const NEW21={
+ T1:[
+  {l:1,f:()=>{ const d=pick([3,4,5,6,8,10]), n=rnd(1,d-1), N=d*rnd(4,30); const one=N/d, r=one*n;
+    return {q:`¿Cuánto es ${n}/${d} de ${N}?`, a:String(r), st:[`"${n}/${d} de" significa multiplicar: (${n}/${d})·${N}`, `Primero divide entre el denominador: ${N} ÷ ${d} = ${one} (eso es 1/${d})`, `Luego multiplica por el numerador: ${one} · ${n} = ${r}`]}; }},
+  {l:2,f:()=>{ let L; do{ L=[0,1,2].map(()=>{ const d=pick([2,3,4,5,6,8,9,10,12]); return Fr(rnd(1,d+3),d); }); }while(new Set(L.map(f=>f.n/f.d)).size<3);
+    const S=L.slice().sort((a,b)=>a.n/a.d-b.n/b.d); const M=L.reduce((m,f)=>lcm(m,f.d),1);
+    return {q:`Ordena de menor a mayor: ${L.map(fs).join(', ')}`, a:S.map(fs).join(' < '), st:[`Lleva todas al mismo denominador: MCM = ${M}`, ...L.map(f=>`${fs(f)} = ${f.n*M/f.d}/${M}`), `Compara los numeradores: ${S.map(f=>f.n*M/f.d).join(' < ')}`, `Orden: ${S.map(fs).join(' < ')}`]}; }},
+  {l:2,f:()=>{ const A=F21(nz(-5,5),pick([2,3,4,5])), B=F21(rnd(1,9),pick([2,3,4,5,6])), C=F21(nz(-5,5),pick([2,3,4,6])); const P=fmul(A,B), R=fsub(P,C);
+    return {q:`Calcula: ${fq21(A)} · ${fq21(B)} − ${fq21(C)}`, a:fs(R), st:[`Primero la multiplicación (va antes que la resta)`, `${fq21(A)} · ${fq21(B)} = ${fs(P)}`, `Restar un número es sumar su opuesto: ${fq21(P)} − ${fq21(C)} = ${fq21(P)} + ${fq21(Fr(-C.n,C.d))}`, `${fq21(P)} − ${fq21(C)} = ${fs(R)}`]}; }},
+  {l:2,f:()=>{ let A,B,C,D,N,Dn; do{ A=F21(1,pick([2,3,4])); B=F21(1,pick([3,5,6])); C=F21(1); D=F21(1,pick([2,3,4,6])); N=fadd(A,B); Dn=fsub(C,D); }while(!Dn.n||A.d===B.d);
+    const R=fdiv(N,Dn); return {q:`Simplifica la fracción compuesta: (${fs(A)} + ${fs(B)}) / (1 − ${fs(D)})`, a:fs(R), st:[`Arriba: ${fs(A)} + ${fs(B)} = ${fs(N)}`, `Abajo: 1 − ${fs(D)} = ${fs(Dn)}`, `Una fracción sobre otra es una división: ${fq21(N)} ÷ ${fq21(Dn)}`, `${fq21(N)} ÷ ${fq21(Dn)} = ${fs(R)}`]}; }} ],
+ T2:[
+  {l:2,f:()=>{ const a=rnd(2,4), b=pick([2,3,5]), n=pick([2,3]); const neg=Math.random()<.5; const R=neg?Fr(b**n,a**n):Fr(a**n,b**n); if(a===b) return NEW21.T2[0].f();
+    return {q:`Calcula: (${a}/${b})${neg?'^(−'+n+')':sup(n)}`, a:fs(R), st:neg?[`Exponente negativo: se invierte la fracción y el exponente queda positivo`, `(${a}/${b})^(−${n}) = (${b}/${a})${sup(n)}`, `Se eleva arriba y abajo: ${b}${sup(n)}/${a}${sup(n)} = ${fs(R)}`]:[`Potencia de una fracción: se eleva el numerador y el denominador`, `${a}${sup(n)}/${b}${sup(n)} = ${fs(R)}`]}; }} ],
+ T7:[
+  {l:2,f:()=>{ const b=pick([2,3,4,5]), d=pick([3,4,6]), x=Fr(rnd(-12,12),pick([1,1,2])); const c=F21(rnd(1,5),d); const R=fadd(fdiv(x,F21(b)),c);
+    if(R.d>24) return NEW21.T7[0].f();
+    return {q:`Resuelve: x/${b} + ${fs(c)} = ${fs(R)}`, a:`x = ${fs(x)}`, st:[`Pasa ${fs(c)} restando: x/${b} = ${fs(R)} − ${fs(c)}`, `x/${b} = ${fs(fsub(R,c))}`, `Multiplica por ${b}: x = ${fs(fsub(R,c))} · ${b}`, `x = ${fs(x)}`]}; }} ],
+ T8:[
+  {l:2,f:()=>{ const a=rnd(1,6);
+    return {q:`Suma: 1/(x − ${a}) + 1/(x + ${a})`, a:`2x/(x² − ${a*a})`, st:[`Denominador común: (x − ${a})(x + ${a}) = x² − ${a*a}`, `Cada fracción se amplía con el factor que le falta: (x + ${a}) + (x − ${a}) arriba`, `Arriba: x + ${a} + x − ${a} = 2x`, `Resultado: 2x/(x² − ${a*a})`]}; }},
+  {l:2,f:()=>{ const a=rnd(1,6), b=nz(-6,6); if(b===a||b===-a) return NEW21.T8[1].f();
+    return {q:`Simplifica: (x² − ${a*a})/(${lin(b)}) · (${lin(b)})/(x − ${a})`, a:lin(a), st:[`Factoriza: x² − ${a*a} = (x − ${a})(x + ${a})`, `Queda (x − ${a})(x + ${a})(${lin(b)}) / ((${lin(b)})(x − ${a}))`, `Cancela los factores repetidos arriba y abajo: (${lin(b)}) y (x − ${a})`, `Resultado: ${lin(a)}`]}; }} ],
+ T10:[
+  {l:2,f:()=>{ const x=2*rnd(-4,5), y=3*rnd(-3,4); const s=x/2+y/3, d=x-y; if(!d) return NEW21.T10[0].f();
+    return {q:`Resuelve: x/2 + y/3 = ${num(s)} ; x − y = ${num(d)}`, a:`x = ${num(x)}, y = ${num(y)}`, st:[`Quita denominadores en la primera multiplicando por 6: 3x + 2y = ${num(6*s)}`, `De la segunda: x = y ${pm(d)}`, `Sustituye: 3(y ${pm(d)}) + 2y = ${num(6*s)} → 5y = ${num(6*s-3*d)} → y = ${num(y)}`, `x = ${num(y)} ${pm(d)} = ${num(x)}`]}; }} ],
+ X10:[
+  {l:2,f:()=>{ const a=pick([1,2,3,-1,-2]), h=rnd(-4,4), k=rnd(-5,5);
+    return {q:`Halla el rango de f(x) = ${a===1?'':a===-1?'−':a}|x ${pm(-h)}| ${pm(k)}`.replace('|x + 0|','|x|').replace('|x − 0|','|x|').replace(/ [+−] 0$/,''), a:a>0?`[${num(k)}, +∞)`:`(−∞, ${num(k)}]`, st:[`|x ${pm(-h)}| ≥ 0 siempre, y vale 0 en x = ${num(h)}`.replace('|x + 0|','|x|').replace('|x − 0|','|x|'), a>0?`Multiplicar por ${a} > 0 mantiene: ${a===1?'':a}|…| ≥ 0`:`Multiplicar por ${a} < 0 invierte: ${a===-1?'−':a}|…| ≤ 0`, `Sumar ${num(k)} mueve todo: el vértice está en (${num(h)}, ${num(k)})`, `Rango: ${a>0?`[${num(k)}, +∞)`:`(−∞, ${num(k)}]`}`]}; }} ],
+ X3:[
+  {l:2,f:()=>{ const [a,b,c]=pick([[5,4,3],[5,3,4],[13,12,5],[13,5,12],[10,8,6],[17,15,8],[17,8,15]]); const R=Fr(c,a);
+    return {q:`Calcula la excentricidad de la elipse x²/${a*a} + y²/${b*b} = 1`, a:fs(R), st:[`a² = ${a*a} (el mayor) → a = ${a}; b² = ${b*b}`, `c² = a² − b² = ${a*a} − ${b*b} = ${c*c} → c = ${c}`, `e = c/a = ${c}/${a}`, `e = ${fs(R)} (entre 0 y 1, como toda elipse)`]}; }} ],
+ X9:[
+  {l:1,f:()=>{ const d=[nz(-4,4),nz(-4,4),nz(-4,4)], u=[rnd(-5,5),rnd(-5,5),rnd(-5,5)]; const D=d[0]*d[1]*d[2];
+    return {q:`Calcula det [${num(d[0])} ${num(u[0])} ${num(u[1])}; 0 ${num(d[1])} ${num(u[2])}; 0 0 ${num(d[2])}]`, a:num(D), st:[`Es triangular: todo lo de debajo de la diagonal es 0`, `El determinante de una matriz triangular es el producto de la diagonal`, `${par(d[0])}·${par(d[1])}·${par(d[2])} = ${num(D)}`]}; }} ],
+ T14:[
+  {l:2,f:()=>{ const h=rnd(-4,4), k=rnd(-4,4), [u,v]=pick([[3,4],[4,3],[0,5],[5,0],[1,2],[2,1],[1,1],[2,3]]); const P=[h+u,k+v], r2=u*u+v*v;
+    const eq=`(x ${pm(-h)})² + (y ${pm(-k)})² = ${r2}`.replace('(x + 0)','x').replace('(x − 0)','x').replace('(y + 0)','y').replace('(y − 0)','y');
+    return {q:`Halla la circunferencia de centro (${num(h)}, ${num(k)}) que pasa por (${num(P[0])}, ${num(P[1])})`, a:eq, st:[`El radio es la distancia del centro al punto`, `r² = (${num(P[0])} − ${par(h)})² + (${num(P[1])} − ${par(k)})² = ${u*u} + ${v*v} = ${r2}`, `Forma: (x − h)² + (y − k)² = r²`, eq]}; }} ],
+ T16:[
+  {l:2,f:()=>{ const b=pick([2,3]), m=pick([2,3]), p=rnd(-3,3), q=rnd(-3,3); const x=Fr(m*q-p,1-m); if(x.d!==1||1-m===0) return NEW21.T16[0].f();
+    return {q:`Resuelve: ${b}^(x ${pm(p)}) = ${b**m}^(x ${pm(q)})`.replace(/x [+−] 0\)/g,'x)'), a:`x = ${fs(x)}`, st:[`Escribe ${b**m} como potencia de ${b}: ${b**m} = ${b}${sup(m)}`, `${b**m}^(x ${pm(q)}) = ${b}^(${m}x ${pm(m*q)})`.replace(/x [+−] 0\)/g,'x)'), `Misma base: iguala exponentes: x ${pm(p)} = ${m}x ${pm(m*q)}`.replace(/ [+−] 0(?![\d])/g,''), `x = ${fs(x)}`]}; }} ],
+ T18:[
+  {l:2,f:()=>{ const a=nz(-4,4), b=nz(-5,5); const D=[3*a,2*b,0];
+    return {q:`Deriva con la regla del producto: f(x) = x²(${terms([[a,'x'],[b,'']])})`, a:`f′(x) = ${poly(D)}`, st:[`(f·g)′ = f′g + fg′ con f = x² y g = ${terms([[a,'x'],[b,'']])}`, `Derivada de x²: 2x`, `Derivada de ${terms([[a,'x'],[b,'']])}: ${num(a)}`, `f′(x) = 2x(${terms([[a,'x'],[b,'']])}) + x²·${par(a)}`, `f′(x) = ${poly(D)}`]}; }} ],
+ T17:[
+  {l:2,f:()=>{ const a=rnd(-4,4), side=pick(['derecha','izquierda']);
+    return {q:`Calcula el límite por la ${side}: lím x→${num(a)}${side==='derecha'?'⁺':'⁻'} |x ${pm(-a)}|/(x ${pm(-a)})`.replace(/x [+−] 0/g,'x'), a:side==='derecha'?'1':'−1', st:[`Por la ${side}, x ${side==='derecha'?'>':'<'} ${num(a)}: x ${pm(-a)} es ${side==='derecha'?'positivo':'negativo'}`.replace(/x [+−] 0 /,'x '), side==='derecha'?`Entonces |x ${pm(-a)}| = x ${pm(-a)} y el cociente vale 1`.replace(/x [+−] 0/g,'x'):`Entonces |x ${pm(-a)}| = −(x ${pm(-a)}) y el cociente vale −1`.replace(/x [+−] 0/g,'x'), `Límite = ${side==='derecha'?'1':'−1'} (los laterales son distintos: el límite normal no existe)`]}; }} ]
+};
+Object.entries(NEW21).forEach(([id,L])=>{ if(!XGEN[id]) XGEN[id]=[]; L.forEach(g=>XGEN[id].push(g)); });
+
+/* ===================== v21 · Fracciones apiladas, vista previa, editor de fracciones, pasos con más detalle, fuentes ===================== */
+/* --- 1. Fracciones apiladas en enunciados, pasos, pistas y vista previa --- */
+const FR_P='\\(([^()]{1,40})\\)', FR_N='(\\d+(?:,\\d+)?)', FR_V='(\\d*[a-zα-ω][²³]?)', FR_VD='([a-zα-ω][²³]?)';
+const FR_RE=new RegExp(`(?<![\\wₐ-ₜ₀-₉)\\]./])(?:${FR_P}|${FR_N}|${FR_V})\\/(?:${FR_P}|${FR_N}|${FR_VD})(?![\\w(\\/^²³⁴⁵ₐ-ₜ₀-₉])`,'g');
+const FR_SEL='.nb-qt,.pi-q,.stp li,.hint,.goal,.fade-box li,#mkbPv,.mprev,.rule-box,details.duda>div,.dt-box li,.fc-face,.dq-q';
+function frSpan(n,d){ const s=document.createElement('span'); s.className='fr'; const a=document.createElement('span'), b=document.createElement('span'); a.textContent=n; b.textContent=d; s.append(a,b); return s; }
+function fracifyText(node){ const t=node.nodeValue; FR_RE.lastIndex=0; if(!FR_RE.test(t)) return; FR_RE.lastIndex=0; const frag=document.createDocumentFragment(); let last=0, m;
+  while((m=FR_RE.exec(t))){ const sg=v=>/^[−-]\d/.test(v)?'('+v+')':v; const n=m[1]!=null?sg(m[1]):(m[2]??m[3]), d=m[4]!=null?sg(m[4]):(m[5]??m[6]); if(n==null||d==null) continue; frag.append(t.slice(last,m.index)); frag.append(frSpan(n,d)); last=m.index+m[0].length; }
+  if(!last) return; frag.append(t.slice(last)); node.parentNode.replaceChild(frag,node); }
+function fracify(el){ if(!el||localStorage.getItem('arbolAli.frac')==='0') return; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&n.parentNode.closest&&n.parentNode.closest('.fr,input,textarea,script,style,button')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}); const L=[]; while(w.nextNode()) L.push(w.currentNode); L.forEach(fracifyText); }
+
+/* --- 2. Más detalle en cada paso (🔍): desarma las cuentas con fracciones, MCM, MCD, raíces y discriminante --- */
+const tn=s=>+String(s).replace(/[()]/g,'').replace(/−/g,'-');
+const fmtF=f=>fs(f);
+function mcmLine(a,b){ const L=lcm(a,b); const ms=[]; for(let k=1;k*a<=L&&k<=8;k++) ms.push(k*a); return `MCM(${a}, ${b}) = ${L}: múltiplos de ${a}: ${ms.join(', ')}${L/a>8?', …':''}; ${L} es el primero que también es múltiplo de ${b}`; }
+function simpLine(n,d){ const g=Math.abs(gcd(n,d)); if(g<=1) return null; return `Simplifica: MCD(${Math.abs(n)}, ${d}) = ${g} → ${num(n/g)}/${d/g}`; }
+function detailOf(t){ t=String(t).replace(/\s+/g,' ');
+  const F='\\(?(−?\\d+)\\/(\\d+)\\)?', I='\\(?(−?\\d+)\\)?';
+  let m=t.match(new RegExp(`${F} ([+−]) ${F}`));
+  if(m){ const A=Fr(tn(m[1]),+m[2]), B=Fr(tn(m[4]),+m[5]), op=m[3]; if(+m[2]!==+m[5]){ const L=lcm(+m[2],+m[5]), ka=L/ +m[2], kb=L/ +m[5]; const P=tn(m[1])*ka, Q=tn(m[4])*kb, S=op==='+'?P+Q:P-Q;
+      return [mcmLine(+m[2],+m[5]), `${num(tn(m[1]))}/${m[2]} = (${num(tn(m[1]))}·${ka})/(${m[2]}·${ka}) = ${num(P)}/${L}`, `${num(tn(m[4]))}/${m[5]} = (${num(tn(m[4]))}·${kb})/(${m[5]}·${kb}) = ${num(Q)}/${L}`, `Mismo denominador: se ${op==='+'?'suman':'restan'} los numeradores: ${num(P)} ${op} ${par(Q)} = ${num(S)} → ${num(S)}/${L}`, simpLine(S,L)].filter(Boolean); }
+    const S=op==='+'?tn(m[1])+tn(m[4]):tn(m[1])-tn(m[4]); return [`Ya tienen el mismo denominador (${m[2]}): solo se ${op==='+'?'suman':'restan'} los numeradores`, `${num(tn(m[1]))} ${op} ${par(tn(m[4]))} = ${num(S)} → ${num(S)}/${m[2]}`, simpLine(S,+m[2])].filter(Boolean); }
+  m=t.match(new RegExp(`${F} [×·] ${F}`)); if(m){ const a=tn(m[1]),b=+m[2],c=tn(m[3]),d=+m[4]; return [`Arriba por arriba: ${num(a)}·${par(c)} = ${num(a*c)}`, `Abajo por abajo: ${b}·${d} = ${b*d}`, `Queda ${num(a*c)}/${b*d}`, simpLine(a*c,b*d), Math.abs(gcd(a,d))>1||Math.abs(gcd(c,b))>1?`Truco: puedes simplificar en cruz antes de multiplicar (${Math.abs(gcd(a,d))>1?`${Math.abs(a)} con ${d}`:`${Math.abs(c)} con ${b}`})`:null].filter(Boolean); }
+  m=t.match(new RegExp(`${F} ÷ ${F}`)); if(m){ const a=tn(m[1]),b=+m[2],c=tn(m[3]),d=+m[4]; if(!c) return null; return [`Dividir es multiplicar por la inversa: ${num(c)}/${d} se voltea a ${d}/${num(c)}`, `${num(a)}/${b} · ${d}/${num(c)}: arriba ${num(a)}·${d} = ${num(a*d)}, abajo ${b}·${par(c)} = ${num(b*c)}`, simpLine(a*d*(c<0?-1:1),Math.abs(b*c))].filter(Boolean); }
+  m=t.match(/√(\d+) = (\d*)√(\d+)/); if(m&&+m[1]>0){ const n=+m[1], k=+(m[2]||1), r=+m[3]; if(k*k*r===n) return [`Busca el mayor cuadrado perfecto que divide a ${n}: ${k*k} (porque ${k}² = ${k*k})`, `${n} = ${k*k}·${r}`, `√${n} = √${k*k}·√${r} = ${k}√${r}`]; }
+  m=t.match(/Δ = (\(?−?\d+\)?)² − 4·(\(?−?\d+\)?)·(\(?−?\d+\)?)/); if(m){ const b=tn(m[1]),a=tn(m[2]),c=tn(m[3]); return [`b² = ${par(b)}² = ${b*b} (un cuadrado nunca es negativo)`, `4·a·c = 4·${par(a)}·${par(c)} = ${num(4*a*c)}`, `Δ = ${b*b} − ${par(4*a*c)} = ${num(b*b-4*a*c)}`, b*b-4*a*c>0?'Δ > 0: dos soluciones reales distintas':b*b-4*a*c===0?'Δ = 0: una raíz doble':'Δ < 0: no hay soluciones reales']; }
+  m=t.match(/MCM\((\d+), (\d+)\) = (\d+)/); if(m) return [mcmLine(+m[1],+m[2])];
+  m=t.match(/(?<![\d\/])(\d+)\/(\d+) = (\d+)\/(\d+)(?![\d\/])/); if(m&&+m[1]*+m[4]===+m[2]*+m[3]&&+m[1]!==+m[3]){ const g=gcd(+m[1],+m[2]); if(g>1&&+m[1]/g===+m[3]) return [`MCD(${m[1]}, ${m[2]}) = ${g}: es el mayor número que divide a los dos`, `${m[1]} ÷ ${g} = ${m[3]} y ${m[2]} ÷ ${g} = ${m[4]}`]; }
+  m=t.match(/(?<![\d\/])(\d+) · (\d+)\/(\d+) = (\d+)\/(\d+)/); if(m){ return [`Un entero por una fracción: multiplica solo el numerador: ${m[1]}·${m[2]} = ${+m[1]*+m[2]}`, `Queda ${+m[1]*+m[2]}/${m[3]}`, simpLine(+m[1]*+m[2],+m[3])].filter(Boolean); }
+  return null; }
+function addDetail(li){ if(li.dataset.dt) return; li.dataset.dt='1'; let d=null; try{ d=detailOf(li.textContent); }catch(e){} if(!d||!d.length) return;
+  const b=document.createElement('button'); b.type='button'; b.className='dt-btn'; b.textContent='🔍 Más detalle'; li.appendChild(b);
+  b.onclick=e=>{ e.stopPropagation(); let box=li.querySelector('.dt-box'); if(box){ box.remove(); b.textContent='🔍 Más detalle'; return; } box=document.createElement('div'); box.className='dt-box'; box.innerHTML=`<ol>${d.map(x=>`<li>${mth(x)}</li>`).join('')}</ol>`; li.insertBefore(box,b); fracify(box); b.textContent='Ocultar detalle'; buzz(4); }; }
+
+/* --- Observador: aplica fracciones y detalle a todo lo nuevo --- */
+function v21Process(root){ try{ if(!root||root.nodeType!==1||root.namespaceURI==='http://www.w3.org/2000/svg') return; const els=[]; if(root.matches&&root.matches(FR_SEL)) els.push(root); root.querySelectorAll&&root.querySelectorAll(FR_SEL).forEach(e=>els.push(e));
+    els.forEach(el=>{ if(el.closest('.fr')) return; if(el.matches('.stp li,.hint')&&!el.closest('.dt-box')) addDetail(el); fracify(el); }); }catch(e){} }
+const V21MO=new MutationObserver(ms=>{ V21MO.disconnect(); try{ ms.forEach(m=>{ if(m.type==='childList') m.addedNodes.forEach(n=>{ if(n.nodeType===1) v21Process(n); else if(n.nodeType===3&&n.parentNode) v21Process(n.parentNode); }); else if(m.type==='characterData'&&m.target.parentNode) v21Process(m.target.parentNode.closest?m.target.parentNode.closest(FR_SEL)||m.target.parentNode:m.target.parentNode); }); }catch(e){} V21MO.observe(document.body,{childList:true,subtree:true}); });
+V21MO.observe(document.body,{childList:true,subtree:true}); setTimeout(()=>v21Process(document.body),0);
+
+/* --- 3. Vista previa con fracciones apiladas bajo cada respuesta + editor de fracciones --- */
+function mprevFor(inp){ let pv=inp.parentNode.parentNode.querySelector(':scope > .mprev'); if(!pv){ pv=document.createElement('div'); pv.className='mprev'; inp.parentNode.insertAdjacentElement('afterend',pv); } return pv; }
+function mprevUpdate(inp){ const v=inp.value; const show=/[\/^√]|[²³]/.test(v); const pv=mprevFor(inp); if(!show){ pv.hidden=true; return; } pv.hidden=false; pv.innerHTML=`<small>Así se lee:</small> `+mth(prettyMath(v)); fracify(pv); }
+document.addEventListener('input',e=>{ const t=e.target; if(t&&t.matches&&t.matches('.ans-in')&&t.parentNode&&t.parentNode.classList.contains('ans-row')) mprevUpdate(t); });
+function fracEditor(inp){ const old=document.getElementById('frEd'); if(old) old.remove(); const box=document.createElement('div'); box.id='frEd'; box.className='fr-ed';
+  box.innerHTML=`<div class="fr-ed-in"><b>Escribe la fracción</b><div class="fr-stack"><input id="frN" class="mi" placeholder="numerador" autocomplete="off" inputmode="text"><i></i><input id="frD" class="mi" placeholder="denominador" autocomplete="off" inputmode="text"></div><div class="fr-ed-b"><button class="btn" id="frX">Cancelar</button><button class="btn pri" id="frOk">Insertar</button></div></div>`;
+  document.body.appendChild(box); const N=box.querySelector('#frN'), D=box.querySelector('#frD'); setTimeout(()=>N.focus(),50);
+  const close=()=>box.remove(); box.querySelector('#frX').onclick=close; box.onclick=e=>{ if(e.target===box) close(); };
+  N.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); D.focus(); } }; D.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); box.querySelector('#frOk').click(); } };
+  box.querySelector('#frOk').onclick=()=>{ const n=autoFmt(N.value.trim(),true), d=autoFmt(D.value.trim(),true); if(!n||!d){ toast('Completa numerador y denominador'); return; }
+    const wrap=s=>/^[−-]?\d+(,\d+)?$|^[a-zA-Z][²³]?$/.test(s)?s:'('+s+')'; const ins=wrap(n)+'/'+wrap(d);
+    const a=inp.selectionStart??inp.value.length, z=inp.selectionEnd??a; inp.value=inp.value.slice(0,a)+ins+inp.value.slice(z); close();
+    try{ inp.focus({preventScroll:true}); inp.setSelectionRange(a+ins.length,a+ins.length); }catch(e){} inp.dispatchEvent(new Event('input',{bubbles:true})); buzz(5); }; }
+function addFracBtn(row){ if(!row||row.querySelector('.frb')) return; const inp=row.querySelector('.ans-in'); if(!inp||inp.disabled) return;
+  const b=document.createElement('button'); b.type='button'; b.className='btn frb'; b.setAttribute('aria-label','Escribir una fracción'); b.innerHTML='<span class="fr"><span>a</span><span>b</span></span>';
+  b.onpointerdown=e=>e.preventDefault(); b.onclick=()=>fracEditor(inp); inp.insertAdjacentElement('afterend',b); }
+{ const oA=ansRender; ansRender=function(){ const r=oA.apply(this,arguments); const box=document.getElementById('nbAns'); if(box){ addFracBtn(box.querySelector('.ans-row')); const i=box.querySelector('#nbIn'); if(i&&i.value) mprevUpdate(i); } return r; }; }
+{ const oB=bindSolve; bindSolve=function(w){ const r=oB.apply(this,arguments); const card=w&&w.querySelector('#practiceCard'); if(card){ card.querySelectorAll('.ans-row').forEach(addFracBtn); card.querySelectorAll('.ans-row .ans-in').forEach(i=>{ if(i.value) mprevUpdate(i); }); } return r; }; }
+
+/* --- 4. Fuentes: más opciones por tema (videos en español, graficador, verificación) --- */
+const GRAPH_T=['T9','T12','T13','X10','T14','T16','T17','T18','X2','X3','X6','X11'];
+{ const oF=fuentesList; fuentesList=function(id){ const out=oF.apply(this,arguments); try{ const n=byId()[id]; if(!n) return out; const t=n.title.replace(/\(.*?\)/g,'').trim(), q=encodeURIComponent(t);
+    out.push(['Julioprofe (YouTube, en español)','Videos de ejercicios resueltos paso a paso','https://www.youtube.com/results?search_query='+encodeURIComponent('julioprofe '+t)]);
+    if(GRAPH_T.includes(id)) out.push(['GeoGebra · Calculadora gráfica','Escribe la función y mira cómo cambia la gráfica','https://www.geogebra.org/graphing']);
+    out.push(['WolframAlpha','Para comprobar un resultado (no para saltarte el procedimiento)','https://www.wolframalpha.com/input?i='+q]);
+  }catch(e){} return out; }; }
+
+/* ===================== v21 · Métodos con evidencia: tarjetas espaciadas, ¿qué método uso?, recuerdo libre, guía de métodos ===================== */
+const FC_INT=[0,1,3,7,14,30];
+function lrnTopics(){ const B=byId(); const seen=Object.keys(SUMMARY).filter(id=>B[id]&&(+P(id).count>0||(P(id).status&&P(id).status!=='pendiente')||P(id).lesson||(P(id).guia&&Object.keys(P(id).guia).length)));
+  if(seen.length) return seen; const mn=missionNode(); return mn&&SUMMARY[mn.id]?[mn.id]:['T1']; }
+function fcAll(){ const out=[]; lrnTopics().forEach(id=>((SUMMARY[id]||{}).f||[]).forEach((f,i)=>{ const pre=String(f[1]).split(':')[0].trim(); const fwd=pre.length<=48&&pre!==f[1]&&pre.length>3;
+    out.push({k:id+':'+i, tp:id, front:fwd?`¿Cómo es la fórmula o regla de: <b>${esc(pre)}</b>?`:`<span class="fc-f">${esc(f[0])}</span><br><small>¿Qué significa y cuándo se usa?</small>`, back:fwd?`<span class="fc-f">${esc(f[0])}</span><p>${esc(f[1])}</p>`:`<p>${esc(f[1])}</p>`}); })); return out; }
+function fcState(){ const m=meta(); return m.cards=m.cards||{}; }
+function fcDue(){ const S=fcState(), t=iso(today()); const all=fcAll(); const due=all.filter(c=>S[c.k]&&S[c.k].due<=t); const fresh=all.filter(c=>!S[c.k]).slice(0,8); return {due,fresh,all}; }
+function fcCount(){ const d=fcDue(); return d.due.length+d.fresh.length; }
+
+function lrnEl(){ let e=document.getElementById('lrn'); if(!e){ e=document.createElement('div'); e.id='lrn'; e.setAttribute('role','dialog'); document.body.appendChild(e); } return e; }
+function lrnOpen(title,html){ const e=lrnEl(); e.innerHTML=`<div class="lrn-top"><button class="nb-x" id="lrnX" aria-label="Cerrar">✕</button><b>${title}</b></div><div class="lrn-body" id="lrnB">${html}</div>`; e.classList.add('show'); document.body.classList.add('nb-open'); e.querySelector('#lrnX').onclick=lrnClose; try{ history.pushState({lrn:1},''); }catch(_){} return e.querySelector('#lrnB'); }
+function lrnClose(fromPop){ const e=lrnEl(); if(!e.classList.contains('show')) return; e.classList.remove('show'); e.innerHTML=''; document.body.classList.remove('nb-open'); if(fromPop!==true){ try{ if(history.state&&history.state.lrn) history.back(); }catch(_){} } save(); try{ if(curView==='vHome') renderHome(); else if(curView==='vStudy') renderStudy(); }catch(_){} }
+window.addEventListener('popstate',()=>{ const e=document.getElementById('lrn'); if(e&&e.classList.contains('show')) lrnClose(true); });
+
+/* --- Tarjetas de fórmulas con repetición espaciada (sistema Leitner) --- */
+function startCards(){ const d=fcDue(); let Q=[...d.due,...d.fresh].sort(()=>Math.random()-.5); if(!Q.length){ toast('¡Al día! No hay tarjetas para hoy 🎉'); return; }
+  const S=fcState(); let i=0, ok=0, tot=Q.length; const B=lrnOpen('🃏 Tarjetas de fórmulas','');
+  const show=()=>{ if(i>=Q.length){ B.innerHTML=`<div class="lrn-end"><div style="font-size:42px">🧠</div><h3>¡Listo por hoy!</h3><p>Recordaste a la primera ${ok} de ${tot}.</p><p class="muted">Las que te costaron vuelven pronto; las fáciles, en más días. Así se fija en la memoria de largo plazo.</p><button class="btn pri" id="lrnDone">Terminar</button></div>`; B.querySelector('#lrnDone').onclick=lrnClose; save(); return; }
+    const c=Q[i], st=S[c.k]; B.innerHTML=`<div class="fc-meta">${i+1} de ${Q.length} · <span style="color:${col(byId()[c.tp])}">${esc(c.tp)}</span>${st?' · caja '+(st.b+1)+' de 6':' · nueva'}</div>
+      <div class="fc-card"><div class="fc-face">${c.front}</div><div class="fc-face fc-back" hidden>${c.back}</div></div>
+      <p class="muted fc-tip">Intenta decirla o escribirla <b>antes</b> de voltear: recordar es lo que fija, no releer.</p>
+      <div class="fc-b" id="fcB1"><button class="btn pri" id="fcShow">Voltear tarjeta</button></div>
+      <div class="fc-b" id="fcB2" hidden><button class="btn" data-r="0">😕 No la recordé</button><button class="btn" data-r="1">🤔 Con esfuerzo</button><button class="btn pri" data-r="2">😎 Fácil</button></div>`;
+    B.querySelector('#fcShow').onclick=()=>{ B.querySelector('.fc-back').hidden=false; B.querySelector('#fcB1').hidden=true; B.querySelector('#fcB2').hidden=false; buzz(5); };
+    B.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ const r=+b.dataset.r, s=S[c.k]||{b:0}; const first=!c._again;
+      if(r===0){ s.b=0; s.due=iso(today()); c._again=1; Q.push(c); }
+      else { if(first&&r===2) ok++; else if(first&&r===1) ok++; s.b=r===2?Math.min(5,s.b+1):Math.max(1,s.b); s.due=iso(addDays(today(),FC_INT[s.b]||1)); }
+      S[c.k]=s; i++; buzz(4); show(); }); };
+  show(); }
+
+/* --- ¿Qué método uso? (práctica intercalada de discriminación) --- */
+function startWhich(){ const tps=lrnTopics().filter(id=>SUBT[id]&&GEN[id]); const pool=tps.length>=2?tps:Object.keys(SUBT).filter(id=>GEN[id]).slice(0,8);
+  const allSubs=[]; Object.keys(SUBT).filter(id=>GEN[id]).forEach(id=>SUBT[id].forEach((t,s)=>allSubs.push({id,s,t})));
+  const mk=()=>{ for(let k=0;k<30;k++){ const id=pick(pool); const ss=SUBT[id].map((_,s)=>s).filter(s=>(XGEN[id]||[]).some(g=>g.s===s)); if(!ss.length) continue; const s=pick(ss); let it=null; try{ it=genSub(id,s); }catch(e){} if(!it||String(it.q).length>160) continue;
+      const others=allSubs.filter(o=>o.id!==id).sort(()=>Math.random()-.5).slice(0,2); const opts=[{id,s,t:SUBT[id][s],ok:1},...others].sort(()=>Math.random()-.5); return {id,s,it,opts}; } return null; };
+  const N=8; let n=0, ok=0; const B=lrnOpen('🧭 ¿Qué método uso?','');
+  const round=()=>{ if(n>=N){ const m=meta(); m.disc=m.disc||{n:0,ok:0}; m.disc.n+=N; m.disc.ok+=ok; save(); B.innerHTML=`<div class="lrn-end"><div style="font-size:42px">🧭</div><h3>${ok} de ${N}</h3><p>Reconocer <b>qué tipo de problema es</b> antes de resolverlo es lo que más falla en los exámenes, porque ahí los temas vienen mezclados.</p><button class="btn pri" id="lrnAg">Otra ronda</button> <button class="btn" id="lrnDone">Terminar</button></div>`; B.querySelector('#lrnAg').onclick=startWhich; B.querySelector('#lrnDone').onclick=lrnClose; return; }
+    const R=mk(); if(!R){ B.innerHTML='<p>No hay suficientes temas todavía.</p>'; return; } n++;
+    B.innerHTML=`<div class="fc-meta">${n} de ${N} · No lo resuelvas: solo decide qué herramienta usarías</div><div class="dq-q">${mth(R.it.q)}</div><div class="dq-o">${R.opts.map((o,i)=>`<button class="btn" data-o="${i}"><b>${esc(o.t)}</b><small>${esc(o.id)} · ${esc((byId()[o.id]||{}).title||'')}</small></button>`).join('')}</div><div id="dqF"></div>`;
+    B.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ const o=R.opts[+b.dataset.o]; B.querySelectorAll('[data-o]').forEach(x=>{ x.disabled=true; if(R.opts[+x.dataset.o].ok) x.classList.add('good'); }); if(o.ok) ok++; else b.classList.add('bad'); buzz(o.ok?10:[30,40,30]);
+      const rule=ruleFor(R.id,R.it.q); B.querySelector('#dqF').innerHTML=`<div class="fb ${o.ok?'good':'bad'}">${o.ok?'✅ ¡Eso es!':'❌ Era: <b>'+esc(SUBT[R.id][R.s])+'</b>'}</div>${rule?`<div class="rule-box"><b>🧭 La pista para reconocerlo</b>${mth(rule)}</div>`:''}<button class="btn pri" id="dqN" style="margin-top:8px">Siguiente ›</button>`; B.querySelector('#dqN').onclick=round; }); };
+  round(); }
+
+/* --- Recuerdo libre: escribe todo lo que recuerdas y compara --- */
+function startRecall(id){ const tps=lrnTopics(); id=id||pick(tps); const S=SUMMARY[id]; if(!S){ toast('Este tema no tiene resumen'); return; } const n=byId()[id];
+  const B=lrnOpen('🧠 Lo que recuerdo',`<div class="fc-meta">Tema <b>${esc(id)}</b> · ${esc(n?n.title:'')}</div><p>Sin mirar nada, escribe (o di en voz alta) todo lo que recuerdes: fórmulas, cuándo se usan, pasos y errores típicos. Unos 3 minutos.</p><textarea id="rcT" rows="7" placeholder="Por ejemplo: la fórmula general es…"></textarea><div class="fc-b"><button class="btn" id="rcOther">Otro tema</button><button class="btn pri" id="rcGo">Comparar con el resumen</button></div>`);
+  B.querySelector('#rcOther').onclick=()=>startRecall(pick(tps.filter(x=>x!==id))||id);
+  B.querySelector('#rcGo').onclick=()=>{ const txt=B.querySelector('#rcT').value.trim(); const F=S.f||[];
+    B.innerHTML=`<div class="fc-meta">Marca lo que SÍ tenías (aunque sea con otras palabras)</div>${txt?`<details class="duda"><summary>Lo que escribiste</summary><div>${esc(txt).replace(/\n/g,'<br>')}</div></details>`:''}${F.map((f,i)=>`<label class="chk rc-i"><input type="checkbox" data-i="${i}"><span><b>${esc(f[0])}</b><br><small>${esc(f[1])}</small></span></label>`).join('')}<div class="fc-b"><button class="btn pri" id="rcOk">Listo</button></div>`;
+    fracify(B);
+    B.querySelector('#rcOk').onclick=()=>{ const miss=[...B.querySelectorAll('[data-i]')].filter(x=>!x.checked).map(x=>+x.dataset.i); const SC=fcState(); miss.forEach(i=>{ SC[id+':'+i]={b:0,due:iso(today())}; });
+      const m=meta(); m.recall=m.recall||{}; m.recall[id]={d:iso(today()),ok:F.length-miss.length,n:F.length}; save();
+      B.innerHTML=`<div class="lrn-end"><div style="font-size:42px">🧠</div><h3>${F.length-miss.length} de ${F.length}</h3><p>${miss.length?`Las ${miss.length} que faltaron se agregaron a tus 🃏 tarjetas de hoy.`:'¡Lo recordaste todo! Vuelve a intentarlo en unos días.'}</p><button class="btn pri" id="lrnC">${miss.length?'Repasar tarjetas ahora':'Terminar'}</button></div>`; B.querySelector('#lrnC').onclick=miss.length?startCards:lrnClose; }; }; }
+
+/* --- Guía: qué dice la ciencia y dónde está en la app --- */
+const SCI=[
+ ['🧠','Práctica de recuperación','Sacar la información de tu memoria (sin mirar) la fija mucho más que releer o subrayar. Es de las dos técnicas con mayor utilidad en la revisión de Dunlosky y colaboradores (2013).','Tarjetas, Lo que recuerdo, ejercicios sin pistas, modo examen.'],
+ ['📅','Práctica espaciada','Repasar en sesiones separadas por días rinde más que estudiar todo de golpe. Lo que casi olvidas y vuelves a recordar se fija más.','Tarjetas (vuelven a 1, 3, 7, 14 y 30 días), repaso espaciado, cuaderno de errores.'],
+ ['🔀','Práctica intercalada','Mezclar tipos de problemas obliga a decidir qué método usar, que es justo lo que pide un examen. Al principio se siente más difícil, pero se aprende más.','Repaso mixto, ¿Qué método uso?, simulacro.'],
+ ['📘','Ejemplos resueltos que se desvanecen','Para un tema nuevo conviene estudiar primero un ejemplo resuelto y luego completar uno con pasos a medias, antes de resolver sin ayuda.','Ejemplo resuelto al empezar un tema o un reto.'],
+ ['💬','Autoexplicación y elaboración','Explicar con tus palabras por qué funciona cada paso, y preguntarte "¿por qué?" y "¿y si…?", conecta el tema con lo que ya sabes.','Explica con tus palabras, 💭 porqués, mini preguntas, ❓ Duda.'],
+ ['🎯','Calibrar tu confianza','Decir si lo sabes, dudas o adivinas, y compararlo con el resultado, te enseña a distinguir lo que de verdad dominas.','Botones Lo sé, Dudo y Adivino.'],
+ ['🖼️','Palabras + imágenes','Ver la idea en un dibujo o una gráfica además de en fórmulas da dos caminos para recordarla.','📈 Gráficas paso a paso, cuaderno.']];
+function openScience(){ const B=lrnOpen('🔬 Cómo aprendes mejor',`<p class="muted" style="margin-top:0">La app usa estos métodos porque tienen buena evidencia científica. Úsalos a propósito:</p>${SCI.map(s=>`<div class="sci"><div class="sci-i">${s[0]}</div><div><b>${s[1]}</b><p>${s[2]}</p><small>En la app: ${s[3]}</small></div></div>`).join('')}
+  <h3 style="margin:16px 0 6px">Para leer más</h3><ul class="sci-src"><li><a href="https://www.unap.cl/prontus_unap/site/docs/20210304/20210304101640/seis_estrategias_para_un_aprendizaje_efectivo.pdf" target="_blank" rel="noopener">Seis estrategias para un aprendizaje efectivo (The Learning Scientists, en español, PDF)</a></li><li><a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/" target="_blank" rel="noopener">Dunlosky y otros (2013): Improving students' learning with effective learning techniques (en inglés)</a></li></ul>`); }
+
+/* --- Entradas: Inicio y Estudio --- */
+function lrnCardHtml(){ const n=fcCount(); return `<div class="card lrn-card"><div class="lrn-h"><b>🔬 Entrena tu memoria</b><button class="lnk" data-lrn="sci">¿Por qué funciona?</button></div><div class="mx-row">
+  <button class="mx-b ${n?'pri':''}" data-lrn="cards"><i>🃏</i><b>Tarjetas</b><small>${n?n+' para hoy':'✓ Al día'}</small></button>
+  <button class="mx-b" data-lrn="which"><i>🧭</i><b>¿Qué método uso?</b><small>8 problemas mezclados</small></button>
+  <button class="mx-b" data-lrn="recall"><i>🧠</i><b>Lo que recuerdo</b><small>3 min sin mirar</small></button></div></div>`; }
+function lrnBind(root){ root.querySelectorAll('[data-lrn]').forEach(b=>b.onclick=()=>({cards:startCards,which:startWhich,recall:()=>startRecall(),sci:openScience})[b.dataset.lrn]()); }
+{ const oH=renderHome; renderHome=function(){ const r=oH.apply(this,arguments); queueMicrotask(()=>{ try{ const w=document.getElementById('homeWrap'); const mc=w&&w.querySelector('.mix-card'); if(mc&&!w.querySelector('.lrn-card')){ mc.insertAdjacentHTML('afterend',lrnCardHtml()); lrnBind(w.querySelector('.lrn-card')); } }catch(e){ console.error(e); } }); return r; }; }
+{ const oS=renderStudy; renderStudy=function(){ const r=oS.apply(this,arguments); try{ const w=document.getElementById('vStudy'); const pc=w&&w.querySelector('#practiceCard'); if(pc&&!w.querySelector('.lrn-card')){ pc.insertAdjacentHTML('beforebegin',lrnCardHtml()); lrnBind(w.querySelector('.lrn-card')); } }catch(e){ console.error(e); } return r; }; }
 
 /* ===================== v17 · Integración ===================== */
 function v17HomeBlocks(){
