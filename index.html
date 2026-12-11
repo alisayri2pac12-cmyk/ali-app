@@ -19,17 +19,17 @@ if(/^https?:$/.test(location.protocol)){
 <style>
 :root{
   /* Medianoche (por defecto): casi negro neutro, superficies escalonadas y un solo acento violeta */
-  --bg:#08090b; --bg2:#111215; --bg3:#1a1b20; --line:#24252b; --line2:#33353d; --tx:#ededf0; --tx2:#a2a3ad; --tx3:#6f717c;
+  --bg:#08090b; --bg2:#111215; --bg3:#1a1b20; --line:#24252b; --line2:#33353d; --tx:#ededf0; --tx2:#a2a3ad; --tx3:#8b8d98;
   --ok:#4ade80; --mid:#facc15; --bad:#f87171; --acc:#8b7cff; --accG:linear-gradient(180deg,#9d90ff,#7563f5); --onAcc:#0c0920;
   --glass:#111215e6; --bg0:#060709; --card-hi:#15161a; --hl:#ffffff0b; --shadow:0 12px 30px -16px #000;
   --node:#141519; --nodeL:#0f1013; --nodeLs:#3a3c44; --nodeLt:#7b7d88; --dot:#1c1d22; --edge:#43454e;
   --cur:#1c1a33; --info:#1d1938; --infoTx:#d3ccff; --link:#ab9fff;
   --au1:#6d5cff47; --au2:#2f8bff33; --au3:#c04bff2b;
 }
-:root[data-theme="calido"]{--bg:#0e0c0a; --bg2:#171411; --bg3:#221d18; --line:#342c24; --line2:#4a3f34; --tx:#f4ede4; --tx2:#bfb1a1; --tx3:#8a7c6c;   --ok:#4ade80; --mid:#facc15; --bad:#f87171; --acc:#f2a65a; --accG:linear-gradient(180deg,#f7b878,#e88f45); --onAcc:#1d1207;   --glass:#171411e8; --bg0:#0a0807; --card-hi:#1d1915; --hl:#ffffff0d; --shadow:0 10px 28px -14px #000;   --node:#1b1612; --nodeL:#14110e; --nodeLs:#4d4237; --nodeLt:#8f8170; --dot:#2b231b; --edge:#5c4d3f;   --cur:#2b2016; --info:#36250f; --infoTx:#fcd9a8; --link:#f5b97a; --au1:#c2621a3d; --au2:#8a3d122e; --au3:#f2a65a24;}
-:root[data-theme="oscuro"]{--au1:#3b5bdb2e;--au2:#1c7ed624;--au3:transparent;--bg:#0d1017;--bg2:#151a23;--bg3:#1d2330;--line:#2a3242;--line2:#3a4252;--tx:#e6e8ee;--tx2:#9aa3b2;--tx3:#6b7383;--acc:#7aa2ff;--accG:var(--acc);--onAcc:#0b1020;--glass:#151a23e6;--bg0:#090c12;--card-hi:var(--bg2);--hl:#ffffff08;--node:#141925;--nodeL:#161a22;--nodeLs:#4a5160;--nodeLt:#7d8595;--dot:#1c2230;--edge:#465064;--cur:#1a2338;--info:#172443;--infoTx:#bfd0ff;--link:#9ab8ff}
-:root[data-theme="noche"]{--au1:#3b6cff38;--au2:#5b8cff26;--au3:#7a5cff1f;--line2:#33467a;--accG:var(--acc);--onAcc:#0b1020;--card-hi:#131f3b;--hl:#ffffff0a;--node:#121b34;--nodeL:#0f172b;--nodeLs:#3d4d78;--nodeLt:#7f8cb3;--dot:#16213f;--edge:#41548a;--cur:#18264d;--info:#172443;--infoTx:#bfd0ff;--link:#9ab8ff;--bg:#0a1020;--bg2:#101a33;--bg3:#18254a;--line:#24345f;--tx:#e8edff;--tx2:#a3b0d6;--tx3:#6f7ca3;--acc:#8fb4ff;--glass:#101a33e6;--bg0:#070c19}
-:root[data-theme="verde"]{--au1:#1fae7a33;--au2:#2dd4bf24;--au3:#0e7a5a1f;--line2:#2f5440;--accG:var(--acc);--onAcc:#052019;--card-hi:#13221c;--hl:#ffffff0a;--node:#12201a;--nodeL:#0e1814;--nodeLs:#3b5a4a;--nodeLt:#7f9a8c;--dot:#15261e;--edge:#3f6352;--cur:#173026;--info:#0f2e26;--infoTx:#b5f5e4;--link:#7ee8d3;--bg:#0a120f;--bg2:#101c17;--bg3:#172a22;--line:#23402f;--tx:#e6f2ec;--tx2:#9db8aa;--tx3:#6a8577;--acc:#5eead4;--glass:#101c17e6;--bg0:#07100c}
+:root[data-theme="calido"]{--bg:#0e0c0a; --bg2:#171411; --bg3:#221d18; --line:#342c24; --line2:#4a3f34; --tx:#f4ede4; --tx2:#bfb1a1; --tx3:#a39584;   --ok:#4ade80; --mid:#facc15; --bad:#f87171; --acc:#f2a65a; --accG:linear-gradient(180deg,#f7b878,#e88f45); --onAcc:#1d1207;   --glass:#171411e8; --bg0:#0a0807; --card-hi:#1d1915; --hl:#ffffff0d; --shadow:0 10px 28px -14px #000;   --node:#1b1612; --nodeL:#14110e; --nodeLs:#4d4237; --nodeLt:#8f8170; --dot:#2b231b; --edge:#5c4d3f;   --cur:#2b2016; --info:#36250f; --infoTx:#fcd9a8; --link:#f5b97a; --au1:#c2621a3d; --au2:#8a3d122e; --au3:#f2a65a24;}
+:root[data-theme="oscuro"]{--au1:#3b5bdb2e;--au2:#1c7ed624;--au3:transparent;--bg:#0d1017;--bg2:#151a23;--bg3:#1d2330;--line:#2a3242;--line2:#3a4252;--tx:#e6e8ee;--tx2:#9aa3b2;--tx3:#8790a0;--acc:#7aa2ff;--accG:var(--acc);--onAcc:#0b1020;--glass:#151a23e6;--bg0:#090c12;--card-hi:var(--bg2);--hl:#ffffff08;--node:#141925;--nodeL:#161a22;--nodeLs:#4a5160;--nodeLt:#7d8595;--dot:#1c2230;--edge:#465064;--cur:#1a2338;--info:#172443;--infoTx:#bfd0ff;--link:#9ab8ff}
+:root[data-theme="noche"]{--au1:#3b6cff38;--au2:#5b8cff26;--au3:#7a5cff1f;--line2:#33467a;--accG:var(--acc);--onAcc:#0b1020;--card-hi:#131f3b;--hl:#ffffff0a;--node:#121b34;--nodeL:#0f172b;--nodeLs:#3d4d78;--nodeLt:#7f8cb3;--dot:#16213f;--edge:#41548a;--cur:#18264d;--info:#172443;--infoTx:#bfd0ff;--link:#9ab8ff;--bg:#0a1020;--bg2:#101a33;--bg3:#18254a;--line:#24345f;--tx:#e8edff;--tx2:#a3b0d6;--tx3:#8c98bd;--acc:#8fb4ff;--glass:#101a33e6;--bg0:#070c19}
+:root[data-theme="verde"]{--au1:#1fae7a33;--au2:#2dd4bf24;--au3:#0e7a5a1f;--line2:#2f5440;--accG:var(--acc);--onAcc:#052019;--card-hi:#13221c;--hl:#ffffff0a;--node:#12201a;--nodeL:#0e1814;--nodeLs:#3b5a4a;--nodeLt:#7f9a8c;--dot:#15261e;--edge:#3f6352;--cur:#173026;--info:#0f2e26;--infoTx:#b5f5e4;--link:#7ee8d3;--bg:#0a120f;--bg2:#101c17;--bg3:#172a22;--line:#23402f;--tx:#e6f2ec;--tx2:#9db8aa;--tx3:#87a294;--acc:#5eead4;--glass:#101c17e6;--bg0:#07100c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 html,body{margin:0;height:100%;}
@@ -821,6 +821,9 @@ details.duda>div{padding:0 12px 12px;line-height:1.55;font-size:14.5px}
 .sess-l li.cur{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
 .mst-go{width:100%;margin-top:8px}.mst-go small{color:var(--tx3);font-weight:400}
 .mst-res.good{border-color:color-mix(in srgb,#22c55e 55%,var(--line))}
+/* v24 */
+.rv-l{list-style:none;padding:0;margin:6px 0 4px;display:grid;gap:6px}.rv-l li{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.chk input[type=checkbox],label.chk input{min-width:22px;min-height:22px}
 /* === v17 FIN === */
 </style>
 </head>
@@ -891,7 +894,7 @@ details.duda>div{padding:0 12px 12px;line-height:1.55;font-size:14.5px}
 <title>Árbol de la Malla</title>
 <style>
 :root{
-  --bg:#0d1017; --bg2:#151a23; --bg3:#1d2330; --line:#2a3242; --tx:#e6e8ee; --tx2:#9aa3b2; --tx3:#6b7383;
+  --bg:#0d1017; --bg2:#151a23; --bg3:#1d2330; --line:#2a3242; --tx:#e6e8ee; --tx2:#9aa3b2; --tx3:#8790a0;
   --ok:#4ade80; --mid:#facc15; --bad:#f87171; --acc:#7aa2ff;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -7762,6 +7765,87 @@ function sessRefresh(){ try{ if(curView==='vHome') renderHome(); }catch(e){} }
 { const oR=runClose; runClose=function(){ const had=!!RUN, eng=had&&RUN.items.some(x=>x.ok||x.bad||x.tries||x.done); const r=oR.apply(this,arguments); if(had&&SESS_STEP){ if(eng) sessStepDone(); else { SESS_STEP=null; sessRefresh(); } } return r; }; }
 { const oL=lrnClose; lrnClose=function(){ const e=document.getElementById('lrn'), had=e&&e.classList.contains('show'); const r=oL.apply(this,arguments); if(had&&SESS_STEP) sessStepDone(); return r; }; }
 { const oH=renderHome; renderHome=function(){ const r=oH.apply(this,arguments); try{ const w=document.getElementById('homeWrap'); if(w&&!w.querySelector('.sess-card')){ const h=sessCardHtml(); if(h){ const ref=w.querySelector('.hero')||w.firstElementChild; if(ref) ref.insertAdjacentHTML('beforebegin',h); const b=w.querySelector('#sessGo'); if(b) b.onclick=sessGo; } } }catch(e){ console.error(e); } return r; }; }
+
+/* ===================== v24 · Requisitos primero, repaso verificado y comprimido, memoria que se actualiza al practicar ===================== */
+
+/* --- 1. Requisitos primero (aprendizaje para el dominio): si al tema de la semana le falta un requisito, la sesión practica ese hueco --- */
+function gapFor(id){ const B=byId(); if(!B[id]) return null;
+  const L=[...ancestors(id)].map(x=>B[x]).filter(n=>n&&/^[TX]/.test(n.id)&&!isDom(n.id)&&GEN[n.id]);
+  L.sort((a,b)=>(a.week||99)-(b.week||99)||String(a.id).localeCompare(String(b.id),'es',{numeric:true}));
+  return L[0]?L[0].id:null; }
+{ const oT=sessTopic; sessTopic=function(){ const mn=missionNode(); const g=mn&&gapFor(mn.id); return g||oT.apply(this,arguments); }; }
+
+/* --- 2. Repaso espaciado verificado y comprimido (idea de Math Academy: un tema avanzado repasa a sus requisitos) --- */
+function revPlan(){ const B=byId(); const due=S.nodes.filter(n=>reviewDue(n.id)&&GEN[n.id]);
+  const top=due.filter(a=>!due.some(b=>b!==a&&ancestors(b.id).has(a.id)));
+  const exp=top.slice(0,3).map(n=>n.id), cover={};
+  due.forEach(a=>{ if(exp.includes(a.id)) return; const b=exp.find(b=>ancestors(b).has(a.id)); if(b) cover[a.id]=b; });
+  const cov=Object.keys(cover);
+  return {exp, cov, cover}; }
+function startRev(){ const R=revPlan(); if(!R.exp.length){ toast('No tienes repasos pendientes hoy ✅'); return false; }
+  const items=[]; const mk=(tp,l)=>{ for(let k=0;k<4;k++){ try{ const it=genOne(tp,l); if(it&&it.q&&!items.some(x=>x.q===it.q)&&!it.mito){ it.tp=tp; items.push(it); return; } }catch(e){} } };
+  R.exp.forEach(tp=>[1,2,3].forEach(l=>mk(tp,l))); R.cov.forEach(tp=>mk(tp,2));
+  runStart({kind:'rev', title:'🔁 Repaso espaciado', items, noHelp:true, oneTry:true,
+    onDone:r=>{ const its=r.items, ok1=x=>x.ok&&!x.tries&&!(x.h>0)&&!x.seen, done=its.every(x=>x.ok||x.bad||x.tries||x.done);
+      if(!done) return `<div class="card mst-res"><h2>⏸️ Repaso incompleto</h2><p class="muted" style="margin-top:0">Para que cuente, responde todos los ejercicios.</p></div>`;
+      const res={}; its.forEach(x=>{ const o=res[x.tp]=res[x.tp]||{ok:0,n:0}; o.n++; if(ok1(x)) o.ok++; });
+      const pass={}; R.exp.forEach(tp=>{ const o=res[tp]||{ok:0,n:0}; pass[tp]=o.n>0&&o.ok>=Math.ceil(o.n*2/3); });
+      R.cov.forEach(tp=>{ const o=res[tp]||{ok:0,n:0}; pass[tp]=!!pass[R.cover[tp]]&&o.ok===o.n; });
+      if(!r._saved){ r._saved=1; Object.keys(pass).forEach(tp=>{ if(pass[tp]&&reviewDue(tp)){ const p=P(tp); p.reviews=(Array.isArray(p.reviews)?p.reviews:[]).concat(iso(today())); } }); save(); try{ renderTree(); renderHeader(); }catch(e){} }
+      const row=tp=>{ const o=res[tp]||{ok:0,n:0}; return `<li>${pass[tp]?'✅':'🔁'} <b>${esc(tp)}</b> ${o.ok}/${o.n}${R.cov.includes(tp)?` <small class="muted">(lo incluye ${esc(R.cover[tp])})</small>`:''} · ${pass[tp]?'repaso registrado':'vuelve mañana'}</li>`; };
+      const bad=Object.keys(pass).filter(t=>!pass[t]);
+      return `<div class="card mst-res ${bad.length?'':'good'}"><h2>${bad.length?'🔁 Repaso: casi':'✅ Repaso al día'}</h2><ul class="rv-l">${[...R.exp,...R.cov].map(row).join('')}</ul><p class="muted">${bad.length?'Los temas con 🔁 se quedan pendientes: mañana salen otra vez. Lo que fallaste ya está en tu cuaderno de errores.':'Cada repaso que aciertas hace que el tema se olvide más lento. El próximo será en más días.'}${R.cov.length?' Los temas que otro tema incluye se repasan con menos ejercicios: así no repites de más.':''}</p></div>`; } });
+  if(RUN) toast('🔁 Sin apuntes ni pistas: así se comprueba que de verdad lo recuerdas'); return !!RUN; }
+
+/* --- Plan de la sesión: agrega repasos y el hueco de requisitos; se rehace si el plan guardado es de una versión anterior --- */
+{ const oP=sessPlan; sessPlan=function(){ const m=meta(), t=iso(today());
+    if(m.sess&&m.sess.d===t&&m.sess.v===24) return m.sess;
+    const old=m.sess&&m.sess.d===t?m.sess.steps:[]; if(m.sess&&m.sess.d===t) m.sess=null;
+    const P0=oP.apply(this,arguments); const steps=P0.steps.slice();
+    if(revPlan().exp.length) steps.splice(steps.findIndex(s=>s.k==='cards')+1,0,{k:'rev'});
+    const mn=missionNode(), tp=sessTopic(); steps.forEach(s=>{ if(s.k==='prac'&&mn&&tp!==mn.id) s.gap=mn.id; });
+    steps.forEach(s=>{ if(old.some(o=>o.done&&o.k===s.k&&(o.tp||'')===(s.tp||''))) s.done=true; });
+    m.sess={d:t,v:24,steps}; save(); return m.sess; }; }
+{ const oLb=sessLabel; sessLabel=function(s){ if(s.k==='rev'){ const R=revPlan(); const ids=[...R.exp,...R.cov]; return ['🔁','Repaso espaciado',(ids.length?ids.join(', '):'al día')+' · sin pistas · ~'+Math.max(3,R.exp.length*4)+' min']; }
+    if(s.k==='prac'&&s.gap){ const n=byId()[s.tp]; return ['🧱','Cerrar hueco: '+s.tp,`${s.gap} necesita ${s.tp}${n?' ('+n.title+')':''} · 5 ejercicios · ~10 min`]; }
+    return oLb.apply(this,arguments); }; }
+let LRN_ENG=false;
+{ const oG=sessGo; sessGo=function(){ const s=sessNext(); LRN_ENG=false; if(s&&s.k==='rev'){ SESS_STEP=null; if(startRev()) SESS_STEP=s; else { s.done=true; save(); sessRefresh(); } return; } return oG.apply(this,arguments); }; }
+
+/* --- 3. Un paso de tarjetas o de "lo que recuerdo" solo cuenta si de verdad lo hiciste --- */
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest&&e.target.closest('#lrn [data-r], #lrn #rcOk, #lrn [data-wk]'); if(t) LRN_ENG=true; },true);
+{ const oL=lrnClose; lrnClose=function(){ const e=document.getElementById('lrn'), had=e&&e.classList.contains('show');
+    let skipped=false; if(had&&SESS_STEP&&(SESS_STEP.k==='cards'||SESS_STEP.k==='recall')&&!LRN_ENG){ SESS_STEP=null; skipped=true; }
+    const r=oL.apply(this,arguments); if(skipped) sessRefresh(); return r; }; }
+
+/* --- 4. Memoria que se actualiza al practicar (recuperación sin ayuda) y crédito implícito a los requisitos --- */
+function retLog(tp,ok){ const p=P(tp), t=iso(today()); if(!byId()[tp]) return;
+  if(ok){ p.ret=t; p.retN=(p.retN&&p.retN.d===t)?{d:t,n:p.retN.n+1}:{d:t,n:1};
+    if(p.retN.n===3) (byId()[tp].reqs||[]).forEach(q=>{ if(isDom(q)) P(q).reti=t; }); }
+  else if(isDom(tp)) p.lapse=t; }
+{ const oC=runCheck; runCheck=function(){ const it=runItem(), was=it?{ok:it.ok,bad:it.bad,tr:it.tries||0}:null; const r=oC.apply(this,arguments);
+    try{ if(it&&it.tp&&!was.ok&&!was.bad){ const help=(it.h||0)>0||it.seen; if(it.ok&&!it.tries&&!help) retLog(it.tp,true); else if(!help&&was.tr===0&&(it.tries||0)===1) retLog(it.tp,false); save(); } }catch(e){}
+    return r; }; }
+{ const oM=memoryOf; memoryOf=function(id){ const b=oM.apply(this,arguments); if(!b) return b; const p=S.progress[id]||{};
+    const ok=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
+    let last=String(b.last); [p.ret,p.reti].forEach(d=>{ if(ok(d)&&d>last) last=d; });
+    let Sd=b.S; if(ok(p.lapse)&&p.lapse>=(ok(p.ret)?p.ret:'')&&p.lapse>=String(b.last)) Sd=Math.max(5,Sd/2);
+    const t=Math.max(0,daysBetween(ymd(last),today())); return {...b, S:Sd, t, R:Math.exp(-t/Sd), last}; }; }
+
+/* --- 5. Guía científica: dos métodos nuevos --- */
+try{ SCI.push(['🧱','Dominio antes de avanzar','Si un tema se apoya en otro que aún no dominas, conviene cerrar ese hueco primero: el aprendizaje para el dominio (Bloom; metaanálisis de Kulik y colaboradores, 1990) mejora claramente los resultados.','La Sesión de hoy practica primero el requisito que te falta (🧱 Cerrar hueco).'],
+  ['🌳','Repaso que se comprime','Al practicar un tema avanzado también repasas sus requisitos. Por eso, si dos repasos tocan el mismo día, basta con el tema más avanzado más un ejercicio del otro (idea del repaso jerárquico de Math Academy).','🔁 Repaso espaciado dentro de la Sesión de hoy; la curva de olvido se renueva cuando aciertas sin ayuda.']); }catch(e){}
+
+/* --- 6. Accesibilidad: nombres para campos sin etiqueta --- */
+function a11yNames(root){ (root||document).querySelectorAll('select:not([aria-label]), input:not([aria-label]):not([type=hidden])').forEach(el=>{ if(el.labels&&el.labels.length) return;
+  const m={trTopic:'Tema',sTopic:'Tema de los minutos',thTopic:'Tema',pTopic:'Tema para practicar',rmT:'Hora del recordatorio',sMin:'Minutos'}[el.id];
+  const lab=m||el.getAttribute('placeholder')||(el.classList.contains('evM')?'Puntaje máximo':el.classList.contains('evS')?'Puntaje':el.tagName==='SELECT'?'Elegir':''); if(lab) el.setAttribute('aria-label',lab); }); }
+{ const oRC=renderCurrent; renderCurrent=function(){ const r=oRC.apply(this,arguments); try{ a11yNames(document.getElementById(curView)); }catch(e){} return r; }; }
+
+/* --- 7. Arreglo: si un repaso se hizo tarde, el siguiente se cuenta desde ese repaso (antes podía tocar el mismo día) --- */
+{ const oRI=reviewInfo; reviewInfo=function(id){ const r=oRI.apply(this,arguments); if(!r||r.complete||!r.i) return r;
+    const last=(r.done||[]).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop(); if(!last) return r;
+    const d2=addDays(ymd(last), REVIEW_DAYS[r.i]-REVIEW_DAYS[r.i-1]); if(d2>r.due){ r.due=d2; r.days=daysBetween(today(),d2); } return r; }; }
 
 /* ===================== v17 · Integración ===================== */
 function v17HomeBlocks(){
