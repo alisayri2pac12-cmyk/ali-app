@@ -824,6 +824,11 @@ details.duda>div{padding:0 12px 12px;line-height:1.55;font-size:14.5px}
 /* v24 */
 .rv-l{list-style:none;padding:0;margin:6px 0 4px;display:grid;gap:6px}.rv-l li{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .chk input[type=checkbox],label.chk input{min-width:22px;min-height:22px}
+/* v25 */
+.sess-t{display:flex;align-items:center;gap:6px;margin:8px 0 2px;flex-wrap:wrap}.sess-t>span{font-size:12.5px;color:var(--tx2);margin-right:2px}
+.sess-t button{flex:1;min-height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--bg3);color:var(--tx);font:inherit;font-size:13.5px;font-weight:600}
+.sess-t button.on{background:var(--acc);color:var(--onAcc,#0b0b10);border-color:transparent}
+.sess-est{font-size:12px;margin:2px 0 6px}
 /* === v17 FIN === */
 </style>
 </head>
@@ -7846,6 +7851,70 @@ function a11yNames(root){ (root||document).querySelectorAll('select:not([aria-la
 { const oRI=reviewInfo; reviewInfo=function(id){ const r=oRI.apply(this,arguments); if(!r||r.complete||!r.i) return r;
     const last=(r.done||[]).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop(); if(!last) return r;
     const d2=addDays(ymd(last), REVIEW_DAYS[r.i]-REVIEW_DAYS[r.i-1]); if(d2>r.due){ r.due=d2; r.days=daysBetween(today(),d2); } return r; }; }
+
+/* ===================== v25 · Sesión de hoy según tu tiempo (15 / 30 / 60 min) ===================== */
+const SESS_MINS=[15,30,60];
+function sessMin(){ const v=+meta().sessMin; return SESS_MINS.includes(v)?v:30; }
+let FC_CAP=0;
+{ const oF=fcDue; fcDue=function(){ const d=oF.apply(this,arguments); if(FC_CAP>0){ const due=d.due.slice(0,FC_CAP), fresh=d.fresh.slice(0,Math.max(0,FC_CAP-due.length)); return {...d, due, fresh}; } return d; }; }
+
+/* Arma la sesión con un presupuesto de minutos. Prioridad (por evidencia): repaso espaciado vencido > tarjetas > tema nuevo o hueco > prueba de dominio > mezcla > recuerdo libre > extras. */
+function sessBuild(M){ const t=iso(today()), steps=[]; let rem=M; const add=(s,c)=>{ s.min=Math.max(1,Math.round(c)); steps.push(s); rem-=c; };
+  const R=revPlan(), tops=R.exp.length;
+  if(tops){ const k=Math.min(tops,M<=15?1:M<=30?2:3); const cov=R.cov.filter(a=>R.exp.slice(0,k).includes(R.cover[a])).length; add({k:'rev',tops:k},(k*3+cov)*1.3); }
+  const fc=fcCount(); if(fc>0){ const cap=M<=15?6:M<=30?12:20; const n=Math.min(fc,cap); add({k:'cards',cap,n},Math.max(2,n*0.5)); }
+  const tp=sessTopic(), mn=missionNode(), gap=tp&&mn&&tp!==mn.id?mn.id:null;
+  const mastOk=tp&&!isDom(tp)&&(+P(tp).count||0)>=20&&!(P(tp).mastNext&&P(tp).mastNext>t);
+  const useMast=mastOk&&M>=30;
+  if(tp){ const n=useMast?3:(M<=15?3:M<=30?6:8); add({k:'prac',tp,n,gap:gap||undefined},n*2); }
+  if(useMast&&rem>=12) add({k:'mast',tp},15);
+  if(mixWeights().length&&rem>=5){ const n=Math.max(4,Math.min(M<=15?5:M<=30?6:10,Math.floor(rem/1.3))); add({k:'mix',n},n*1.3); }
+  if(tp&&SUMMARY[tp]&&rem>=3) add({k:'recall',tp},3);
+  if(M>=60&&gap&&GEN[gap]&&rem>=8) add({k:'prac2',tp:gap,n:4},8);
+  if(M>=60&&rem>=8&&typeof startWhich==='function'&&lrnTopics().filter(id=>SUBT[id]&&GEN[id]).length>=2) add({k:'which'},8);
+  if(M>=60&&mastOk&&!steps.some(s=>s.k==='mast')&&rem>=12) add({k:'mast',tp},15);
+  const ORD=['cards','rev','mix','prac','prac2','which','recall','mast'];
+  return steps.sort((a,b)=>ORD.indexOf(a.k)-ORD.indexOf(b.k)); }
+sessPlan=function(){ const m=meta(), t=iso(today()), M=sessMin();
+  if(m.sess&&m.sess.d===t&&m.sess.v===25&&m.sess.m===M) return m.sess;
+  const old=m.sess&&m.sess.d===t?m.sess.steps:[]; const steps=sessBuild(M);
+  steps.forEach(s=>{ if(old.some(o=>o.done&&o.k===s.k&&(o.tp||'')===(s.tp||''))) s.done=true; });
+  m.sess={d:t,v:25,m:M,steps}; save(); return m.sess; };
+{ const oLb=sessLabel; sessLabel=function(s){ const L=oLb.apply(this,arguments).slice(); const mm=s.min?' · ~'+s.min+' min':'';
+    if(s.k==='prac'&&s.n){ const n=byId()[s.tp]; L[2]=(s.gap?`${s.gap} necesita ${s.tp}${n?' ('+n.title+')':''}`:(n?n.title:''))+` · ${s.n} ejercicios`+mm; }
+    else if(s.k==='prac2'){ const n=byId()[s.tp]; return ['🎯','Avanzar con '+s.tp,(n?n.title+' · ':'')+s.n+' ejercicios'+mm]; }
+    else if(s.k==='which') return ['🧭','¿Qué método uso?','8 problemas mezclados: solo eliges la herramienta'+mm];
+    else if(s.k==='mix'&&s.n) L[2]=s.n+' ejercicios de temas anteriores'+mm;
+    else if(s.k==='cards'&&s.n) L[2]='Recordar sin mirar · '+s.n+' tarjeta'+(s.n===1?'':'s')+mm;
+    else if(s.k==='rev'){ const R=revPlan(); const ex=R.exp.slice(0,s.tops||3); const ids=[...ex,...R.cov.filter(a=>ex.includes(R.cover[a]))]; L[2]=(ids.length?ids.join(', '):'al día')+' · sin pistas'+mm; }
+    else if(mm) L[2]=String(L[2]).replace(/ · ~\d+ min$/,'')+mm;
+    return L; }; }
+
+/* Iniciar cada paso con el tamaño que le toca */
+function sessRunPrac(s,title){ const lv=[1,2,2,2,3,3,2,3,3,3]; const items=lv.slice(0,s.n||5).map(l=>{ try{ const it=genOne(s.tp,l); it.tp=s.tp; return it; }catch(e){ return null; } }).filter(Boolean);
+  runStart({kind:'sess', title, topic:s.tp, items}); }
+{ const oG=sessGo; sessGo=function(){ const s=sessNext(); if(!s) return; LRN_ENG=false;
+    const mine={prac:1,prac2:1,which:1,mix:!!s.n,rev:!!s.tops};
+    if(!mine[s.k]){ if(s.k==='cards') FC_CAP=s.cap||0; try{ return oG.apply(this,arguments); } finally{ FC_CAP=0; } }
+    SESS_STEP=null;
+    if(s.k==='prac') sessRunPrac(s,(s.gap?'🧱 Cerrar hueco · ':'🎯 Sesión · practicar ')+s.tp);
+    else if(s.k==='prac2') sessRunPrac(s,'🎯 Sesión · avanzar con '+s.tp);
+    else if(s.k==='which') startWhich();
+    else if(s.k==='mix'){ const m=meta(); if(mixDone()===0&&(!m.mix||m.mix.d!==iso(today())||m.mix.items.length!==s.n)){ m.mix={d:iso(today()),items:buildMix(s.n)}; save(); } startMix(); }
+    else if(s.k==='rev'){ const R0=revPlan; revPlan=function(){ const R=R0(); const ex=R.exp.slice(0,s.tops); const cov=R.cov.filter(a=>ex.includes(R.cover[a])); return {exp:ex,cov,cover:R.cover}; }; try{ startRev(); } finally{ revPlan=R0; } }
+    const opened=!!RUN||(document.getElementById('lrn')||{classList:{contains:()=>false}}).classList.contains('show');
+    if(opened) SESS_STEP=s; else { s.done=true; save(); sessRefresh(); } }; }
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest&&e.target.closest('#lrn [data-o]'); if(t) LRN_ENG=true; },true);
+{ const oL=lrnClose; lrnClose=function(){ const e=document.getElementById('lrn'), had=e&&e.classList.contains('show'); let sk=false;
+    if(had&&SESS_STEP&&SESS_STEP.k==='which'&&!LRN_ENG){ SESS_STEP=null; sk=true; } const r=oL.apply(this,arguments); if(sk) sessRefresh(); return r; }; }
+
+/* Selector de tiempo en la tarjeta */
+{ const oH=sessCardHtml; sessCardHtml=function(){ const h=oH.apply(this,arguments); if(!h) return h; const S=sessPlan(), M=sessMin();
+    const tot=S.steps.reduce((a,s)=>a+(s.min||0),0), left=S.steps.filter(s=>!s.done).reduce((a,s)=>a+(s.min||0),0);
+    const bar=`<div class="sess-t" role="group" aria-label="¿Cuánto tiempo tienes hoy?"><span>⏱ Hoy tengo</span>${SESS_MINS.map(v=>`<button data-smin="${v}" class="${v===M?'on':''}" aria-pressed="${v===M}">${v} min</button>`).join('')}</div><div class="sess-est muted">${left&&left<tot?'Te quedan ~'+left+' de ~'+tot+' min':'Total estimado: ~'+tot+' min'}</div>`;
+    return h.replace(/(<div class="sess-h">[\s\S]*?<\/div>)/,'$1'+bar); }; }
+function sessBindTime(root){ (root||document).querySelectorAll('[data-smin]').forEach(b=>b.onclick=()=>{ const v=+b.dataset.smin; if(v===sessMin()) return; meta().sessMin=v; save(); buzz(5); renderHome(); toast('Sesión ajustada a '+v+' min'); }); }
+{ const oH2=renderHome; renderHome=function(){ const r=oH2.apply(this,arguments); try{ sessBindTime(document.getElementById('homeWrap')); }catch(e){} return r; }; }
 
 /* ===================== v17 · Integración ===================== */
 function v17HomeBlocks(){
