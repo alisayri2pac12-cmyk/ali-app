@@ -829,6 +829,19 @@ details.duda>div{padding:0 12px 12px;line-height:1.55;font-size:14.5px}
 .sess-t button{flex:1;min-height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--bg3);color:var(--tx);font:inherit;font-size:13.5px;font-weight:600}
 .sess-t button.on{background:var(--acc);color:var(--onAcc,#0b0b10);border-color:transparent}
 .sess-est{font-size:12px;margin:2px 0 6px}
+/* v26 */
+.ilm{display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.68em;line-height:1.05;margin:0 3px 0 1px;height:2.3em}.ilm i{font-style:normal}
+.ask-t{width:100%;box-sizing:border-box;font-size:13px;line-height:1.45;border-radius:12px;border:1px solid var(--line2);background:var(--bg3);color:var(--tx);padding:10px;resize:vertical}
+.ask-go,.ask-cp{display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:8px;text-decoration:none}
+.sess-big{font-size:18px;min-height:56px;font-weight:700}
+.sess-nx{display:flex;gap:10px;align-items:center;margin:12px 0 4px}.sess-nx>span:first-child{font-size:22px}.sess-nx>span:last-child{display:flex;flex-direction:column;min-width:0}.sess-nx small{color:var(--tx2);font-size:12.5px}
+.sess-d,.ms-more{margin-top:10px}.sess-d>summary,.ms-more>summary{cursor:pointer;color:var(--tx2);font-size:13.5px;min-height:40px;display:flex;align-items:center;gap:6px;list-style:none}
+.sess-d>summary::-webkit-details-marker,.ms-more>summary::-webkit-details-marker,.hm-more>summary::-webkit-details-marker{display:none}
+.sess-d>summary::after,.ms-more>summary::after,.hm-more>summary::after{content:'›';margin-left:auto;font-size:18px;transition:transform .2s;transform:rotate(90deg)}
+.sess-d[open]>summary::after,.ms-more[open]>summary::after,.hm-more[open]>summary::after{transform:rotate(-90deg)}
+.hm-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);margin-bottom:12px}
+.hm-more>summary b{display:block;font-size:15px}.hm-more>summary small{color:var(--tx2);font-size:12.5px}
+body.mkb-on #lesson{padding-bottom:calc(var(--mkbH,240px) + 24px)}
 /* === v17 FIN === */
 </style>
 </head>
@@ -1612,8 +1625,9 @@ function defaultNodes(){ return [
   {...T('X8',null,'Extra (sin semana fija)','F3','Probabilidad básica y conteo',50,'8/10 problemas de conteo y probabilidad',['T1','X5']), desc:'Prepara el curso de Estadística (ciclo 3) y Machine Learning.'},
   {...T('X11',null,'Extra (sin semana fija)','F3','Identidades trigonométricas',40,'8/10 identidades verificadas y valores con ángulo doble',['X2']), desc:'Tema agregado (nov 2026). Hace falta para derivar funciones trigonométricas.'},
   T('T18',18,'15–21 mar 2027','F4','Derivadas',60,'8/10 funciones derivadas',['T16','T17','X2','X6','X11']),
+  {...T('X12',null,'Ciclo 2','F4','Integrales',60,'8/10 integrales (indefinidas, definidas y áreas)',['T18','X7']), desc:'Contenido probable de Matemática II, según lo habitual en ingeniería. Aún no hay sílabo oficial: se ajustará cuando lo tengas. Es para después de Matemática I, no cuenta en tu plan de 19 semanas.'},
   {id:'U1',week:null,dates:'Ciclo 1',phase:'U',title:'Matemática para Ingenieros I',target:0,goal:'Aprobar el curso con 16 o más',reqs:['T13','T14','T15','T17','T18','X3','X4','X9'],desc:'Contenido probable: matrices, geometría analítica, funciones, límites y continuidad, derivadas.',dashed:false,grade20:true},
-  {id:'U2',week:null,dates:'Ciclo 2',phase:'U',title:'Matemática para Ingenieros II',target:0,goal:'Aprobar el curso con 16 o más',reqs:['U1','X7'],desc:'Contenido por confirmar (probablemente integrales).',dashed:false,grade20:true},
+  {id:'U2',week:null,dates:'Ciclo 2',phase:'U',title:'Matemática para Ingenieros II',target:0,goal:'Aprobar el curso con 16 o más',reqs:['U1','X7','X12'],desc:'Contenido por confirmar (probablemente integrales).',dashed:false,grade20:true},
   {id:'U3',week:null,dates:'Ciclo 3 o después',phase:'U',title:'Matemática III (por confirmar)',target:0,goal:'Por confirmar con la malla oficial',reqs:['U2'],desc:'Curso por confirmar.',dashed:true,grade20:true},
   {id:'P1',week:null,dates:'Domingos hasta marzo',phase:'P',title:'Python con CS50P (Harvard)',target:0,goal:'Terminar las primeras 4 semanas de CS50P',reqs:[],desc:'Se estudia los domingos, en paralelo a la matemática.',dashed:false,grade20:false,links:P1_LINKS},
   {id:'P2',week:null,dates:'Ciclo 2',phase:'P',title:'Fundamentos de IA y Programación',target:0,goal:'Aprobar el curso',reqs:['P1'],desc:'Curso de la universidad.',dashed:false,grade20:false,row:9},
@@ -1652,7 +1666,7 @@ function weekRange(w){ const a=new Date(START); a.setDate(a.getDate()+(w-1)*7); 
 
 /* ===================== Estado ===================== */
 let S = load();
-function fresh(){ return {version:5, errors:[], dayDone:{}, nodes:defaultNodes(), progress:{}, evals:defaultEvals(), study:{log:{}}, meta:{firstUse:iso(today())}}; }
+function fresh(){ return {version:6, errors:[], dayDone:{}, nodes:defaultNodes(), progress:{}, evals:defaultEvals(), study:{log:{}}, meta:{firstUse:iso(today())}}; }
 function load(){
   let raw=null;
   try{ raw = localStorage.getItem(KEY); if(raw){ const d = normalize(JSON.parse(raw)); if(d) return d; } }catch(e){}
@@ -1670,11 +1684,12 @@ function normalize(d){
   }));
   const evals = Array.isArray(d.evals) && d.evals.some(e=>e&&e.id) ? d.evals.filter(e=>e&&e.id).map(e=>({id:String(e.id),name:String(e.name||''),date:String(e.date||''),topic:String(e.topic||''),max:+e.max||10,nodes:Array.isArray(e.nodes)?e.nodes.map(String):(EVAL_NODES[e.id]||[]),score:(e.score===null||e.score===undefined||e.score==='')?null:+e.score})) : defaultEvals();
   const progress = (d.progress && typeof d.progress==='object') ? d.progress : {};
-  const out = {version:5, errors:Array.isArray(d.errors)?d.errors.filter(e=>e&&e.q).map(e=>({id:String(e.id||Math.random().toString(36).slice(2)),topic:String(e.topic||''),q:String(e.q),a:String(e.a||''),added:String(e.added||iso(today())),due:/^\d{4}-\d{2}-\d{2}$/.test(e.due)?e.due:iso(today()),tries:+e.tries||0,fixed:e.fixed||'',nbk:e.nbk?String(e.nbk):undefined})):[], dayDone:(d.dayDone&&typeof d.dayDone==='object')?d.dayDone:{}, nodes, progress, evals, study:(d.study&&typeof d.study==='object'&&d.study.log&&typeof d.study.log==='object')?{log:d.study.log, acc:(d.study.acc&&typeof d.study.acc==='object')?d.study.acc:{}}:{log:{},acc:{}}, meta:(d.meta&&typeof d.meta==='object')?d.meta:{}};
+  const out = {version:6, errors:Array.isArray(d.errors)?d.errors.filter(e=>e&&e.q).map(e=>({id:String(e.id||Math.random().toString(36).slice(2)),topic:String(e.topic||''),q:String(e.q),a:String(e.a||''),added:String(e.added||iso(today())),due:/^\d{4}-\d{2}-\d{2}$/.test(e.due)?e.due:iso(today()),tries:+e.tries||0,fixed:e.fixed||'',nbk:e.nbk?String(e.nbk):undefined})):[], dayDone:(d.dayDone&&typeof d.dayDone==='object')?d.dayDone:{}, nodes, progress, evals, study:(d.study&&typeof d.study==='object'&&d.study.log&&typeof d.study.log==='object')?{log:d.study.log, acc:(d.study.acc&&typeof d.study.acc==='object')?d.study.acc:{}}:{log:{},acc:{}}, meta:(d.meta&&typeof d.meta==='object')?d.meta:{}};
   if(!(d.version>=2)) migrateV2(out);
   if(!(d.version>=3)) migrateV3(out);
   if(!(d.version>=4)) migrateV4(out);
   if(!(d.version>=5)) migrateV5(out);
+  if(!(d.version>=6)) migrateV6(out);
   pruneDays(out);
   return out;
 }
@@ -1704,6 +1719,11 @@ function migrateV5(st){
   const has = id => st.nodes.some(n=>n.id===id);
   const ev = (id, ns) => { const e=st.evals.find(x=>x.id===id); if(e) ns.forEach(k=>{ if(has(k) && !e.nodes.includes(k)) e.nodes.push(k); }); };
   ev('e5',['X1']); ev('final',['X1','X10','X9']);
+}
+function migrateV6(st){ // v26: integrales (X12), después de T18
+  const has = id => st.nodes.some(n=>n.id===id);
+  if(!has('X12')){ const n=defaultNodes().find(x=>x.id==='X12'), i=st.nodes.findIndex(x=>x.id==='T18'); n.reqs=n.reqs.filter(has); if(i>=0) st.nodes.splice(i+1,0,n); else st.nodes.push(n);
+    const u=st.nodes.find(x=>x.id==='U2'); if(u && !u.reqs.includes('X12')) u.reqs.push('X12'); }
 }
 function pruneDays(st){ const lim=iso(addDays(today(),-60)); Object.keys(st.dayDone||{}).forEach(k=>{ if(k<lim) delete st.dayDone[k]; }); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('No se pudo guardar en este navegador'); } try{ celebrateCheck(); }catch(e){} }
@@ -7876,10 +7896,10 @@ function sessBuild(M){ const t=iso(today()), steps=[]; let rem=M; const add=(s,c
   const ORD=['cards','rev','mix','prac','prac2','which','recall','mast'];
   return steps.sort((a,b)=>ORD.indexOf(a.k)-ORD.indexOf(b.k)); }
 sessPlan=function(){ const m=meta(), t=iso(today()), M=sessMin();
-  if(m.sess&&m.sess.d===t&&m.sess.v===25&&m.sess.m===M) return m.sess;
+  if(m.sess&&m.sess.d===t&&m.sess.v===26&&m.sess.m===M) return m.sess;
   const old=m.sess&&m.sess.d===t?m.sess.steps:[]; const steps=sessBuild(M);
   steps.forEach(s=>{ if(old.some(o=>o.done&&o.k===s.k&&(o.tp||'')===(s.tp||''))) s.done=true; });
-  m.sess={d:t,v:25,m:M,steps}; save(); return m.sess; };
+  m.sess={d:t,v:26,m:M,steps}; save(); return m.sess; };
 { const oLb=sessLabel; sessLabel=function(s){ const L=oLb.apply(this,arguments).slice(); const mm=s.min?' · ~'+s.min+' min':'';
     if(s.k==='prac'&&s.n){ const n=byId()[s.tp]; L[2]=(s.gap?`${s.gap} necesita ${s.tp}${n?' ('+n.title+')':''}`:(n?n.title:''))+` · ${s.n} ejercicios`+mm; }
     else if(s.k==='prac2'){ const n=byId()[s.tp]; return ['🎯','Avanzar con '+s.tp,(n?n.title+' · ':'')+s.n+' ejercicios'+mm]; }
@@ -7916,6 +7936,263 @@ document.addEventListener('click',e=>{ const t=e.target&&e.target.closest&&e.tar
 function sessBindTime(root){ (root||document).querySelectorAll('[data-smin]').forEach(b=>b.onclick=()=>{ const v=+b.dataset.smin; if(v===sessMin()) return; meta().sessMin=v; save(); buzz(5); renderHome(); toast('Sesión ajustada a '+v+' min'); }); }
 { const oH2=renderHome; renderHome=function(){ const r=oH2.apply(this,arguments); try{ sessBindTime(document.getElementById('homeWrap')); }catch(e){} return r; }; }
 
+/* ===================== v26 · Tema X12: Integrales (contenido probable de Matemática II) ===================== */
+/* --- Integrales con límites apilados: ∫₀² se ve con 0 abajo y 2 arriba --- */
+{ const oF=fmtMath; const DN='₀₁₂₃₄₅₆₇₈₉₋', UP='⁰¹²³⁴⁵⁶⁷⁸⁹⁻', PL='0123456789−'; const tr=(s,A)=>[...s].map(c=>PL[A.indexOf(c)]).join('');
+  fmtMath=function(h){ return oF.call(this,String(h).replace(/([∫\]])([₋₀-₉]+)([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(m,c,a,b)=>`${c}<span class="ilm"><i>${tr(b,UP)}</i><i>${tr(a,DN)}</i></span>`)); }; }
+
+const X12G=(()=>{
+  const sn=n=>n<0?'₋'+sub(-n):sub(n), sp=n=>n<0?'⁻'+sup(-n):sup(n);
+  const pw=(e,v='x')=>e===0?'':v+(e>1?sup(e):'');
+  const tf=(f,v)=>{ const a=Math.abs(f.n), s=(a===1&&v?'':a)+v; return s+(f.d>1?'/'+f.d:''); };
+  const sumF=L=>{ let s=''; L.forEach(([f,v])=>{ if(!f.n) return; s+=s?(f.n<0?' − ':' + ')+tf(f,v):(f.n<0?'−':'')+tf(f,v); }); return s||'0'; };
+  const antiF=c=>{ const g=c.length-1; return c.map((k,i)=>[Fr(k,g-i+1),pw(g-i+1)]); };
+  const anti=c=>sumF(antiF(c));
+  const evF=(c,x)=>{ const g=c.length-1; return c.reduce((s,k,i)=>fadd(s,Fr(k*x**(g-i+1),g-i+1)),Fr(0)); };
+  const wr=c=>c.filter(Boolean).length>1?`(${poly(c)})`:poly(c);
+  const int=(a,b)=>'∫'+sn(a)+sp(b);
+  // definida de un polinomio con pasos
+  const defi=(c,a,b,q)=>{ const Fb=evF(c,b), Fa=evF(c,a), R=fsub(Fb,Fa); return {q:q||`Calcula: ${int(a,b)} ${wr(c)} dx`, a:fs(R), st:[`Busca una antiderivada: F(x) = ${anti(c)}`, `Teorema fundamental: ${int(a,b)} f(x) dx = F(${num(b)}) − F(${num(a)})`, `F(${num(b)}) = ${fs(Fb)} ; F(${num(a)}) = ${fs(Fa)}`, `${fs(Fb)} − ${fp(Fa)} = ${fs(R)}`]}; };
+  const G={
+  /* 0 · antiderivada y constante C */
+  ant:()=>{ const n=rnd(1,4), k=nz(-5,5); return {q:`Halla la antiderivada general de f(x) = ${terms([[k*(n+1),pw(n)]])}`, a:`${terms([[k,pw(n+1)]])} + C`, st:[`Pregunta clave: ¿qué función, al derivarla, da ${terms([[k*(n+1),pw(n)]])}?`, `Sube el exponente en 1 y divide entre el nuevo exponente: ${num(k*(n+1))}/${n+1} = ${num(k)}`, `Agrega + C: la derivada de cualquier constante es 0`, `Comprueba: (${terms([[k,pw(n+1)]])})′ = ${terms([[k*(n+1),pw(n)]])}`]}; },
+  esA:()=>{ const n=rnd(2,4), k=rnd(1,5), c=nz(-9,9), ok=Math.random()<.5, m=ok?k*n:k*n+pick([-1,1,2]); return {q:`¿F(x) = ${terms([[k,pw(n)],[c,'']])} es una antiderivada de f(x) = ${terms([[m,pw(n-1)]])}? (sí/no)`, a:ok?'Sí':'No', st:[`F es antiderivada de f si F′(x) = f(x)`, `F′(x) = ${terms([[k*n,pw(n-1)]])} (la constante ${num(c)} se deriva a 0)`, ok?'Coincide con f(x): sí':`No coincide con f(x) = ${terms([[m,pw(n-1)]])}: no`]}; },
+  hallaF:()=>{ const a=nz(-4,4), b=nz(-6,6), c=rnd(-6,6), x0=rnd(-2,3), y0=a*x0*x0+b*x0+c, s=a*x0*x0+b*x0; return {q:`Halla la antiderivada F(x) si F′(x) = ${terms([[2*a,'x'],[b,'']])} y F(${num(x0)}) = ${num(y0)}`, a:`F(x) = ${poly([a,b,c])}`, st:[`Integra: F(x) = ${poly([a,b,0])} + C`, `Usa el dato x = ${num(x0)}: ${num(s)} + C = ${num(y0)}`, `C = ${num(y0)} − ${par(s)} = ${num(c)}`, `F(x) = ${poly([a,b,c])}`]}; },
+  /* 1 · potencia y suma */
+  pot:()=>{ const n=rnd(2,5), k=rnd(1,7); const f=Fr(k,n+1); return {q:`Integra: ∫ ${terms([[k,pw(n)]])} dx`, a:`${sumF([[f,pw(n+1)]])} + C`, st:[`Para integrar una potencia: sube el exponente en 1 y divide entre el exponente nuevo`, `Exponente nuevo: ${n} + 1 = ${n+1}`, `${k===1?'':k+'·'}x${sup(n+1)}/${n+1} = ${sumF([[f,pw(n+1)]])}`, `Agrega la constante: ${sumF([[f,pw(n+1)]])} + C`]}; },
+  pol:()=>{ const c=[3*nz(-3,3),2*nz(-4,4),nz(-9,9)]; return {q:`Integra: ∫ (${poly(c)}) dx`, a:`${anti(c)} + C`, st:[`La integral de una suma es la suma de las integrales: ve término a término`, ...c.map((k,i)=>`Integral de ${terms([[k,pw(2-i)]])}: ${sumF([[Fr(k,3-i),pw(3-i)]])}`), `Junta y agrega C: ${anti(c)} + C`]}; },
+  polF:()=>{ const c=[nz(-5,5),nz(-5,5),nz(-7,7)]; return {q:`Integra: ∫ (${poly(c)}) dx`, a:`${anti(c)} + C`, st:[`Integra término a término`, ...c.map((k,i)=>`Integral de ${terms([[k,pw(2-i)]])}: ${sumF([[Fr(k,3-i),pw(3-i)]])}`), `Junta y agrega C: ${anti(c)} + C`]}; },
+  neg:()=>{ const n=rnd(2,4), k=nz(-5,5); return {q:`Integra: ∫ ${num(k*(n-1))}/x${sup(n)} dx`, a:`${num(-k)}/${pw(n-1)} + C`, st:[`Escribe como potencia: ${num(k*(n-1))}·x^(−${n})`, `Exponente nuevo: −${n} + 1 = −${n-1}`, `Divide entre el exponente nuevo, −${n-1}: ${num(k*(n-1))}/(−${n-1}) = ${num(-k)}`, `Vuelve a fracción: ${num(-k)}/${pw(n-1)} + C`]}; },
+  raiz:()=>{ const k=rnd(1,5); return {q:`Integra: ∫ ${3*k}√x dx`, a:`${2*k}x√x + C`, st:[`Escribe la raíz como potencia: √x = x^(1/2)`, `Exponente nuevo: 1/2 + 1 = 3/2`, `Dividir entre 3/2 es multiplicar por 2/3: ${3*k}·(2/3) = ${2*k}`, `Queda ${2*k}x^(3/2) = ${2*k}x√x, más C`]}; },
+  prodP:()=>{ const a=nz(-5,5), b=nz(-5,5), c=[1,a+b,a*b]; return {q:`Integra: ∫ (${lin(a)})(${lin(b)}) dx`, a:`${anti(c)} + C`, st:[`No existe una regla para integrar un producto multiplicando integrales: primero desarrolla`, `(${lin(a)})(${lin(b)}) = ${poly(c)}`, `Integra término a término y agrega C: ${anti(c)} + C`]}; },
+  /* 2 · básicas */
+  exp:()=>{ const a=nz(-7,7), b=nz(-8,8); return {q:`Integra: ∫ (${terms([[a,'eˣ'],[b,'']])}) dx`, a:`${terms([[a,'eˣ'],[b,'x']])} + C`, st:[`eˣ es su propia derivada, así que también es su propia integral`, `Integral de ${terms([[a,'eˣ']])}: ${terms([[a,'eˣ']])}`, `Integral de la constante ${num(b)}: ${terms([[b,'x']])}`, `Resultado: ${terms([[a,'eˣ'],[b,'x']])} + C`]}; },
+  inv:()=>{ const a=nz(-9,9), b=nz(-4,4); return {q:`Integra: ∫ (${num(a)}/x ${pm(2*b)}x) dx`, a:`${terms([[a,'ln|x|'],[b,'x²']])} + C`, st:[`1/x es la excepción de la regla de la potencia: con n = −1 habría que dividir entre 0`, `Integral de 1/x: ln|x|, porque (ln|x|)′ = 1/x`, `Integral de ${terms([[2*b,'x']])}: ${terms([[b,'x²']])}`, `Resultado: ${terms([[a,'ln|x|'],[b,'x²']])} + C`]}; },
+  tri:()=>{ const a=nz(-6,6), b=nz(-6,6); return {q:`Integra: ∫ (${terms([[a,'cos x'],[b,'sen x']])}) dx`, a:`${terms([[a,'sen x'],[-b,'cos x']])} + C`, st:[`(sen x)′ = cos x, así que la integral de cos x es sen x`, `(cos x)′ = −sen x, así que la integral de sen x es −cos x`, `Resultado: ${terms([[a,'sen x'],[-b,'cos x']])} + C`]}; },
+  div:()=>{ const a=nz(-7,7), b=nz(-7,7); return {q:`Integra: ∫ (${poly([1,b,a])})/x dx`, a:`${sumF([[Fr(1,2),'x²'],[Fr(b),'x'],[Fr(a),'ln|x|']])} + C`, st:[`Reparte la división: cada término entre x`, `Queda ${terms([[1,'x'],[b,'']])} ${a<0?'−':'+'} ${Math.abs(a)}/x`, `Integra cada parte: x²/2, luego ${terms([[b,'x']])}, luego ${terms([[a,'ln|x|']])}`, `Resultado: ${sumF([[Fr(1,2),'x²'],[Fr(b),'x'],[Fr(a),'ln|x|']])} + C`]}; },
+  /* 3 · cambio de variable */
+  susL:()=>{ const a=rnd(2,5), b=nz(-7,7), n=rnd(2,4), k=a*(n+1), I=terms([[a,'x'],[b,'']]); const m=pick([1,2]); return {q:`Integra con cambio de variable: ∫ ${m*k}(${I})${sup(n)} dx`, a:`${m===1?'':m}(${I})${sup(n+1)} + C`, st:[`Llama u = ${I}: lo que está dentro de la potencia`, `Deriva: du = ${a} dx, o sea dx = du/${a}`, `Reemplaza: la integral de ${m*k}u${sup(n)}/${a} es la de ${m*(n+1)}u${sup(n)}`, `Integra: ${m===1?'':m}u${sup(n+1)}`, `Vuelve a x: ${m===1?'':m}(${I})${sup(n+1)} + C`]}; },
+  susQ:()=>{ const a=nz(-6,6), n=rnd(2,4), I=terms([[1,'x²'],[a,'']]); return {q:`Integra con cambio de variable: ∫ 2x(${I})${sup(n)} dx`, a:`(${I})${sup(n+1)}/${n+1} + C`, st:[`Busca una función y su derivada juntas: la derivada de ${I} es 2x`, `u = ${I}, du = 2x dx`, `Queda la integral de u${sup(n)}, que es u${sup(n+1)}/${n+1}`, `Vuelve a x: (${I})${sup(n+1)}/${n+1} + C`]}; },
+  susE:()=>{ const k=rnd(2,6), m=nz(-4,4); return {q:`Integra con cambio de variable: ∫ ${num(m*k)}e^(${k}x) dx`, a:`${m===1?'':m===-1?'−':num(m)}e^(${k}x) + C`, st:[`u = ${k}x, du = ${k} dx`, `dx = du/${k}: el número de afuera queda ${num(m*k)}/${k} = ${num(m)}`, `La integral de eᵘ es eᵘ`, `Vuelve a x: ${m===1?'':m===-1?'−':num(m)}e^(${k}x) + C`]}; },
+  susLn:()=>{ const a=rnd(1,9), k=nz(-4,4); return {q:`Integra con cambio de variable: ∫ ${terms([[2*k,'x']])}/(x² + ${a}) dx`, a:`${terms([[k,`ln(x² + ${a})`]])} + C`, st:[`Arriba aparece la derivada de lo de abajo (salvo un número): (x² + ${a})′ = 2x`, `u = x² + ${a}, du = 2x dx`, `Queda la integral de ${num(k)}/u, que es ${terms([[k,'ln|u|']])}`, `x² + ${a} siempre es positivo, no hace falta el valor absoluto: ${terms([[k,`ln(x² + ${a})`]])} + C`]}; },
+  susT:()=>{ const k=rnd(2,6), s=Math.random()<.5; return {q:`Integra con cambio de variable: ∫ ${k}${s?'sen':'cos'}(${k}x) dx`, a:`${s?'−cos':'sen'}(${k}x) + C`, st:[`u = ${k}x, du = ${k} dx`, `El ${k} de afuera ya forma el du`, s?`La integral de sen u es −cos u`:`La integral de cos u es sen u`, `Vuelve a x: ${s?'−cos':'sen'}(${k}x) + C`]}; },
+  /* 4 · por partes */
+  parE:()=>{ const k=nz(-6,6); return {q:`Integra por partes: ∫ ${terms([[k,'x']])}eˣ dx`, a:`${terms([[k,'xeˣ'],[-k,'eˣ']])} + C`, st:[`Fórmula: ∫ u dv = u·v − ∫ v du`, `Elige u = ${terms([[k,'x']])} (se simplifica al derivar) y dv = eˣ dx`, `du = ${num(k)} dx y v = eˣ`, `u·v es ${terms([[k,'xeˣ']])}; falta restar la integral de ${terms([[k,'eˣ']])}`, `Resultado: ${terms([[k,'xeˣ'],[-k,'eˣ']])} + C`]}; },
+  parC:()=>{ const k=nz(-5,5); return {q:`Integra por partes: ∫ ${terms([[k,'x']])}·cos x dx`, a:`${terms([[k,'x·sen x'],[k,'cos x']])} + C`, st:[`Fórmula: ∫ u dv = u·v − ∫ v du`, `u = ${terms([[k,'x']])}, dv = cos x dx`, `du = ${num(k)} dx, v = sen x`, `u·v es ${terms([[k,'x·sen x']])}; la integral de ${terms([[k,'sen x']])} es ${terms([[-k,'cos x']])} y se resta`, `Resultado: ${terms([[k,'x·sen x'],[k,'cos x']])} + C`]}; },
+  parS:()=>{ const k=nz(-5,5); return {q:`Integra por partes: ∫ ${terms([[k,'x']])}·sen x dx`, a:`${terms([[-k,'x·cos x'],[k,'sen x']])} + C`, st:[`Fórmula: ∫ u dv = u·v − ∫ v du`, `u = ${terms([[k,'x']])}, dv = sen x dx`, `du = ${num(k)} dx, v = −cos x`, `u·v es ${terms([[-k,'x·cos x']])}; restar la integral de ${terms([[-k,'cos x']])} suma ${terms([[k,'sen x']])}`, `Resultado: ${terms([[-k,'x·cos x'],[k,'sen x']])} + C`]}; },
+  parL:()=>{ const n=rnd(1,3), k=n+1; return {q:`Integra por partes: ∫ ${k}${pw(n)}·ln x dx`, a:`${pw(k)}·ln x − ${pw(k)}/${k} + C`, st:[`El logaritmo se elige como u, porque al derivarlo se simplifica`, `u = ln x, dv = ${k}${pw(n)} dx`, `du = dx/x, v = ${pw(k)}`, `u·v es ${pw(k)}·ln x; queda restar la integral de ${pw(k)}/x, que es la de ${pw(n)}`, `Resultado: ${pw(k)}·ln x − ${pw(k)}/${k} + C`]}; },
+  /* 5 · suma de Riemann */
+  rie:()=>{ const n=rnd(3,5), der=Math.random()<.5, k=rnd(0,4), f=x=>x*x+k; const xs=[...Array(n)].map((_,i)=>der?i+1:i), T=xs.reduce((s,x)=>s+f(x),0); return {q:`Aproxima el área bajo f(x) = ${terms([[1,'x²'],[k,'']])} entre 0 y ${n} con ${n} rectángulos de base 1, usando el extremo ${der?'derecho':'izquierdo'} de cada uno`, a:String(T), st:[`Las alturas se toman en x = ${xs.join(', ')}`, `Alturas: ${xs.map(f).join(', ')}`, `Cada área es base por altura, con base 1`, `Suma: ${xs.map(f).join(' + ')} = ${T}`]}; },
+  rie2:()=>{ const m=rnd(1,4), b=rnd(0,5), n=4, w=2; const f=x=>m*x+b, xs=[2,4,6,8], T=xs.reduce((s,x)=>s+f(x)*w,0); return {q:`Aproxima el área bajo f(x) = ${terms([[m,'x'],[b,'']])} entre 0 y 8 con ${n} rectángulos iguales, usando el extremo derecho de cada uno`, a:String(T), st:[`Base de cada rectángulo: 8/4 = 2`, `Extremos derechos: x = 2, 4, 6, 8`, `Alturas: ${xs.map(f).join(', ')}`, `Área: 2·(${xs.map(f).join(' + ')}) = ${T}`]}; },
+  /* 6 · integral definida */
+  def1:()=>{ const c=[2*nz(-4,4),nz(-6,6)], a=rnd(0,2); return defi(c,a,a+rnd(1,3)); },
+  def2:()=>{ const c=[3*nz(-2,2),2*rnd(-3,3),nz(-5,5)], a=rnd(-2,1); return defi(c,a,a+rnd(1,3)); },
+  defF:()=>{ const c=[nz(-3,3),nz(-3,3),rnd(-4,4)], a=rnd(-1,1); return defi(c,a,a+rnd(1,2)); },
+  prop:()=>{ const a=rnd(0,2), b=a+rnd(1,3), c=b+rnd(1,4), A=nz(-8,9), B=nz(-8,9), k=rnd(2,4); return Math.random()<.5?{q:`Si ${int(a,b)} f(x) dx = ${num(A)} y ${int(b,c)} f(x) dx = ${num(B)}, ¿cuánto vale ${int(a,c)} f(x) dx?`, a:num(A+B), st:[`Los tramos seguidos se suman: de ${a} a ${b} y de ${b} a ${c} forman de ${a} a ${c}`, `${num(A)} + ${par(B)} = ${num(A+B)}`]}:{q:`Si ${int(a,b)} f(x) dx = ${num(A)}, ¿cuánto vale ${int(a,b)} ${k}f(x) dx?`, a:num(k*A), st:[`Un número que multiplica sale de la integral`, `${k}·${par(A)} = ${num(k*A)}`]}; },
+  defS:()=>{ const n=rnd(1,3), a=rnd(1,2), R=Fr((1+a)**(n+1)-a**(n+1),n+1); return {q:`Calcula: ${int(0,1)} 2x(x² + ${a})${n>1?sup(n):''} dx`, a:fs(R), st:[`u = x² + ${a}, du = 2x dx`, `Cambia también los límites: x = 0 → u = ${a}; x = 1 → u = ${a+1}`, `Queda la integral de ${pw(n,'u')} entre ${a} y ${a+1}, con antiderivada ${pw(n+1,'u')}/${n+1}`, `(${(a+1)**(n+1)} − ${a**(n+1)})/${n+1} = ${fs(R)}`]}; },
+  /* 7 · área */
+  are:()=>{ const k=rnd(0,4), b=rnd(1,4), m=pick([1,3]), R=evF([m,0,k],b); return {q:`Halla el área bajo la curva f(x) = ${terms([[m,'x²'],[k,'']])}, sobre el eje x, entre x = 0 y x = ${b}`, a:fs(R), st:[`f(x) no es negativa en ese tramo: el área es la integral definida`, `Área = ${int(0,b)} ${wr([m,0,k])} dx`, `Antiderivada: ${anti([m,0,k])}`, `F(${b}) − F(0) = ${fs(R)}`]}; },
+  areN:()=>{ const p=rnd(1,5), R=Fr(p**3*4,3); return {q:`Halla el área de la región encerrada entre f(x) = x² − ${p*p} y el eje x`, a:fs(R), st:[`Cortes con el eje x: x² = ${p*p} → x = −${p} y x = ${p}`, `En ese tramo la curva está debajo del eje: la integral sale negativa`, `La integral de −${p} a ${p} vale ${fs(Fr(-(p**3)*4,3))}`, `El área siempre es positiva: ${fs(R)}`]}; },
+  areE:()=>{ const k=rnd(1,6), R=Fr(k**3,6); return {q:`Halla el área de la región encerrada entre y = ${terms([[k,'x']])} y la parábola y = x²`, a:fs(R), st:[`Puntos de corte: x² = ${terms([[k,'x']])} → x = 0 y x = ${k}`, `Entre 0 y ${k} la recta va por arriba`, `Área = ${int(0,k)} (${terms([[k,'x'],[-1,'x²']])}) dx`, `Antiderivada: ${sumF([[Fr(k,2),'x²'],[Fr(-1,3),'x³']])}`, `En ${k}: ${fs(Fr(k**3,2))} − ${fs(Fr(k**3,3))} = ${fs(R)}`]}; },
+  vel:()=>{ const a=rnd(1,4), b=rnd(0,8), T=rnd(2,6), R=a*T*T+b*T; return {q:`Un ciclista va a v(t) = ${terms([[2*a,'t'],[b,'']])} m/s. ¿Cuántos metros recorre entre t = 0 y t = ${T} s?`, a:String(R), st:[`La distancia es la integral de la velocidad (el área bajo su gráfica)`, `Antiderivada de la velocidad: ${terms([[a,'t²'],[b,'t']])}`, `En t = ${T}: ${a*T*T} + ${b*T} = ${R}`, `En t = 0 vale 0, así que recorre ${R} m`]}; },
+  /* retos tipo examen */
+  h1:()=>{ const p=-rnd(1,3), q=rnd(1,4), s=p+q, c=-p*q, R=Fr((q-p)**3,6); return {q:`Calcula el área encerrada entre la recta y = ${terms([[s,'x'],[c,'']])} y la parábola y = x²`, a:fs(R), st:[`Iguala: x² = ${terms([[s,'x'],[c,'']])} → ${poly([1,-s,-c])} = 0`, `Factoriza: (${lin(-p)})(${lin(-q)}) = 0 → cortes en x = ${num(p)} y x = ${q}`, `En ese tramo la recta va por arriba: integra ${terms([[-1,'x²'],[s,'x'],[c,'']])}`, `Antiderivada: F(x) = ${sumF([[Fr(-1,3),'x³'],[Fr(s,2),'x²'],[Fr(c),'x']])}`, `F(${q}) = ${fs(evF([-1,s,c],q))} ; F(${num(p)}) = ${fs(evF([-1,s,c],p))}`, `Área: ${fs(evF([-1,s,c],q))} − ${fp(evF([-1,s,c],p))} = ${fs(R)}`]}; },
+  h2:()=>{ const a=nz(-3,3), v0=rnd(-6,8), x0=rnd(-5,9), T=rnd(2,4), sT=a*T**3+v0*T+x0; return {q:`Una partícula tiene aceleración a(t) = ${terms([[6*a,'t']])}, velocidad inicial v(0) = ${num(v0)} y posición inicial s(0) = ${num(x0)}. Halla su posición en t = ${T}`, a:num(sT), st:[`Integra la aceleración: v(t) = ${terms([[3*a,'t²']])} + C, y con v(0) = ${num(v0)} sale C = ${num(v0)}`, `Integra la velocidad: s(t) = ${terms([[a,'t³'],[v0,'t']])} + C, y con s(0) = ${num(x0)} sale C = ${num(x0)}`, `s(t) = ${terms([[a,'t³'],[v0,'t'],[x0,'']])}`, `s(${T}) = ${num(a*T**3)} ${pm(v0*T)} ${pm(x0)} = ${num(sT)}`]}; },
+  h3:()=>{ const k=rnd(2,5), m=nz(-3,3); return {q:`Integra: ∫ ${terms([[m*k*k,'x']])}e^(${k}x) dx`, a:`${terms([[m*k,`xe^(${k}x)`],[-m,`e^(${k}x)`]])} + C`, st:[`Hay un producto de x por una exponencial: conviene ir por partes`, `u = ${terms([[m*k*k,'x']])}, dv = e^(${k}x) dx`, `du = ${num(m*k*k)} dx, v = e^(${k}x)/${k}`, `u·v es ${terms([[m*k,`xe^(${k}x)`]])}; falta restar la integral de ${terms([[m*k,`e^(${k}x)`]])}, que es ${terms([[m,`e^(${k}x)`]])}`, `Resultado: ${terms([[m*k,`xe^(${k}x)`],[-m,`e^(${k}x)`]])} + C`]}; }
+  }; G._x={anti,evF}; return G; })();
+
+GEN.X12=()=>pick([X12G.pol,X12G.def2,X12G.pot,X12G.susQ,X12G.are,X12G.tri])();
+XGEN.X12=[[0,1,'ant'],[0,1,'esA'],[0,2,'hallaF'],[1,1,'pot'],[1,1,'pol'],[1,2,'polF'],[1,2,'neg'],[1,2,'raiz'],[1,2,'prodP'],[2,1,'exp'],[2,2,'inv'],[2,2,'tri'],[2,3,'div'],[3,2,'susL'],[3,2,'susQ'],[3,2,'susE'],[3,2,'susT'],[3,3,'susLn'],[4,2,'parE'],[4,3,'parC'],[4,3,'parS'],[4,3,'parL'],[5,1,'rie'],[5,2,'rie2'],[6,1,'def1'],[6,2,'def2'],[6,3,'defF'],[6,2,'prop'],[6,3,'defS'],[7,2,'are'],[7,3,'areN'],[7,3,'areE'],[7,2,'vel']].map(([s,l,k])=>({s,l,f:X12G[k]}));
+HARD.X12=[X12G.h1,X12G.h2,X12G.h3]; HARD.X12.forEach(f=>XGEN.X12.push({l:3,h:1,f}));
+MITOS.X12=[['Iris dice que la integral de x² es x³/3, sin nada más.',false,'Falta + C: x³/3 + 5 también tiene derivada x².'],['Joel dice que la integral de un producto es el producto de las integrales.',false,'Con x·x: la integral de x² es x³/3 + C, pero (x²/2)·(x²/2) = x⁴/4.'],['Lara dice que puede comprobar una integral derivando el resultado.',true,'Integrar y derivar son operaciones inversas.'],['Beto dice que una integral definida puede salir negativa.',true,'Si la curva está debajo del eje x, la integral es negativa. El área se toma positiva.'],['Nora dice que la integral de 1/x es x⁰/0.',false,'La regla de la potencia no sirve con n = −1: la integral es ln|x| + C.']];
+XGEN.X12.push({l:2,mito:1,f:()=>{ const [c,v,e]=pick(MITOS.X12); return {q:`${c} ¿Tiene razón? (sí/no)`, a:v?'Sí':'No', st:['Comprueba la afirmación con la regla o con un ejemplo', e, v?'Sí tiene razón':'No tiene razón']}; }});
+SUBT.X12=['Antiderivada y constante C','Regla de la potencia y suma','Integrales de eˣ, 1/x, sen x y cos x','Cambio de variable (sustitución)','Integración por partes','Suma de Riemann (idea de área)','Integral definida y teorema fundamental','Área y aplicaciones'];
+SUBQ.X12=[/antiderivada/, /^Integra: ∫ (?!.*(?:ˣ|e\^|sen|cos|\/x[ )]))/, /^Integra: ∫ (?!.*e\^)/, /cambio de variable/, /por partes/, /rectángulos/, /^Calcula: ∫|^Si ∫/, /área|recorre|región/];
+RULES.X12=[[/antiderivada/,'F es antiderivada de f si F′ = f. Se agrega + C porque la derivada de una constante es 0. Con un dato F(a) = b se halla C.'],[/por partes|x\)?e\^/,'Por partes: ∫ u dv = u·v − ∫ v du. Elige como u lo que se simplifica al derivar (ln x, luego x).'],[/cambio de variable/,'Cambio de variable: busca u (lo de adentro) cuya derivada aparezca afuera, reemplaza u y du, integra y vuelve a x.'],[/rectángulos/,'Área ≈ suma de base × altura. La base es (b − a)/n y la altura es f en el extremo indicado.'],[/aceleración/,'Integra la aceleración para hallar la velocidad y la velocidad para hallar la posición. Cada dato inicial da una C.'],[/encerrada/,'Halla los cortes, mira qué curva va arriba e integra (arriba − abajo) entre los cortes.'],[/^Si ∫/,'La integral se reparte por tramos seguidos, y un número que multiplica sale afuera.'],[/^Calcula: ∫|área|recorre/,'Teorema fundamental: la integral de a hasta b es F(b) − F(a), con F una antiderivada.'],[/ˣ|sen|cos|\/x[ )]/,'∫ eˣ dx = eˣ + C; ∫ dx/x = ln|x| + C; ∫ cos x dx = sen x + C; ∫ sen x dx = −cos x + C.'],[/./,'Regla de la potencia: sube el exponente en 1 y divide entre el exponente nuevo (n ≠ −1). Agrega + C.']];
+THEORY.X12=[['∫ xⁿ dx (n ≠ −1) es…',['xⁿ⁺¹/(n + 1) + C','nxⁿ⁻¹ + C','xⁿ⁺¹ + C'],0,'Sube el exponente y divide entre el nuevo.'],
+ ['¿Por qué se escribe + C?',['Porque la derivada de una constante es 0','Porque la integral siempre da positivo','Es solo una costumbre'],0,'Hay infinitas antiderivadas que solo difieren en una constante.'],
+ ['∫ 1/x dx es…',['ln|x| + C','−1/x² + C','x⁰/0 + C'],0,'Es la excepción a la regla de la potencia.'],
+ ['∫ eˣ dx es…',['eˣ + C','xeˣ⁻¹ + C','eˣ⁺¹ + C'],0,'eˣ es su propia derivada.'],
+ ['∫ sen x dx es…',['−cos x + C','cos x + C','sen x + C'],0,'Porque (−cos x)′ = sen x.'],
+ ['∫ cos x dx es…',['sen x + C','−sen x + C','−cos x + C'],0,'Porque (sen x)′ = cos x.'],
+ ['La integral definida de a hasta b de f es…',['F(b) − F(a)','F(a) − F(b)','f(b) − f(a)'],0,'Teorema fundamental, con F′ = f.'],
+ ['En una integral definida hace falta escribir + C',['Verdadero','Falso'],1,'La C se cancela en F(b) − F(a).',true],
+ ['La fórmula de integración por partes es…',['∫ u dv = u·v − ∫ v du','∫ u dv = u·v + ∫ v du','∫ u dv = u′·v′'],0,'Sale de la regla del producto.'],
+ ['En ∫ 2x(x² + 1)⁵ dx conviene llamar u a…',['x² + 1','2x','(x² + 1)⁵'],0,'Su derivada, 2x, está afuera.'],
+ ['En ∫ x·ln x dx por partes, u es…',['ln x','x','x·ln x'],0,'El logaritmo se simplifica al derivarlo.'],
+ ['Si f está debajo del eje x, su integral definida es…',['Negativa','Positiva','Siempre 0'],0,'Para el área se toma el valor positivo.'],
+ ['Con más rectángulos, la suma de Riemann…',['Se acerca más al área exacta','Se aleja del área','No cambia'],0,'En el límite se obtiene la integral.'],
+ ['La integral de la velocidad es…',['El cambio de posición','La aceleración','El tiempo'],0,'La derivada de la posición es la velocidad.'],
+ ['La integral de a hasta a de f vale…',['0','f(a)','1'],0,'Un tramo sin ancho no tiene área.'],
+ ['La integral de f·g es la integral de f por la de g',['Verdadero','Falso'],1,'No hay regla así: se desarrolla, se sustituye o se va por partes.',true]];
+LESSONS.X12={idea:'Integrar es derivar al revés: buscas la función cuya derivada te dieron. Y con dos límites, la integral mide el área acumulada bajo una curva.',
+ f:['∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C, con n ≠ −1','∫ eˣ dx = eˣ + C ;  ∫ dx/x = ln|x| + C','∫ cos x dx = sen x + C ;  ∫ sen x dx = −cos x + C','Integral de a hasta b: F(b) − F(a), con F′ = f'],
+ ex:{q:'∫ (6x² − 4x + 5) dx', s:[['Integra término a término',''],['6x²: sube el exponente a 3 y divide entre 3','6x³/3 = 2x³'],['−4x: exponente 2, divide entre 2','−4x²/2 = −2x²'],['La constante 5 gana una x','5x'],['Junta y agrega la constante C','2x³ − 2x² + 5x + C'],['Comprueba derivando','(2x³ − 2x² + 5x + C)′ = 6x² − 4x + 5']], r:'2x³ − 2x² + 5x + C'},
+ err:'Olvidar + C, o derivar en vez de integrar: ∫ x² dx es x³/3 + C, no 2x.'};
+SUMMARY.X12={q:'La integral hace dos cosas: recupera una función a partir de su derivada (indefinida, con + C) y suma cantidades muy pequeñas para medir un área o un total (definida, un número).',
+ f:[['∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C','Regla de la potencia al revés. Vale para todo n distinto de −1.'],['∫ dx/x = ln|x| + C','El caso n = −1. El valor absoluto permite usar x negativos.'],['∫ eˣ dx = eˣ + C','La exponencial es su propia derivada y su propia integral.'],['∫ cos x dx = sen x + C ;  ∫ sen x dx = −cos x + C','Cuida el signo menos de la integral del seno.'],['∫ f(g(x))·g′(x) dx = ∫ f(u) du','Cambio de variable: es la regla de la cadena al revés.'],['∫ u dv = u·v − ∫ v du','Por partes: es la regla del producto al revés.'],['Integral de a hasta b = F(b) − F(a)','Teorema fundamental del cálculo: une la antiderivada con el área.']],
+ ej:['∫₀² 3x² dx','F(x) = x³ ;  F(2) − F(0) = 8 − 0 = 8'], uso:'Áreas, distancias, probabilidades con variables continuas y totales acumulados. Es contenido probable de Matemática II; se confirmará con el sílabo.'};
+EXPLAIN.X12={intro:['Ya sabes derivar: de x³ pasas a 3x². Integrar es la pregunta contraria: ¿qué función tiene derivada 3x²? Una respuesta es x³, pero también x³ + 1 o x³ − 7. Por eso se escribe x³ + C.','La segunda idea es el área. Si cortas la región bajo una curva en rectángulos muy delgados y los sumas, te acercas al área exacta. El teorema fundamental dice que esa suma se calcula con una antiderivada: F(b) − F(a).'],
+ conc:[['Antiderivada','F es antiderivada de f si F′(x) = f(x).'],['Integral indefinida','Es una familia de funciones: siempre lleva + C.'],['Integral definida','Es un número: F(b) − F(a). No lleva C.'],['Cambio de variable','Sirve cuando ves una función y, afuera, su derivada.'],['Por partes','Sirve para productos como x·eˣ o x·ln x.']],
+ ex:[{q:'∫ 8x³ dx', s:[['Sube el exponente en 1','3 + 1 = 4'],['Divide entre el exponente nuevo','8x⁴/4 = 2x⁴'],['Agrega la constante','2x⁴ + C']], r:'2x⁴ + C'},
+  {q:'Área encerrada entre y = x + 2 y la parábola y = x²', s:[['Iguala para hallar los cortes','x² = x + 2 → x = −1 y x = 2'],['Mira cuál va arriba: en x = 0 la recta vale 2 y la parábola 0','Recta arriba'],['Integra arriba menos abajo','F(x) = x²/2 + 2x − x³/3'],['Evalúa en los cortes','F(2) = 10/3 ;  F(−1) = −7/6'],['Resta','10/3 + 7/6 = 9/2']], r:'9/2'}],
+ err:['Integrar un producto multiplicando las integrales.','Usar la regla de la potencia con 1/x: su integral es ln|x| + C.','En un área, no revisar qué curva va arriba o si parte de la región está debajo del eje.']};
+DEEP.X12={pq:[['¿Por qué se divide entre n + 1?','Porque al derivar xⁿ⁺¹ baja un n + 1 multiplicando. Dividir entre n + 1 lo cancela y queda justo xⁿ.'],['¿Por qué la antiderivada sirve para hallar áreas?','Si A(x) es el área acumulada hasta x, al avanzar un poquito h se agrega una tira de altura f(x) y base h. Entonces A crece a razón de f(x): A′(x) = f(x). Es decir, el área es una antiderivada de f.'],['¿Por qué en la definida no aparece la C?','Porque se resta: (F(b) + C) − (F(a) + C) = F(b) − F(a).'],['¿De dónde sale la integración por partes?','De la regla del producto: (u·v)′ = u′v + uv′. Si integras los dos lados y despejas, queda ∫ u dv = u·v − ∫ v du.']],
+ rec:['¿Piden una función (indefinida, + C) o un número (definida)?','Intenta primero la regla directa: desarrolla productos y reparte divisiones.','Si ves una función y su derivada, usa cambio de variable.','Si es x por eˣ, sen x, cos x o ln x, ve por partes.','Si es definida, evalúa F(b) − F(a).','Comprueba derivando tu resultado.'],
+ w:[['Integrar revierte la derivada: si derivar baja el exponente, integrar lo sube.','Se divide para cancelar el número que bajaría al derivar.','Cualquier constante desaparece al derivar, por eso no se sabe cuál era.'],['Los cortes marcan dónde empieza y dónde termina la región.','Basta probar un punto entre los cortes: el orden no cambia en ese tramo.','Cada tira delgada tiene altura (arriba − abajo).','El teorema fundamental pide el valor en el límite superior y en el inferior.','Restar un negativo suma; se usa denominador 6: 20/6 + 7/6 = 27/6.']]};
+DEEPL.X12=['La integral de una suma es la suma de las integrales.','Es la regla de la potencia al revés.','El signo y el número que multiplican se quedan.','La derivada de 5x es 5, así que la integral de 5 es 5x.','Hay infinitas soluciones que solo cambian en una constante.','Derivar el resultado debe devolver la función del inicio: es la mejor comprobación.'];
+CHECKQ.X12=[{k:1,at:4,q:'¿Por qué se agrega + C al final?',o:['Porque la derivada de una constante es 0','Para que dé positivo','Porque hay tres términos'],c:0,e:'Cualquier constante desaparece al derivar, así que no se puede saber cuál era.'},{q:'¿Qué pasa con ∫ x⁻¹ dx si usas la regla de la potencia?',o:['Da x⁰ = 1','Hay que dividir entre 0: la regla no sirve','Da −x⁻²'],c:1,e:'Con n = −1 el exponente nuevo es 0. Por eso esa integral es ln|x| + C.'}];
+GEX.X12={2:{eq:'y = x + 2  y la parábola y = x²',c:['x+2'],c2:['x^2'],st:[{t:'Dibuja la recta y = x + 2.',curve:1},{t:'Dibuja la parábola y = x².',curve:2},{t:'Se cortan en (−1, 1) y (2, 4): ahí empieza y termina la región.',p:[[-1,1,'(−1, 1)'],[2,4,'(2, 4)',0,1]]},{t:'Entre los cortes la recta va arriba. El área encerrada es 9/2.',vl:-1},{t:'La región llega hasta x = 2.',vl:2}]}};
+FUENTES.X12=[['cv',5,'Cap. 5 Integración']];
+{ const oFu=fuentesList; fuentesList=function(id){ const L=oFu.apply(this,arguments); if(id==='X12') L.splice(1,0,['OpenStax · Cálculo volumen 2','Cap. 3 Técnicas de integración (por partes)','https://openstax.org/books/c%C3%A1lculo-volumen-2/pages/3-introduccion']); return L; }; }
+if(typeof GRAPH_T!=='undefined') GRAPH_T.push('X12');
+DUDAS.X12=[['¿Cómo sé si voy por sustitución o por partes?','Busca primero una función con su derivada al lado, como 2x junto a x² + 1: eso es cambio de variable. Si es un producto de cosas distintas, como x por eˣ o x por ln x, ve por partes.',/variable|partes|e\^/],
+ ['¿Cuándo pongo + C y cuándo no?','Si la integral no tiene límites, la respuesta es una familia de funciones y lleva + C. Si tiene límites, la respuesta es un número y no la lleva.',/^Integra|antiderivada/],
+ ['¿Cómo compruebo mi resultado?','Deriva tu respuesta. Si sale exactamente lo que estaba dentro de la integral, está bien. Es la comprobación más rápida que hay.',/^Integra/],
+ ['¿Qué significa el dx?','Indica la variable con la que integras y representa la base muy pequeña de cada rectángulo. En un cambio de variable también hay que cambiarlo por du.',/variable|rectángulos/],
+ ['¿Por qué mi área salió negativa?','Porque la región está debajo del eje x, o restaste las curvas al revés. El área se toma positiva: arriba menos abajo.',/área|encerrada/],
+ ['¿Tengo que cambiar los límites al sustituir?','Tienes dos caminos: cambiar los límites a valores de u y no volver a x, o volver a x y usar los límites originales. No mezcles los dos.',/^Calcula: ∫/]];
+WHYP.unshift([/^Escribe como potencia: .*x\^\(−/,'1/xⁿ es lo mismo que x⁻ⁿ: escrito así se puede usar la regla de la potencia.'],[/^Comprueba: \(.*\)′ = /,'Derivar deshace la integral: si vuelve la función del inicio, el resultado es correcto.'],[/^Divide entre el exponente nuevo/,'Integrar una potencia siempre termina dividiendo entre el exponente nuevo, con su signo.'],[/^Reemplaza: la integral/,'Al escribir todo con u desaparece la x y queda una integral directa.'],[/^u·v es/,'Es la primera parte de la fórmula: u·v. Luego se resta la integral de v du.'],[/^Para integrar una potencia|^Sube el exponente en 1/,'Derivar baja el exponente y multiplica. Integrar hace lo contrario: lo sube y divide.'],[/^Agrega (\+ C|la constante)|^Junta y agrega C/,'La derivada de una constante es 0: al integrar no se puede saber cuál era, y por eso se escribe C.'],[/^Teorema fundamental:/,'F mide lo acumulado: lo acumulado hasta b menos lo acumulado hasta a es lo que hay entre los dos.'],[/^Vuelve a x/,'u fue solo un nombre temporal: la respuesta debe quedar en la variable original.'],[/^Fórmula: ∫ u dv/,'Es la regla del producto al revés.'],[/^Cambia también los límites/,'Los límites eran valores de x; al trabajar con u deben ser valores de u.'],[/^El área siempre es positiva/,'La integral resta lo que está debajo del eje. El área es un tamaño: se toma positiva.']);
+GUIA.X12=[
+ {t:'Qué es una antiderivada',x:['Integrar es derivar al revés. Pregúntate: ¿qué función tiene esta derivada?','La derivada de x² es 2x. También la de x² + 5. Por eso la respuesta general es x² + C.'],ej:['f(x) = 2x','x² + C'],g:X12G.ant},
+ {t:'Regla de la potencia',x:['Sube el exponente en 1 y divide entre el exponente nuevo. Al final agrega + C.','Comprueba siempre derivando tu resultado.'],ej:['∫ 6x² dx','6x³/3 + C = 2x³ + C'],g:X12G.pot},
+ {t:'Sumas y constantes',x:['Integra término a término. Un número solo gana una x: ∫ 5 dx = 5x + C.'],ej:['∫ (4x − 3) dx','2x² − 3x + C'],g:X12G.pol},
+ {t:'Integrales básicas',x:['Aprende estas tres: ∫ eˣ dx = eˣ + C, ∫ dx/x = ln|x| + C y ∫ cos x dx = sen x + C.','La del seno lleva signo menos: ∫ sen x dx = −cos x + C.'],ej:['∫ (2eˣ + 3) dx','2eˣ + 3x + C'],g:()=>pick([X12G.exp,X12G.inv,X12G.tri])()},
+ {t:'Cambio de variable',x:['Si ves una función y afuera su derivada, llama u a la de adentro.','En ∫ 2x(x² + 1)³ dx: u = x² + 1 y du = 2x dx. Queda ∫ u³ du.'],ej:['∫ 2x(x² + 1)³ dx','(x² + 1)⁴/4 + C'],g:X12G.susQ},
+ {t:'Integración por partes',x:['Para productos como x·eˣ: ∫ u dv = u·v − ∫ v du.','Elige como u lo que se simplifica al derivar.'],ej:['∫ x·eˣ dx','xeˣ − eˣ + C'],g:()=>pick([X12G.parE,X12G.parC])()},
+ {t:'Integral definida',x:['Con límites, la respuesta es un número: F(b) − F(a).','El límite de arriba se evalúa primero. No se escribe C porque se cancela.'],ej:['∫₁³ 2x dx','F(x) = x² ;  9 − 1 = 8'],g:X12G.def1},
+ {t:'Área bajo una curva',x:['Si la función no es negativa en el tramo, el área es la integral definida.','Si la región está entre dos curvas, integra arriba menos abajo entre los cortes.'],ej:['y = x² entre 0 y 3','F(x) = x³/3 ;  área = 9'],g:X12G.are}];
+
+/* --- Laboratorio IA: probabilidad como área --- */
+LW.riem=function(h){ h.innerHTML=sl('wn','Rectángulos',1,60,1,4)+sl('wa','Desde a',0,1.9,0.1,0)+sl('wb','Hasta b',0.1,2,0.1,2)+`<div id="wO"></div>`;
+  const up=()=>{ const n=+h.querySelector('#wn').value; let a=+h.querySelector('#wa').value, b=+h.querySelector('#wb').value; if(b<=a){ b=+Math.min(2,a+0.1).toFixed(1); h.querySelector('#wb').value=b; } h.querySelector('#wnV').textContent=n; h.querySelector('#waV').textContent=nf(a,1); h.querySelector('#wbV').textContent=nf(b,1);
+    const f=x=>x/2, w=(b-a)/n, F=plotFrame({x0:-0.2,x1:2.2,y0:-0.1,y1:1.1,sx:0.5,sy:0.5,w:320,h:220,lx:false,ly:false}); let R='', s=0; for(let i=0;i<n;i++){ const x=a+i*w, y=f(x+w); s+=y*w; R+=`<rect x="${F.X(x)}" y="${F.Y(y)}" width="${Math.max(.5,F.X(x+w)-F.X(x)-(n<30?1:0))}" height="${F.Y(0)-F.Y(y)}" fill="var(--c,var(--acc))" opacity=".35"/>`; }
+    const ex=(b*b-a*a)/4;
+    h.querySelector('#wO').innerHTML=`<svg viewBox="0 0 ${F.w} ${F.h}" class="lb-svg">${F.grid}${R}${F.curve(x=>x>=0&&x<=2?f(x):NaN)}</svg><div class="lb-kv"><span>Suma de ${n} rectángulo${n===1?'':'s'}</span><b>${nf(s,4)}</b><span>Integral exacta</span><b>${nf(ex,4)}</b><span>P(${nf(a,1)} ≤ X ≤ ${nf(b,1)})</span><b>${nf(ex*100,1)} %</b></div><p class="muted">Sube el número de rectángulos: la suma se acerca al valor exacto.</p>`; };
+  h.oninput=up; up(); };
+LAB.X12={t:'Probabilidad como área', w:'riem', u:'Estadística y Machine Learning: probabilidades con variables continuas.', i:'Con una variable continua X, la probabilidad es un <b>área</b> bajo su función de densidad f(x). Aquí f(x) = x/2 entre 0 y 2: los valores cercanos a 2 son los más probables.',
+ p:[{q:'Comprueba que es una densidad: calcula ∫₀² x/2 dx (debe dar el total de probabilidad)',a:'1',st:['Antiderivada: F(x) = x²/4','F(2) − F(0) = 4/4 − 0','= 1']},{q:'Calcula P(1 ≤ X ≤ 2), es decir ∫₁² x/2 dx',a:'3/4',st:['F(x) = x²/4','F(2) = 1 ; F(1) = 1/4','1 − 1/4 = 3/4']},{q:'El valor promedio (esperado) de X es ∫₀² x·(x/2) dx. ¿Cuánto vale?',a:'4/3',st:['x·(x/2) = x²/2','Antiderivada: x³/6','En 2: 8/6 = 4/3']}],
+ py:'def f(x):\n    return x / 2\n\na, b = 0, 2\nfor n in [4, 100, 10000]:\n    w = (b - a) / n\n    suma = sum(f(a + (i + 1) * w) * w for i in range(n))\n    print(n, round(suma, 4))   # se acerca a 1'};
+
+/* --- Corrector: respuestas con + C. Se comparan salvo una constante (dos antiderivadas correctas pueden diferir en un número) --- */
+const X12X=[0.37,0.9,1.21,1.73,2.13,2.63,3.3,4.7,7.9];
+const isC=a=>/\+ C\s*$/.test(String(a||''));
+function cBody(s){ s=String(s||'').trim(); const had=/[+\-−±]\s*[CcKk]\s*$/.test(s); s=s.replace(/\s*[+\-−±]\s*[CcKk]\s*$/,''); const k=s.lastIndexOf('='); if(k>=0) s=s.slice(k+1); return {s:s.trim(), had}; }
+function cFn(s){ s=s.replace(/ˣ/g,'^(x)').replace(/ᵘ/g,'').replace(/\bsin\b/g,'sen').replace(/(\d),(\d)/g,'$1.$2').replace(/\*/g,'·').replace(/ln\s*\|([^|]+)\|/g,'ln($1)').replace(/\^(-?\d*x)(?![\w(])/g,'^($1)').replace(/\be\s*\^\s*([−-]\s*\d*x)/g,'e^($1)'); for(let k=0;k<3&&/\|/.test(s);k++) s=s.replace(/\|([^|]+)\|/g,'(√(($1)^2))'); return mParse(s); }
+/* 'ok' = igual salvo constante · 'sg' = signo cambiado · 'k' = múltiplo · 'no' */
+function cCompare(u,a){ const F=cFn(cBody(u).s), E=cFn(cBody(a).s); if(!F||!E) return null; const P=[]; X12X.forEach(x=>{ let p,q; try{ p=F(x); q=E(x); }catch(e){ return; } if(Number.isFinite(p)&&Number.isFinite(q)) P.push([p,q]); }); if(P.length<4) return 'no';
+  const same=g=>{ const d=P.map(g), m=Math.max(1,...P.map(([p,q])=>Math.max(Math.abs(p),Math.abs(q)))); return d.every(v=>Math.abs(v-d[0])<=1e-7*m); };
+  if(same(([p,q])=>p-q)) return 'ok'; if(same(([p,q])=>p+q)) return 'sg'; const [a0,a1]=[P[0],P[P.length-1]], dq=a1[1]-a0[1], r=dq?(a1[0]-a0[0])/dq:0; return r&&same(([p,q])=>p-r*q)?'k':'no'; }
+{ const oC=checkAnswer; checkAnswer=function(u,a,q){ if(!isC(a)) return oC.apply(this,arguments); if(!String(u||'').trim()) return null; return cBody(u).had&&cCompare(u,a)==='ok'; }; }
+{ const oD=diagnose; diagnose=function(u,a,q){ if(!isC(a)) return oD.apply(this,arguments); const r=cCompare(u,a);
+    if(r==='ok') return 'Vas bien, solo falta la constante: escribe <b>+ C</b> al final.'; if(r==='sg') return 'Tienes el <b>signo cambiado</b>. Deriva tu respuesta y compárala con lo que hay dentro de la integral.'; if(r==='k') return 'La forma es correcta, pero está multiplicada por un número: revisa el <b>coeficiente</b> (¿dividiste entre el exponente nuevo?).'; if(r===null) return 'No pude leer tu respuesta. Escríbela como 2x³ + ln|x| + C.'; return 'Deriva tu respuesta: debe salir lo que hay dentro de la integral.'; }; }
+/* La primera vez que solo falta + C, avisa sin contarlo como error */
+{ const oR=runCheck; runCheck=function(){ const it=runItem(); if(it&&!it.ok&&!it.bad&&isC(it.a)&&!it.cW){ const inp=document.getElementById('nbIn'), v=inp?inp.value:it.u; if(v&&!cBody(v).had&&cCompare(v,it.a)==='ok'){ it.cW=1; it.u=v; const fb=document.getElementById('nbFb'); if(fb){ fb.className='fb'; fb.innerHTML='Casi: agrega <b>+ C</b> al final y vuelve a comprobar. Esta vez no cuenta como error.'; } return; } } return oR.apply(this,arguments); }; }
+/* Pasos: se revisan sin la C */
+{ const oK=SV.check, oX=SV.ctxOf, strip=s=>String(s).replace(/\s*\+\s*[Cc]\s*$/,''), bare=it=>({...it,a:strip(it.a)}); SV.ctxOf=it=>isC(it&&it.a)?oX(bare(it)):oX(it); /* en una definida, un renglón con x (la antiderivada) no se compara con el número final */
+  const defN=it=>it&&/∫|área (?:bajo|encerrada|de la región|entre)/.test(it.q||'')&&!/[xC]/.test(it.a||''); SV.check=(L,it)=>isC(it&&it.a)?oK(L.map(strip),bare(it)):defN(it)?oK(L.map(l=>/x/.test(l)?'':l),it):oK(L,it); }
+
+/* ===================== v26 · Preguntar a Claude, Inicio simple, paso "Aprender" y pregunta antes de la lección ===================== */
+
+/* --- 1. Preguntar a Claude: arma un mensaje con el ejercicio y lo que intentaste, para pegarlo en Claude --- */
+const CLAUDE_URL='https://claude.ai/new';
+const plain=h=>{ const d=document.createElement('div'); d.innerHTML=String(h||''); return d.textContent.replace(/\s+/g,' ').trim(); };
+function askText(it, tp){ const n=byId()[tp], L=[], solved=it.ok, seen=it.bad||it.seen||it.show;
+  L.push(solved?'Estoy estudiando matemática. Resolví este ejercicio, pero quiero entenderlo mejor. Ayúdame como tutor, en español y con mensajes cortos.':'Estoy estudiando matemática y me trabé en este ejercicio. Ayúdame como tutor, en español y con mensajes cortos.','');
+  L.push('Reglas:');
+  if(solved||seen) L.push('- Explícame por qué funciona cada paso, uno por mensaje.','- En cada paso hazme una pregunta corta y espera mi respuesta.');
+  else L.push('- No me des la respuesta final ni la solución completa.','- Primero dime en qué paso está mi error o qué idea me falta.','- Dame una sola pista o pregunta por mensaje y espera mi respuesta.');
+  L.push('- Al final, dame un ejercicio parecido para comprobar que entendí.','');
+  if(n) L.push('Tema: '+n.title); L.push('Ejercicio: '+it.q);
+  const u=String(it.u||'').trim(); if(u) L.push('Mi respuesta: '+u+(it.ok?' (correcta)':it.tries||it.bad?' (la app dice que no es correcta)':' (todavía sin comprobar)')); else if(!solved) L.push('Mi respuesta: aún no sé cómo empezar.');
+  const st=(it.lines||[]).filter(l=>l.v&&l.v.trim()); if(st.length){ L.push('Mis pasos:'); st.forEach((l,i)=>L.push(`${i+1}. ${l.v.trim()}${l.s==='bad'?'  <- la app marca un error aquí':l.s==='ok'?'  (bien)':''}`)); }
+  if(!solved&&u&&(it.tries||it.bad)){ let d=''; try{ d=plain(diagnose(it.u,it.a,it.q)); }catch(e){} if(d) L.push('Lo que me dijo la app: '+d); }
+  if(!solved&&!seen&&it.h&&it.st) L.push('Pistas que ya vi: '+it.st.slice(0,it.h).join(' | '));
+  if(solved||seen) L.push('Respuesta correcta: '+it.a);
+  const ink=(typeof RINK!=='undefined'&&RINK&&runItem()===it)?RINK.data().strokes:it._strokes; if(ink&&ink.length) L.push('También lo trabajé a mano: si te sirve, pídeme una foto de mi hoja.');
+  return L.join('\n'); }
+function copyText(t){ const old=()=>{ const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a); a.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} a.remove(); return ok; };
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(()=>true,()=>old()); }catch(e){} return Promise.resolve(old()); }
+function askHtml(t,help){ return `<p class="muted" style="margin-top:0">Copia este mensaje y pégalo en Claude. Le pide guiarte paso a paso${help?', sin darte la respuesta':''}.</p><textarea class="ask-t" readonly rows="9" aria-label="Mensaje para Claude">${esc(t)}</textarea>
+  <a class="btn pri ask-go" href="${CLAUDE_URL}" target="_blank" rel="noopener">📋 Copiar y abrir Claude</a><button class="btn ask-cp">Solo copiar</button>${help?'<p class="muted" style="font-size:12.5px;margin:8px 0 0">Cuenta como ayuda: si lo copias, este ejercicio no suma +1.</p>':''}`; }
+function askOpen(it, tp, inRun, after){ const help=!it.ok&&!it.bad&&!it.seen&&!it.show, t=askText(it,tp); let box;
+  if(inRun){ KBD.hide(); box=sheetShow('💬 Preguntar a Claude', askHtml(t,help)); }
+  else { showModal(`<h2>💬 Preguntar a Claude</h2>${askHtml(t,help)}<div class="mact"><button class="btn" id="askX">Cerrar</button></div>`); box=mbox; box.querySelector('#askX').onclick=hideModal; }
+  if(!box) return; const go=()=>copyText(t).then(ok=>{ toast(ok?'Mensaje copiado: pégalo en Claude 📋':'No se pudo copiar: selecciona el texto y cópialo a mano'); if(help&&ok){ it.seen=true; if(after) after(); } });
+  box.querySelector('.ask-go').onclick=go; box.querySelector('.ask-cp').onclick=go; buzz(4); }
+{ const oA=ansRender; ansRender=function(){ const r=oA.apply(this,arguments); const it=runItem(), box=document.getElementById('nbAns'); if(!it||!box||it.we) return r;
+    const hp=box.querySelector('.nb-help'); if(hp&&runHelpAllowed(it)){ hp.insertAdjacentHTML('beforeend','<button class="btn sm" data-ask="1">💬 Preguntar a Claude</button>'); hp.querySelector('[data-ask]').onclick=()=>{ const i=document.getElementById('nbIn'); if(i&&!i.disabled) it.u=i.value; askOpen(it,it.tp,true); }; } return r; }; }
+{ const oP=practiceItem; practiceItem=function(it,i){ return oP.apply(this,arguments).replace(/(<div class="pi-tools">[\s\S]*?)(<\/div>)/,`$1<button class="btn sm" data-sask="${i}">💬 Preguntar a Claude</button>$2`); }; }
+{ const oB=bindSolve; bindSolve=function(w){ const r=oB.apply(this,arguments); if(w) w.querySelectorAll('[data-sask]').forEach(b=>b.onclick=()=>{ const it=practice.items[+b.dataset.sask]; if(it) askOpen(it,practice.topic,false); }); return r; }; }
+{ const oG=bindGuide; bindGuide=function(){ const r=oG.apply(this,arguments); const it=GS&&GS.it, t=lessonBox().querySelector('.pi-tools'); if(it&&t&&!t.querySelector('[data-gask]')){ t.insertAdjacentHTML('beforeend','<button class="btn sm" data-gask="1">💬 Preguntar a Claude</button>'); const id=GS.id; t.querySelector('[data-gask]').onclick=()=>{ const i=lessonBox().querySelector('#gin'); if(i) it.u=i.value; askOpen(it,id,false); }; } return r; }; }
+
+/* --- 2. Pregunta antes de la lección (efecto de la prueba previa) --- */
+const prog=id=>S.progress[id]||{};
+const isNew=id=>!isDom(id)&&!prog(id).lesson&&!gDone(id)&&!((+prog(id).count||0)>=5);
+const preNeeded=id=>!!(GUIA[id]&&GUIA[id][1]&&byId()[id])&&isNew(id)&&!prog(id).pre;
+let PRE=null;
+function preShow(id, cont){ let it; try{ it=tidyItem(GUIA[id][1].g()); }catch(e){ return cont(); }
+  const n=byId()[id], c=col(n), box=lessonBox(); LS=null; GS=null; XP=null; PRE={id};
+  box.innerHTML=`<div class="ls-wrap" style="--c:${c}"><div class="ls-top"><span class="p-id" style="background:${c};margin-top:0">${esc(id)}</span><div class="ls-tt"><div class="ls-k">Antes de empezar</div><h2>${esc(n.title)}</h2></div><button class="xbtn" id="prX" aria-label="Cerrar" style="margin-top:0">✕</button></div>
+    <section class="ls-sec"><h3>🤔 Inténtalo primero</h3><p class="xp-p">Aún no viste este tema, así que es normal no saberlo. Intentarlo antes de leer ayuda a recordar mejor. No cuenta como error.</p>
+    <div class="ls-q">${mth(it.q)}</div><div class="ans-row"><input class="mi ans-in" id="prIn" placeholder="Tu intento" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn pri sm" id="prOk">Enviar</button></div>
+    <div class="fb" id="prFb" aria-live="polite"></div><div id="prAct"><button class="btn" id="prNo" style="width:100%;margin-top:10px">No lo sé todavía</button></div></section></div>`;
+  const $=s=>box.querySelector(s), inp=$('#prIn'); KBD.attach(inp);
+  const end=(u,ok)=>{ KBD.hide(); const p=P(id); p.pre={d:iso(today()),q:it.q,a:it.a,st:it.st||[],u:u||'',ok:!!ok}; save(); inp.disabled=true; $('#prOk').hidden=true; const fb=$('#prFb');
+    fb.className='fb '+(ok?'good':''); fb.innerHTML=ok?'✅ ¡Correcto! Ya traes una base. La lección te dirá por qué funciona.':u?'Todavía no, y está bien. Mientras lees, busca qué cambiarías de tu intento.':'Está bien. Mientras lees, busca cómo se resuelve esta pregunta: al final vuelve a salir.';
+    $('#prAct').innerHTML='<button class="btn pri" id="prGo" style="width:100%;margin-top:10px">Ver la lección ›</button>'; $('#prGo').onclick=()=>{ PRE=null; cont(); }; buzz(ok?14:6); };
+  $('#prOk').onclick=()=>{ const r=checkAnswer(inp.value,it.a,it.q); if(r===null){ $('#prFb').textContent='Escribe tu intento o toca "No lo sé todavía".'; return; } end(inp.value.trim(),r); };
+  inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#prOk').click(); } };
+  $('#prNo').onclick=()=>end('',false); $('#prX').onclick=()=>{ KBD.hide(); PRE=null; box.classList.remove('show'); };
+  box.classList.add('show'); box.scrollTop=0; buzz(8); }
+{ const oL=openLesson; openLesson=function(id){ return LESSONS[id]&&preNeeded(id)?preShow(id,()=>oL(id)):oL.apply(this,arguments); };
+  const oG=openGuide; openGuide=function(id,k){ return k===undefined&&preNeeded(id)?preShow(id,()=>oG(id)):oG.apply(this,arguments); };
+  const oX=openExplain; openExplain=function(id){ const r=EXPLAIN[id]&&preNeeded(id)?preShow(id,()=>openExplain(id)):oX.apply(this,arguments); if(XP&&XP.id===id&&!PRE){ const a=lessonBox().querySelector('.ls-act'); if(a){ a.insertAdjacentHTML('beforebegin',preBack(id)); preBind(id); } } return r; }; }
+/* La misma pregunta vuelve al final */
+function preBack(id){ const x=prog(id).pre; if(!x||!x.q||x.post) return ''; return `<section class="ls-sec pre-bk"><h3>🔁 Vuelve a la pregunta del inicio</h3>${x.u?`<p class="muted" style="margin:0 0 6px">Tu primer intento: ${mth(x.u)}</p>`:''}<div class="ls-q">${mth(x.q)}</div><div class="ans-row"><input class="mi ans-in" id="pbIn" placeholder="Tu respuesta ahora" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn pri sm" id="pbOk">Comprobar</button></div><div class="fb" id="pbFb" aria-live="polite"></div><button class="btn sm" id="pbSol">Ver solución</button><div id="pbS"></div></section>`; }
+function preBind(id){ const box=lessonBox(), $=s=>box.querySelector(s), inp=$('#pbIn'), x=prog(id).pre; if(!inp||!x||inp._pb) return; inp._pb=1; KBD.attach(inp);
+  const fin=v=>{ if(!x.post){ x.post=v; x.pd=iso(today()); save(); } };
+  $('#pbOk').onclick=()=>{ const r=checkAnswer(inp.value,x.a,x.q), fb=$('#pbFb'); if(r===null){ fb.className='fb'; fb.textContent='Escribe tu respuesta primero ✍️'; return; } KBD.hide();
+    if(r){ fb.className='fb good'; fb.textContent=x.ok?'✅ ¡Correcto otra vez!':'✅ ¡Correcto! Antes de la lección no te salía.'; fin('ok'); inp.disabled=true; $('#pbOk').hidden=true; $('#pbSol').hidden=true; buzz(14); }
+    else { let d=''; try{ d=diagnose(inp.value,x.a,x.q); }catch(e){} fb.className='fb bad'; fb.innerHTML='❌ Todavía no. '+(d?'🔎 '+d:'Revisa el ejemplo de arriba.'); buzz([30,40,30]); } };
+  inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#pbOk').click(); } };
+  $('#pbSol').onclick=()=>{ KBD.hide(); fin('sol'); $('#pbS').innerHTML=`<div class="goal" style="margin-top:8px">${x.st.length?`<ol class="stp">${x.st.map(s=>`<li>${mth(s)}${stepWhy(s)}</li>`).join('')}</ol>`:''}<b>Respuesta:</b> ${mth(x.a)}</div>`; $('#pbSol').hidden=true; }; }
+{ const oA=lessonAfter; lessonAfter=function(){ const h=oA.apply(this,arguments); return h?preBack(LS.id)+h:h; };
+  const oB=bindLesson; bindLesson=function(){ const r=oB.apply(this,arguments); if(LS) preBind(LS.id); return r; };
+  const oR=renderGuide; renderGuide=function(){ const r=oR.apply(this,arguments); if(GS&&GS.k>=GUIA[GS.id].length){ const g=lessonBox().querySelector('.gd-fin'); if(g){ g.insertAdjacentHTML('beforebegin',preBack(GS.id)); preBind(GS.id); } } return r; }; }
+
+/* --- 3. Sesión de hoy: si el tema es nuevo, primero se aprende y luego se practica --- */
+{ const oB=sessBuild; sessBuild=function(M){ const L=oB.apply(this,arguments); const i=L.findIndex(s=>s.k==='prac'); if(i<0||!isNew(L[i].tp)) return L; const tp=L[i].tp; if(!LESSONS[tp]&&!GUIA[tp]) return L;
+    L.splice(i,0,{k:'learn',tp,min:8,gap:L[i].gap}); const tot=()=>L.reduce((a,s)=>a+(s.min||0),0);
+    ['which','prac2','recall','mix'].forEach(k=>{ if(tot()>M+3){ const j=L.findIndex(s=>s.k===k); if(j>=0) L.splice(j,1); } }); return L; }; }
+{ const oL=sessLabel; sessLabel=function(s){ if(s.k==='learn'){ const n=byId()[s.tp]; return ['📖','Aprender '+s.tp,(n?n.title+' · ':'')+(LESSONS[s.tp]?'pregunta y lección corta':'pregunta y primer paso del curso')+' · ~8 min']; } return oL.apply(this,arguments); }; }
+let LEARN=null;
+{ const oG=sessGo; sessGo=function(){ const s=sessNext(); if(!s||s.k!=='learn') return oG.apply(this,arguments); SESS_STEP=null; LEARN={s,done:false}; if(LESSONS[s.tp]) openLesson(s.tp); else openGuide(s.tp); }; }
+function learnCheck(){ if(!LEARN) return; const s=LEARN.s; if(LS&&LS.id===s.tp&&LS.step>=LESSONS[s.tp].ex.s.length) LEARN.done=true;
+  if(lessonBox().classList.contains('show')) return; const ok=LEARN.done||prog(s.tp).lesson||gDone(s.tp)>0; LEARN=null; if(!ok) return;
+  const pl=sessPlan(), x=pl.steps.find(z=>z.k==='learn'&&z.tp===s.tp); if(x&&!x.done){ x.done=true; save(); const nx=sessNext(); toast(nx?'✓ Paso listo. Sigue: '+sessLabel(nx)[1]:'🎉 ¡Sesión de hoy completa!'); sessRefresh(); } }
+['click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{ if(LEARN) setTimeout(learnCheck,0); }));
+
+/* --- 4. Inicio simple: un solo botón para empezar; lo demás queda guardado en "Más" --- */
+const HM_LS='arbolAli.homeMas';
+function homeSimple(w){ const $=s=>w.querySelector(s), kids=()=>[...w.children];
+  const sc=$('.sess-card'), top=$('.hm-top'), tiles=$('.tiles'), ms=$('.mission'); if(!top) return;
+  if(sc){ const nx=sessNext(), Sx=sessPlan(), dn=Sx.steps.filter(s=>s.done).length, left=Sx.steps.filter(s=>!s.done).reduce((a,s)=>a+(s.min||0),0), ol=sc.querySelector('.sess-l'), go=sc.querySelector('#sessGo'), p=sc.querySelector('p.muted'), est=sc.querySelector('.sess-est');
+    if(nx&&go){ const [i,t,d]=sessLabel(nx); go.textContent=dn?'▶ Seguir':'▶ Empezar'; go.classList.add('sess-big'); if(p){ p.className='sess-nx'; p.innerHTML=`<span aria-hidden="true">${i}</span><span><b>${dn?'Sigue':'Primero'}: ${esc(t)}</b><small>${esc(d)}</small></span>`; p.removeAttribute('style'); go.insertAdjacentElement('beforebegin',p); } }
+    if(est) est.remove();
+    if(ol){ const det=document.createElement('details'); det.className='sess-d'; det.innerHTML=`<summary>Ver los ${Sx.steps.length} pasos${left?` · ~${left} min${dn?' más':''}`:''}</summary>`; sc.appendChild(det); det.appendChild(ol); if(!nx) det.open=false; } }
+  if(ms){ const k=ms.querySelector('.ms-k'); if(k) k.textContent='Tema de la semana'; const pl=ms.querySelector('[data-go="vStudy"]'); if(pl) pl.remove();
+    const mv=[...ms.children].filter(e=>e.matches('.qa-row,.hm-row')); if(mv.length){ const det=document.createElement('details'); det.className='ms-more'; det.innerHTML='<summary>Estudiar por mi cuenta</summary>'; ms.appendChild(det); mv.forEach(e=>det.appendChild(e)); } }
+  const ev=kids().find(e=>e.matches('.card')&&e.querySelector('.cd')), ws=$('.ws-card'), rp=$('#hmReplan'), ban=rp&&rp.closest('.card');
+  if(ev){ const t=ev.querySelector('.cd-n b'); if(t&&t.dataset.count==='0'){ const n=ev.querySelector('.cd-n'); n.innerHTML='<b style="font-size:20px">Hoy</b>'; } const b=ev.querySelector('#hmSim'); if(b) b.classList.remove('pri'); }
+  if(rp) rp.classList.remove('pri');
+  const main=[top,sc,ban,tiles,ms,ev,ws].filter(Boolean), rest=kids().filter(e=>!main.includes(e)); main.forEach(e=>w.appendChild(e));
+  if(rest.length){ const det=document.createElement('details'); det.className='hm-more'; let op=false; try{ op=localStorage.getItem(HM_LS)==='1'; }catch(e){} det.open=op;
+    det.innerHTML='<summary><span><b>Más</b><small>Nivel, repaso extra, tu semana, logros</small></span></summary>'; rest.forEach(e=>det.appendChild(e)); w.appendChild(det); det.addEventListener('toggle',()=>{ try{ localStorage.setItem(HM_LS,det.open?'1':'0'); }catch(e){} }); } }
+
+/* --- 5. Guía científica --- */
+try{ SCI.push(['🤔','Pregunta antes de estudiar','Intentar responder antes de leer, aunque falles, ayuda a recordar mejor lo que lees después (Richland, Kornell y Kao, 2009).','Pregunta antes de la primera lección de cada tema; vuelve a salir al final.']); }catch(e){}
+
 /* ===================== v17 · Integración ===================== */
 function v17HomeBlocks(){
   const ps=planStatus(), m=meta(); let top='', mid='';
@@ -7943,6 +8220,7 @@ function v17HomeBlocks(){
     if($('#wsOk')) $('#wsOk').onclick=()=>{ const t=today(), dow=(t.getDay()+6)%7; meta().wsDismiss=iso(dow===6?wkStart(t):addDays(wkStart(t),-7)); save(); renderHome(); };
     w.querySelectorAll('[data-lab]').forEach(x=>x.onclick=()=>labOpen(x.dataset.lab));
     w.querySelectorAll('[data-focus]').forEach(x=>x.onclick=()=>startFocus(x.dataset.focus));
+    try{ homeSimple(w); }catch(e){ console.error(e); }
   }; }
 
 function trainCard(){ const tps=practiceTopics().filter(n=>GEN[n.id]); const cur=practice.topic||defaultTopic();
